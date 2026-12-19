@@ -20,20 +20,15 @@ using System.Numerics;
 
 public abstract class UiElement : ElementBase
 {
-	protected Vector2 layoutPosition = Vector2.Zero;
-	protected Vector2 layoutSize = Vector2.Zero;
-
-	public enum HorizontalAlignments
-	{
-		Stretch,
-		Left,
-		Middle,
-		Right,
-	}
+	protected Vector2 layoutPosition;
+	protected Vector2 layoutSize;
 
 	public Margin Margin { get; set; }
 	public float Width { get; set; } = float.MaxValue;
 	public float Height { get; set; } = float.MaxValue;
+
+	public Vector2 LayoutPosition => this.layoutPosition;
+	public Vector2 LayoutSize => this.layoutSize;
 
 	public virtual void Layout(Vector2 position, Vector2 maxSize)
 	{

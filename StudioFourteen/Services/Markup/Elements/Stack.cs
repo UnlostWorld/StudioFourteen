@@ -34,28 +34,37 @@ public class Stack : UiElement
 		base.Layout(position, maxSize);
 
 		Vector2 childPosition = new(
-			this.layoutPosition.X + this.Padding.Left,
-			this.layoutPosition.Y + this.Padding.Top);
+			this.LayoutPosition.X + this.Padding.Left,
+			this.LayoutPosition.Y + this.Padding.Top);
 
 		Vector2 childMaxSize = new(
-			this.layoutSize.X - (this.Padding.Left + this.Padding.Right),
-			this.layoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
+			this.LayoutSize.X - (this.Padding.Left + this.Padding.Right),
+			this.LayoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
 
-		Vector2 childOffset = Vector2.Zero;
-
-		if (this.Direction == Directions.Vertical)
+		if (this.Direction == Directions.Z)
 		{
-			childMaxSize.Y = childMaxSize.Y / this.Children.Count;
-			childOffset.Y = childMaxSize.Y;
-		}
-
-		foreach(ElementBase element in this.Children)
-		{
-			if (element is UiElement uiElement)
+			foreach(ElementBase element in this.Children)
 			{
-				uiElement.Layout(childPosition, childMaxSize);
-				childPosition.Y += childOffset.Y;
+				if (element is UiElement uiElement)
+				{
+					uiElement.Layout(childPosition, childMaxSize);
+				}
 			}
+		}
+		else if (this.Direction == Directions.Vertical)
+		{
+			foreach(ElementBase element in this.Children)
+			{
+				if (element is UiElement uiElement)
+				{
+					uiElement.Layout(childPosition, childMaxSize);
+					childPosition.Y += uiElement.LayoutSize.Y;
+					childMaxSize.Y -= uiElement.LayoutSize.Y;
+				}
+			}
+		}
+		else if (this.Direction == Directions.Horizontal)
+		{
 		}
 	}
 

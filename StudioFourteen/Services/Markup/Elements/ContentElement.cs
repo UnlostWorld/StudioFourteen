@@ -41,12 +41,12 @@ public class ContentElement : UiElement
 		if (this.Content != null)
 		{
 			Vector2 childPosition = new(
-				position.X + this.Padding.Left,
-				position.Y + this.Padding.Top);
+				this.LayoutPosition.X + this.Padding.Left,
+				this.LayoutPosition.Y + this.Padding.Top);
 
 			Vector2 childMaxSize = new(
-				maxSize.X - (this.Padding.Left + this.Padding.Right),
-				maxSize.Y - (this.Padding.Top + this.Padding.Bottom));
+				this.LayoutSize.X - (this.Padding.Left + this.Padding.Right),
+				this.LayoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
 
 			this.Content.Layout(childPosition, childMaxSize);
 		}

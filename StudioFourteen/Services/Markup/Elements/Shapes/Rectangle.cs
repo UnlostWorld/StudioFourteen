@@ -30,16 +30,16 @@ public class Rectangle : ShapeBase
 		if (this.Fill.A > 0)
 		{
 			context.DrawList.AddRectFilled(
-				this.layoutPosition,
-				this.layoutPosition + this.layoutSize,
+				this.LayoutPosition,
+				this.LayoutPosition + this.LayoutSize,
 				this.Fill.ToImGuiColor(),
 				this.CornerRadius,
 				flags);
 		}
 
 		context.DrawList.AddRect(
-			this.layoutPosition,
-			this.layoutPosition + this.layoutSize,
+			this.LayoutPosition,
+			this.LayoutPosition + this.LayoutSize,
 			this.Stroke.ToImGuiColor(),
 			this.CornerRadius,
 			flags,

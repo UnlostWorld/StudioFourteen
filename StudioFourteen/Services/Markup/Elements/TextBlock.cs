@@ -28,10 +28,10 @@ public class TextBlock : UiElement
 	{
 		base.Layout(position, maxSize);
 
-		Vector2 textSize = ImGui.CalcTextSize(this.Text, false, this.layoutSize.X);
+		Vector2 textSize = ImGui.CalcTextSize(this.Text, false, this.LayoutSize.X);
 
-		float horizPadding = (this.layoutSize.X - textSize.X) / 2;
-		float vertPadding = (this.layoutSize.Y - textSize.Y) / 2;
+		float horizPadding = (this.LayoutSize.X - textSize.X) / 2;
+		float vertPadding = (this.LayoutSize.Y - textSize.Y) / 2;
 
 		this.layoutPosition.X += horizPadding;
 		this.layoutPosition.Y += vertPadding;
@@ -42,7 +42,7 @@ public class TextBlock : UiElement
 		base.Draw(context);
 
 		context.DrawList.AddText(
-			this.layoutPosition,
+			this.LayoutPosition,
 			this.Foreground.ToImGuiColor(),
 			this.Text);
 	}
