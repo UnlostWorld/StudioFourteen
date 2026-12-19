@@ -19,8 +19,6 @@ using System;
 using System.IO;
 using SharpDX;
 using SharpDX.Direct3D11;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
 
 #pragma warning disable
 
@@ -31,13 +29,13 @@ public class CapturePass : RenderPassBase
 		this.IncludeInScreenshots = true;
 	}
 
-	public Image? Capture { get; private set; }
-	public Image? DepthCapture { get; private set; }
+	////public Image? Capture { get; private set; }
+	////public Image? DepthCapture { get; private set; }
 
 	public void DoCapture()
 	{
-		this.Capture = null;
-		this.DepthCapture = null;
+		////this.Capture = null;
+		////this.DepthCapture = null;
 	}
 
 	public unsafe override void Render(Renderer renderer, Device device, DeviceContext deviceContext)
@@ -45,10 +43,10 @@ public class CapturePass : RenderPassBase
 		if (renderer.BackBuffer == null)
 			return;
 
-		if (this.Capture == null)
-		{
-			this.Capture = this.CaptureTexture(device, renderer.BackBuffer);
-		}
+		////if (this.Capture == null)
+		////{
+		////	this.Capture = this.CaptureTexture(device, renderer.BackBuffer);
+		////}
 
 		// TODO: Use a BLIt to unpack the depth into something we can actually save.
 		/*if (this.DepthCapture == null)
@@ -62,7 +60,7 @@ public class CapturePass : RenderPassBase
 		}*/
 	}
 
-	private unsafe Image CaptureTexture(Device device, Texture2D texture)
+	/*private unsafe Image CaptureTexture(Device device, Texture2D texture)
 	{
 		Texture2DDescription desc = texture.Description;
 		desc.BindFlags = 0;
@@ -109,5 +107,5 @@ public class CapturePass : RenderPassBase
 		}
 
 		throw new NotImplementedException($"No support for {texture.Description.Format} buffers");
-	}
+	}*/
 }

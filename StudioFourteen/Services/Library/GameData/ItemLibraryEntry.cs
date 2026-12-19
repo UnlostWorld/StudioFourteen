@@ -46,7 +46,7 @@ public class ItemLibraryEntry : ExcelLibraryEntry
 
 	public ItemUICategory UICategory => this.Item.ItemUICategory.Value;
 	public ClassJobCategory? ClassJobs => Studio.DataManager.GetRow<ClassJobCategory>(this.Item.ClassJobCategory.RowId);
-	public EquipRaceCategory? EquipRestriction => Studio.DataManager.GetRow<EquipRaceCategory>(this.Item.EquipRestriction);
+	public EquipRaceCategory? EquipRestriction => Studio.DataManager.GetRow<EquipRaceCategory>(this.Item.EquipRestriction.RowId);
 	public EquipSlotCategory? EquipSlot => this.Item.EquipSlotCategory.ValueNullable;
 
 	public string? ClassJobsName => this.ClassJobs?.Name.GetString();
@@ -229,7 +229,7 @@ public class ItemLibrarySource : ExcelSheetLibrarySource<Item, ItemLibraryEntry>
 	protected override bool IncludeEntry(Item row)
 	{
 		// Only equippable items.
-		if (row.EquipRestriction == 0)
+		if (row.EquipRestriction.RowId == 0)
 			return false;
 
 		return base.IncludeEntry(row);

@@ -16,11 +16,6 @@
 namespace StudioFourteen.Services.Library.Files;
 
 using Lumina.Data.Files;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Png;
-using SixLabors.ImageSharp.PixelFormats;
-using SixLabors.ImageSharp.Processing;
-using StudioFourteen.Services.Images;
 using StudioFourteen.Services.Library.Files;
 using StudioFourteen.Services.Serialization;
 using System;
@@ -159,7 +154,9 @@ public class FileThumbnails : IDisposable
 		if (request.ThumbnailPath == null)
 			throw new Exception("No thumbnail path in request");
 
-		Image? image = null;
+		throw new NotImplementedException();
+
+		/*Image? image = null;
 		if (request.Type == ThumbnailRequest.RequestTypes.FileEmbeddedImage)
 		{
 			if (request.FileInfo == null)
@@ -188,7 +185,7 @@ public class FileThumbnails : IDisposable
 			if (tex == null)
 				throw new Exception("Failed to get source texture");
 
-			image = Image.LoadPixelData<Bgra32>(tex.ImageData, tex.Header.Width, tex.Header.Height);*/
+			image = Image.LoadPixelData<Bgra32>(tex.ImageData, tex.Header.Width, tex.Header.Height);
 		}
 
 		if (image == null)
@@ -197,7 +194,7 @@ public class FileThumbnails : IDisposable
 		PngEncoder encoder = new()
 		{
 			ColorType = PngColorType.RgbWithAlpha,
-			TransparentColorMode = PngTransparentColorMode.Preserve,
+			TransparentColorMode = TransparentColorMode.Preserve,
 			CompressionLevel = PngCompressionLevel.BestSpeed,
 		};
 
@@ -214,7 +211,7 @@ public class FileThumbnails : IDisposable
 		foreach (Action<string> callback in request.Callbacks)
 		{
 			callback.Invoke(request.ThumbnailPath);
-		}
+		}*/
 	}
 
 	public struct ThumbnailRequest()

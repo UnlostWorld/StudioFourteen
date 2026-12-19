@@ -16,7 +16,6 @@
 namespace StudioFourteen.Scene;
 
 using System.Numerics;
-using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Lumina.Excel.Sheets;
 using StudioFourteen.Services.Tick;
@@ -35,7 +34,7 @@ public partial class CharacterBase : Skeleton
 	}
 
 	[ObservableProperty]
-	public partial Bitmap? Portrait { get; private set; }
+	public partial string? Portrait { get; private set; }
 
 	public unsafe XivCharacter* GetXivCharacter()
 	{
@@ -98,6 +97,6 @@ public partial class CharacterBase : Skeleton
 
 	private void OnPortraitLoaded(string path)
 	{
-		this.Portrait = new Bitmap(path);
+		this.Portrait = path;
 	}
 }

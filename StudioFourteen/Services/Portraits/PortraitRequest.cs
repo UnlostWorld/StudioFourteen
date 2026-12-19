@@ -22,11 +22,7 @@ using FFXIVClientStructs.FFXIV.Client.Graphics.Kernel;
 using FFXIVClientStructs.FFXIV.Client.Graphics.Render;
 using FFXIVClientStructs.FFXIV.Client.System.Memory;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
-using global::Avalonia.Media.Imaging;
 using SharpDX.Direct3D11;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Png;
-using SixLabors.ImageSharp.Processing;
 using StudioFourteen.Services.Rendering;
 using Device = SharpDX.Direct3D11.Device;
 
@@ -113,7 +109,9 @@ public partial class Portrait : IDisposable
 		if (this.characterTexture == null)
 			return;
 
-		Image? image = this.pass?.Image;
+		throw new NotImplementedException();
+
+		/*Image? image = this.pass?.Image;
 		if (image == null)
 			return;
 
@@ -135,7 +133,7 @@ public partial class Portrait : IDisposable
 		PngEncoder encoder = new()
 		{
 			ColorType = PngColorType.RgbWithAlpha,
-			TransparentColorMode = PngTransparentColorMode.Preserve,
+			TransparentColorMode = TransparentColorMode.Preserve,
 			CompressionLevel = PngCompressionLevel.BestSpeed,
 		};
 
@@ -143,6 +141,6 @@ public partial class Portrait : IDisposable
 		image.Dispose();
 
 		this.IsDone = true;
-		this.callback.Invoke(path);
+		this.callback.Invoke(path);*/
 	}
 }

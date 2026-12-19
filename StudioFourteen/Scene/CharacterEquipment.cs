@@ -58,7 +58,7 @@ public partial class CharacterEquipment(int objectIndex)
 		TickService.VerifyGameTickThread();
 
 		// We don't know what it does, lets not mess with it.
-		if (slot == WeaponSlot.Unk)
+		if (slot == WeaponSlot.System)
 			return;
 
 		// Verify that the weapon is valid, or else the character will just vanish.
@@ -77,7 +77,8 @@ public partial class CharacterEquipment(int objectIndex)
 		if (source != UpdateSource.Restore && source != UpdateSource.Preview)
 			this.BackupAppearance();
 
-		pCharacter->DrawData.LoadWeapon(slot, modelId, 1, 1, 0, 0);
+		////pCharacter->DrawData.LoadWeapon(slot, modelId, 1, 1, 0, 0);
+		throw new NotImplementedException("Weapon loading is not implemented yet.");
 	}
 
 	// ----------------------------------------------------------------------

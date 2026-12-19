@@ -66,10 +66,10 @@ public class GamepadDevice : InputDeviceBase
 		DpadDown = ClientButtons.DPadDown,
 		DpadLeft = ClientButtons.DPadLeft,
 		DpadRight = ClientButtons.DPadRight,
-		FaceUp = ClientButtons.Triangle,
-		FaceDown = ClientButtons.Cross,
-		FaceLeft = ClientButtons.Square,
-		FaceRight = ClientButtons.Circle,
+		FaceUp = ClientButtons.North,
+		FaceDown = ClientButtons.South,
+		FaceLeft = ClientButtons.West,
+		FaceRight = ClientButtons.East,
 		LeftShoulder = ClientButtons.L1,
 		LeftTrigger = ClientButtons.L2,
 		LeftStick = ClientButtons.L3,
@@ -104,7 +104,7 @@ public class GamepadDevice : InputDeviceBase
 
 	public unsafe override void Attach()
 	{
-		Hooks.PadDevicePoll.Enable(this.GamepadPollDetour);
+		Hooks.PadDevicePoll.Enable(this.GamepadUpdateDetour);
 	}
 
 	public override void Detach()
@@ -122,9 +122,9 @@ public class GamepadDevice : InputDeviceBase
 		base.Deactivate();
 	}
 
-	private unsafe nint GamepadPollDetour(PadDevice* pPadDevice)
+	private unsafe void GamepadUpdateDetour(PadDevice* pPadDevice)
 	{
-		nint ret = Hooks.PadDevicePoll.Original(pPadDevice);
+		Hooks.PadDevicePoll.Original(pPadDevice);
 
 		// TODO: Consume stick inputs.
 		this.stickAxes[Sticks.LeftStick].X.Value = pPadDevice->GamepadInputData.LeftStickX / 100.0f;
@@ -186,7 +186,5 @@ public class GamepadDevice : InputDeviceBase
 			pPadDevice->GamepadInputData.Buttons |= (ClientButtons)button;
 			pPadDevice->GamepadInputData.ButtonsPressed |= (ClientButtons)button;
 		}
-
-		return ret;
 	}
 }

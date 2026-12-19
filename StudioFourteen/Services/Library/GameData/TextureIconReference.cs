@@ -17,14 +17,11 @@ namespace StudioFourteen.Services.Library.GameData;
 
 using System;
 using System.Runtime.InteropServices;
-using global::Avalonia;
-using global::Avalonia.Media.Imaging;
-using global::Avalonia.Platform;
 using Lumina.Data.Files;
 
 public class TextureIconReference
 {
-	private WeakReference<Bitmap>? cachedImage;
+	////private WeakReference<Bitmap>? cachedImage;
 
 	public TextureIconReference(string path)
 	{
@@ -48,7 +45,7 @@ public class TextureIconReference
 
 	public string Path { get; init; }
 
-	public Bitmap? Source
+	/*public Bitmap? Source
 	{
 		get
 		{
@@ -90,5 +87,5 @@ public class TextureIconReference
 
 			return null;
 		}
-	}
+	}*/
 }

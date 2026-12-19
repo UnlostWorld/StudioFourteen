@@ -81,7 +81,7 @@ public static unsafe class Hooks
 	internal delegate void ExitGroupPoseDelegate(UIModule* uiModule);
 	internal static readonly AddressHook<ExitGroupPoseDelegate> ExitGroupPose = new(() => (nint)Framework.Instance()->UIModule->VirtualTable->ExitGPose);
 
-	internal static readonly AddressHook<PadDevice.Delegates.Poll> PadDevicePoll = new(() => (nint)PadDevice.StaticVirtualTablePointer->Poll);
+	internal static readonly AddressHook<PadDevice.Delegates.Update> PadDevicePoll = new(() => (nint)PadDevice.StaticVirtualTablePointer->Update);
 	internal static readonly AddressHook<GameObject.Delegates.SetPosition> SetPosition = new(() => GameObject.Addresses.SetPosition.Value);
 
 	// Dalamud Signatures:

@@ -209,7 +209,9 @@ public partial class CharacterCustomize(int objectIndex)
 		if (source != UpdateSource.Restore)
 			this.BackupAppearance();
 
-		CustomizeData* custom = &pCharacter->DrawData.CustomizeData;
+		throw new NotImplementedException("UpdateCustomize is not implemented yet");
+
+		/*CustomizeData* custom = &pCharacter->DrawData.CustomizeData;
 
 		if (customize != null)
 			custom->Import(customize.Value);
@@ -218,7 +220,7 @@ public partial class CharacterCustomize(int objectIndex)
 		if (!didLoad)
 		{
 			Studio.Redraw.Redraw(this);
-		}
+		}*/
 	}
 
 	private void UpdateMenus(CharaMakeType? makeType)

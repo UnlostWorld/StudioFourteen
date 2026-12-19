@@ -20,8 +20,6 @@ using System.Runtime.InteropServices;
 using SharpDX;
 using SharpDX.D3DCompiler;
 using SharpDX.Direct3D11;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
 using StudioFourteen.Services.Content;
 using StudioFourteen.Services.Rendering;
 using StudioFourteen.Services.Rendering.Draw;
@@ -33,15 +31,16 @@ using Device = SharpDX.Direct3D11.Device;
 public class SaveTexturePass(Texture2D texture)
 	: InstanceRenderPassBase<SaveTexturePass.PassDataStruct>
 {
-	public Image? Image;
+	public object? Image;
 
 	public unsafe override void Render(Renderer renderer, Device device, DeviceContext deviceContext)
 	{
+		this.Image = texture;
 		base.Render(renderer, device, deviceContext);
-		this.Image = this.Convert(device, texture);
+		////this.Image = this.Convert(device, texture);
 	}
 
-	private Image Convert(Device device, Texture2D texture)
+	/*private Image Convert(Device device, Texture2D texture)
 	{
 		Texture2DDescription desc = texture.Description;
 		desc.BindFlags = 0;
@@ -86,7 +85,7 @@ public class SaveTexturePass(Texture2D texture)
 		}
 
 		throw new NotImplementedException($"No support for {texture.Description.Format} buffers");
-	}
+	}*/
 
 	[StructLayout(LayoutKind.Sequential)]
 	public struct PassDataStruct

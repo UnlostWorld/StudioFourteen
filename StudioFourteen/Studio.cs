@@ -24,7 +24,6 @@ using StudioFourteen.Services.Logging;
 using StudioFourteen.Services.Platform;
 using StudioFourteen.Services.Rendering;
 using StudioFourteen.Services.Tick;
-using StudioFourteen.Services.Avalonia;
 using StudioFourteen.Services.Input;
 using StudioFourteen.Services.Serialization;
 using StudioFourteen.Services;
@@ -32,7 +31,6 @@ using StudioFourteen.Services.Library;
 using StudioFourteen.Services.Scene;
 using StudioFourteen.Services.Portraits;
 using StudioFourteen.Services.Interop;
-using StudioFourteen.Interface;
 
 public sealed class Studio : IDalamudPlugin
 {
@@ -50,13 +48,11 @@ public sealed class Studio : IDalamudPlugin
 		Input = new();
 		Camera = new();
 		Rendering = new();
-		Avalonia = new();
 		Window = new();
 		Library = new();
 		Scene = new();
 		Portraits = new();
 		Redraw = new();
-		Interface = new();
 		Commands = new();
 
 		IsInitialized = true;
@@ -84,7 +80,6 @@ public sealed class Studio : IDalamudPlugin
 	public static ContentService Content { get; private set; } = null!;
 	public static TickService Tick { get; private set; } = null!;
 	public static CameraService Camera { get; private set; } = null!;
-	public static AvaloniaService Avalonia { get; private set; } = null!;
 	public static PlatformService Platform { get; private set; } = null!;
 	public static InputService Input { get; private set; } = null!;
 	public static WindowService Window { get; private set; } = null!;
@@ -92,7 +87,6 @@ public sealed class Studio : IDalamudPlugin
 	public static SceneService Scene { get; private set; } = null!;
 	public static PortraitService Portraits { get; private set; } = null!;
 	public static RedrawService Redraw { get; private set; } = null!;
-	public static InterfaceService Interface { get; private set; } = null!;
 	public static CommandService Commands { get; private set; } = null!;
 
 	[PluginService] public static IPluginLog DalamudLog { get; private set; } = null!;
@@ -112,12 +106,10 @@ public sealed class Studio : IDalamudPlugin
 
 	public static void Open()
 	{
-		Interface.Open();
 	}
 
 	public static void Close()
 	{
-		Interface.Close();
 		Scene.ClearSelection();
 	}
 
@@ -128,14 +120,12 @@ public sealed class Studio : IDalamudPlugin
 
 		try
 		{
-			Interface.Dispose();
 			Log.Dispose();
 			Platform.Dispose();
 			Rendering.Dispose();
 			Content.Dispose();
 			Tick.Dispose();
 			Camera.Dispose();
-			Avalonia.Dispose();
 			Input.Dispose();
 			Window.Dispose();
 			Library.Dispose();

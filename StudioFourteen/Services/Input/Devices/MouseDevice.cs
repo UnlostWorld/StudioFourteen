@@ -316,9 +316,6 @@ public class MouseDevice : InputDeviceBase
 		////if (Studio.Reshade.IsReshadeOverlayOpen)
 		////	return false;
 
-		if (Studio.Avalonia.IsWindowUnderCursor)
-			return true;
-
 		// TODO: Needs to be true when the cursor is over a handle.
 		return false;
 	}
