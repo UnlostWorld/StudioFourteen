@@ -33,19 +33,28 @@ public class Stack : UiElement
 	{
 		base.Layout(position, maxSize);
 
+		Vector2 childPosition = new(
+			this.layoutPosition.X + this.Padding.Left,
+			this.layoutPosition.Y + this.Padding.Top);
+
+		Vector2 childMaxSize = new(
+			this.layoutSize.X - (this.Padding.Left + this.Padding.Right),
+			this.layoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
+
+		Vector2 childOffset = Vector2.Zero;
+
+		if (this.Direction == Directions.Vertical)
+		{
+			childMaxSize.Y = childMaxSize.Y / this.Children.Count;
+			childOffset.Y = childMaxSize.Y;
+		}
+
 		foreach(ElementBase element in this.Children)
 		{
 			if (element is UiElement uiElement)
 			{
-				Vector2 childPosition = new(
-					this.layoutPosition.X + this.Padding.Left,
-					this.layoutPosition.Y + this.Padding.Top);
-
-				Vector2 childMaxSize = new(
-					this.layoutSize.X - (this.Padding.Left + this.Padding.Right),
-					this.layoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
-
 				uiElement.Layout(childPosition, childMaxSize);
+				childPosition.Y += childOffset.Y;
 			}
 		}
 	}

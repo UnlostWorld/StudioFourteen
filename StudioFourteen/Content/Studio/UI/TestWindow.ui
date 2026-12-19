@@ -13,6 +13,9 @@
 		</Template>
 	</Resources>
 
-	<Button Template="ButtonTemplate" Content="Click Me!"/>
+	<Stack Direction="Vertical">
+		<TextBlock Text="Hello there!"/>
+		<Button Template="ButtonTemplate" Content="Click Me!"/>
+	</Stack>
 
 </Window>
