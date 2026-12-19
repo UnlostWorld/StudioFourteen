@@ -13,20 +13,37 @@
 //        @@@@@@@@@@@@@@                This software is licensed under the
 //            @@@@  @                  GNU AFFERO GENERAL PUBLIC LICENSE v3
 
-namespace StudioFourteen.Services.Markup.ValueParsers;
+namespace StudioFourteen.Services.Markup;
 
 using System;
+using System.Numerics;
 
-/// <summary>
-/// A special case parser for transforming strings into text blocks. used when `Content="Hello World`
-/// attributes are used.
-/// </summary>
-public class ElementParser : ParserBase<ElementBase>
+public abstract class UiElement : ElementBase
 {
-	protected override ElementBase ParseValue(string value)
+	protected Vector2 layoutPosition = Vector2.Zero;
+	protected Vector2 layoutSize = Vector2.Zero;
+
+	public enum HorizontalAlignments
 	{
-		TextBlock textBlock = new();
-		textBlock.Text = value;
-		return textBlock;
+		Stretch,
+		Left,
+		Middle,
+		Right,
+	}
+
+	public Margin Margin { get; set; }
+	public float Width { get; set; } = float.MaxValue;
+	public float Height { get; set; } = float.MaxValue;
+
+	public virtual void Layout(Vector2 position, Vector2 maxSize)
+	{
+		this.layoutPosition = position;
+		this.layoutSize = new Vector2(
+			MathF.Min(maxSize.X, this.Width),
+			MathF.Min(maxSize.Y, this.Height));
+	}
+
+	public virtual void Draw(DrawContext context)
+	{
 	}
 }

@@ -89,6 +89,9 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 
 		this.AllowBackgroundBlur = true;
 		this.RequestFocus = true;
+
+		this.window.Initialize();
+
 		this.IsOpen = true;
 	}
 }

@@ -19,24 +19,18 @@ using System;
 using System.Numerics;
 using System.Xml;
 
-public class ContentElement : ElementBase
+public class ContentElement : UiElement
 {
 	public Margin Padding { get; set; }
-	public ElementBase? Content { get; set; }
+	public UiElement? Content { get; set; }
 
 	public override void Parse(XmlElement element)
 	{
 		base.Parse(element);
 
-		if (element.FirstChild != null)
+		if (this.Content == null)
 		{
-			if (this.Content != null)
-				throw new Exception($"More than one content element defined on control: {element.Name}");
-
-			if (element.FirstChild is XmlElement childElement)
-			{
-				this.Content = Studio.Markup.Parse(childElement);
-			}
+			this.Content = this.GetChild<UiElement>();
 		}
 	}
 
@@ -66,5 +60,27 @@ public class ContentElement : ElementBase
 		{
 			this.Content.Draw(context);
 		}
+	}
+
+	protected override void OnApplyTemplate(ElementBase template)
+	{
+		base.OnApplyTemplate(template);
+
+		UiElement? uiTemplate = template.GetChild<UiElement>();
+		UiElement? uiTemplateInstance = uiTemplate?.Duplicate() as UiElement;
+
+		if (uiTemplateInstance == null)
+			throw new Exception("Failed to apply template to content element");
+
+		UiElement? oldContent = this.Content;
+
+		this.Content = uiTemplateInstance;
+		this.Content.Parent = this;
+
+		ContentElement? presenter = this.Content.GetDescendant<ContentElement>();
+		if (presenter == null)
+			throw new Exception("Content element template missing a content presenter");
+
+		presenter.Content = oldContent;
 	}
 }

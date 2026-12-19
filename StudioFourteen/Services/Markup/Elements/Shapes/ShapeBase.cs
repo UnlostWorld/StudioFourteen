@@ -17,7 +17,7 @@ namespace StudioFourteen.Services.Markup.Shapes;
 
 using StudioFourteen.Services.Rendering;
 
-public abstract class ShapeBase : ElementBase
+public abstract class ShapeBase : UiElement
 {
 	public float Thickness { get; set; } = 1;
 	public Color Stroke { get; set; } = Color.White;

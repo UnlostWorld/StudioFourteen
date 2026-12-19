@@ -18,19 +18,24 @@ namespace StudioFourteen.Services.Markup;
 using System;
 using System.Xml;
 using System.Reflection;
-using System.Numerics;
+using System.Collections.Generic;
 
-public abstract class ElementBase
+public abstract class ElementBase : IDisposable
 {
-	protected Vector2 layoutPosition = Vector2.Zero;
-	protected Vector2 layoutSize = Vector2.Zero;
+	private XmlElement? xmlElement;
 
-	public Margin Margin { get; set; }
-	public float Width { get; set; } = float.MaxValue;
-	public float Height { get; set; } = float.MaxValue;
+	public ElementBase? Parent { get; set; }
+	public List<ElementBase> Children { get; init; } = new();
+
+	public string? Name { get; set; }
+	public string? Template { get; set; }
+
+	public Resources? Resources { get; set; }
 
 	public virtual void Parse(XmlElement element)
 	{
+		this.xmlElement = element;
+
 		foreach(XmlAttribute attribute in element.Attributes)
 		{
 			PropertyInfo? property = this.GetType().GetProperty(attribute.Name);
@@ -50,17 +55,127 @@ public abstract class ElementBase
 				property.SetValue(this, value);
 			}
 		}
+
+		if (element.HasChildNodes)
+		{
+			foreach(object? childNode in element.ChildNodes)
+			{
+				if (childNode is XmlElement childXmlElement)
+				{
+					ElementBase childElement = Studio.Markup.Parse(childXmlElement);
+					childElement.Parent = this;
+					this.Children.Add(childElement);
+				}
+			}
+
+			this.Resources = this.GetChild<Resources>();
+		}
 	}
 
-	public virtual void Layout(Vector2 position, Vector2 maxSize)
+	public void Initialize()
 	{
-		this.layoutPosition = position;
-		this.layoutSize = new Vector2(
-			MathF.Min(maxSize.X, this.Width),
-			MathF.Min(maxSize.Y, this.Height));
+		foreach(ElementBase element in this.Children)
+		{
+			element.Initialize();
+		}
+
+		if (!string.IsNullOrEmpty(this.Template))
+		{
+			Template? template = this.GetResource<Template>(this.Template);
+			if (template == null)
+				throw new Exception($"Failed to find template: {this.Template}");
+
+			this.OnApplyTemplate(template);
+		}
 	}
 
-	public virtual void Draw(DrawContext context)
+	public ElementBase? GetChild(string name)
+	{
+		foreach(ElementBase element in this.Children)
+		{
+			if (element.Name == name)
+			{
+				return element;
+			}
+		}
+
+		return null;
+	}
+
+	public T? GetDescendant<T>()
+		where T : ElementBase
+	{
+		if (this is T tElement)
+			return tElement;
+
+		foreach(ElementBase childElement in this.Children)
+		{
+			T? childResult = childElement.GetDescendant<T>();
+			if (childResult != null)
+				return childResult;
+		}
+
+		return null;
+	}
+
+	public T? GetChild<T>()
+		where T : ElementBase
+	{
+		foreach(ElementBase element in this.Children)
+		{
+			if (element is T tElement)
+			{
+				return tElement;
+			}
+		}
+
+		return null;
+	}
+
+	public T? GetResource<T>(string name)
+		where T : ElementBase
+	{
+		ElementBase? element = this.GetResource(name);
+		if (element is T tElement)
+			return tElement;
+
+		return null;
+	}
+
+	public ElementBase? GetResource(string name)
+	{
+		if (this.Resources != null)
+		{
+			ElementBase? resource = this.Resources.GetChild(name);
+			if (resource != null)
+				return resource;
+		}
+
+		if (this.Parent != null)
+			return this.Parent.GetResource(name);
+
+		return null;
+	}
+
+	public ElementBase Duplicate()
+	{
+		if (this.xmlElement == null)
+			throw new Exception("Cannot duplicate an element that is not loaded");
+
+		return Studio.Markup.Parse(this.xmlElement);
+	}
+
+	public void Dispose()
+	{
+		foreach(ElementBase child in this.Children)
+		{
+			child.Dispose();
+		}
+
+		this.Children.Clear();
+	}
+
+	protected virtual void OnApplyTemplate(ElementBase template)
 	{
 	}
 }

@@ -27,9 +27,12 @@ public class MarkupService : IService
 {
 	private readonly List<Type> elements = new()
 	{
+		typeof(ContentElement),
 		typeof(Controls.Button),
-		typeof(ElementParser),
+		typeof(Resources),
 		typeof(Shapes.Rectangle),
+		typeof(Stack),
+		typeof(Template),
 		typeof(TextBlock),
 		typeof(Window),
 	};
@@ -37,10 +40,11 @@ public class MarkupService : IService
 	private readonly List<ParserBase> valueParsers = new()
 	{
 		new BoolParser(),
+		new ColorParser(),
 		new EnumParser(),
 		new FloatParser(),
 		new MarginParser(),
-		new ColorParser(),
+		new UiElementParser(),
 	};
 
 	private readonly global::Dalamud.Interface.Windowing.WindowSystem windowSystem = new("StudioFourteen");

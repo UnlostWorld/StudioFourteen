@@ -4,6 +4,15 @@
 	ResizeMode="Default"
 	Padding="6">
 
-	<Rectangle Height="256" Fill="#00000022" Stroke="#222222FF"/>
+	<Resources>
+		<Template Name="ButtonTemplate">
+			<Stack Height="32">
+				<Rectangle Fill="#00000022" Stroke="#222222FF"/>
+				<ContentElement Margin="6"/>
+			</Stack>
+		</Template>
+	</Resources>
+
+	<Button Template="ButtonTemplate" Content="Click Me!"/>
 
 </Window>
