@@ -15,6 +15,51 @@
 
 namespace StudioFourteen.Services.Markup.Controls;
 
+using System.Numerics;
+using global::Dalamud.Bindings.ImGui;
+
 public class Button : ControlBase
 {
+	private bool isMouseOver;
+	private bool isMouseDown;
+
+	public bool IsMouseOver
+	{
+		get => this.isMouseOver;
+		set
+		{
+			if (this.isMouseOver != value)
+			{
+				this.isMouseOver = value;
+				this.SetState("MouseOver", value);
+			}
+		}
+	}
+
+	public bool IsMouseDown
+	{
+		get => this.isMouseDown;
+		set
+		{
+			if (this.isMouseDown != value)
+			{
+				this.isMouseDown = value;
+				this.SetState("MouseDown", value);
+			}
+		}
+	}
+
+	public override void Draw(DrawContext context)
+	{
+		base.Draw(context);
+
+		Vector2 mousePos = ImGui.GetMousePos();
+
+		this.IsMouseOver = mousePos.X > this.LayoutPosition.X
+			&& mousePos.X < this.LayoutPosition.X + this.LayoutSize.X
+			&& mousePos.Y > this.LayoutPosition.Y
+			&& mousePos.Y < this.LayoutPosition.Y + this.LayoutSize.Y;
+
+		this.IsMouseDown = this.IsMouseOver && ImGui.IsMouseDown(0);
+	}
 }

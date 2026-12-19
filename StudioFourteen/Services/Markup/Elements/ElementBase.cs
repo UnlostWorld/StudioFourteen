@@ -20,7 +20,7 @@ using System.Xml;
 using System.Reflection;
 using System.Collections.Generic;
 
-public abstract class ElementBase : IDisposable
+public abstract class ElementBase : StackableProperties, IDisposable
 {
 	private XmlElement? xmlElement;
 
@@ -132,6 +132,21 @@ public abstract class ElementBase : IDisposable
 		return null;
 	}
 
+	public List<T> GetChildren<T>()
+		where T : ElementBase
+	{
+		List<T> results = new();
+		foreach(ElementBase element in this.Children)
+		{
+			if (element is T tElement)
+			{
+				results.Add(tElement);
+			}
+		}
+
+		return results;
+	}
+
 	public T? GetResource<T>(string name)
 		where T : ElementBase
 	{
@@ -175,7 +190,7 @@ public abstract class ElementBase : IDisposable
 		this.Children.Clear();
 	}
 
-	protected virtual void OnApplyTemplate(ElementBase template)
+	protected virtual void OnApplyTemplate(Template template)
 	{
 	}
 }

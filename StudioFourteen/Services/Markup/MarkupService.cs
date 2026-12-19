@@ -35,6 +35,7 @@ public class MarkupService : IService
 		typeof(Template),
 		typeof(TextBlock),
 		typeof(Window),
+		typeof(Setter),
 	};
 
 	private readonly List<ParserBase> valueParsers = new()

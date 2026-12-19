@@ -16,11 +16,14 @@
 namespace StudioFourteen.Services.Markup;
 
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using System.Xml;
 
 public class ContentElement : UiElement
 {
+	private readonly Dictionary<string, List<Setter>> stateSetters = new();
+
 	public Margin Padding { get; set; }
 	public UiElement? Content { get; set; }
 
@@ -62,7 +65,28 @@ public class ContentElement : UiElement
 		}
 	}
 
-	protected override void OnApplyTemplate(ElementBase template)
+	protected void SetState(string state, bool enabled)
+	{
+		if (this.Content == null)
+			return;
+
+		if (!this.stateSetters.ContainsKey(state))
+			return;
+
+		foreach(Setter setter in this.stateSetters[state])
+		{
+			if (enabled)
+			{
+				setter.Apply(this.Content);
+			}
+			else
+			{
+				setter.Revert(this.Content);
+			}
+		}
+	}
+
+	protected override void OnApplyTemplate(Template template)
 	{
 		base.OnApplyTemplate(template);
 
@@ -82,5 +106,18 @@ public class ContentElement : UiElement
 			throw new Exception("Content element template missing a content presenter");
 
 		presenter.Content = oldContent;
+
+		List<Setter> setters = template.GetChildren<Setter>();
+
+		foreach(Setter setter in setters)
+		{
+			if (setter.Condition == null)
+				continue;
+
+			if (!this.stateSetters.ContainsKey(setter.Condition))
+				this.stateSetters.Add(setter.Condition, new List<Setter>());
+
+			this.stateSetters[setter.Condition].Add(setter);
+		}
 	}
 }
