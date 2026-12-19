@@ -1,0 +1,48 @@
+// .                    @@             _____ _______ _    _ _____ _____ ____
+//          @       @@@@@             / ____|__   __| |  | |  __ \_   _/ __ \
+//         @@@  @@@@                 | (___    | |  | |  | | |  | || || |  | |
+//         @@@@@@@@@  @    @          \___ \   | |  | |  | | |  | || || |  | |
+//        @@@@       @@@@@@@          ____) |  | |  | |__| | |__| || || |__| |
+//    @@@@@             @@@          |_____/   |_|   \____/|_____/_____\____/
+//     @@@      @@@      @@        ___     _    _   _  __   _____  ___  ___  _  _
+//      @@    @@@@@@@    @@       |  _|  / _ \ | | | || _ \|_   _|| __|| __|| \| |
+//      @@    @@@@@@@    @   @    | __| | (_) || |_| ||   /  | |  | _| | _| | .` |
+//    @@@@      @@@      @@@@     |_|    \___/  \___/ |_|_\  |_|  |___||___||_|\_|
+//     @@@@             @@@        https://github.com/UnlostWorld/StudioFourteen
+//       @@@@@      @@@@@
+//        @@@@@@@@@@@@@@                This software is licensed under the
+//            @@@@  @                  GNU AFFERO GENERAL PUBLIC LICENSE v3
+
+namespace StudioFourteen.Services.Markup;
+
+public struct Margin
+{
+	public float Left;
+	public float Right;
+	public float Top;
+	public float Bottom;
+
+	public Margin(float l, float t, float r, float b)
+	{
+		this.Left = l;
+		this.Top = t;
+		this.Right = r;
+		this.Bottom = b;
+	}
+
+	public Margin(float horizontal, float vertical)
+	{
+		this.Left = horizontal;
+		this.Top = vertical;
+		this.Right = horizontal;
+		this.Bottom = vertical;
+	}
+
+	public Margin(float value)
+	{
+		this.Left = value;
+		this.Top = value;
+		this.Right = value;
+		this.Bottom = value;
+	}
+}

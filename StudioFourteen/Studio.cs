@@ -31,6 +31,7 @@ using StudioFourteen.Services.Library;
 using StudioFourteen.Services.Scene;
 using StudioFourteen.Services.Portraits;
 using StudioFourteen.Services.Interop;
+using StudioFourteen.Services.Markup;
 
 public sealed class Studio : IDalamudPlugin
 {
@@ -54,6 +55,7 @@ public sealed class Studio : IDalamudPlugin
 		Portraits = new();
 		Redraw = new();
 		Commands = new();
+		Markup = new();
 
 		IsInitialized = true;
 
@@ -89,6 +91,8 @@ public sealed class Studio : IDalamudPlugin
 	public static RedrawService Redraw { get; private set; } = null!;
 	public static CommandService Commands { get; private set; } = null!;
 
+	public static MarkupService Markup { get; private set; } = null!;
+
 	[PluginService] public static IPluginLog DalamudLog { get; private set; } = null!;
 	[PluginService] public static IDalamudPluginInterface PluginInterface { get; private set; } = null!;
 	[PluginService] public static ICommandManager DalamudCommandManager { get; private set; } = null!;
@@ -106,6 +110,7 @@ public sealed class Studio : IDalamudPlugin
 
 	public static void Open()
 	{
+		Markup.Test();
 	}
 
 	public static void Close()
@@ -132,6 +137,7 @@ public sealed class Studio : IDalamudPlugin
 			Scene.Dispose();
 			Portraits.Dispose();
 			Redraw.Dispose();
+			Markup.Dispose();
 		}
 		catch (Exception ex)
 		{

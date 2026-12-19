@@ -1,0 +1,9 @@
+<Window
+	Title="Hello World"
+	CanClose="false"
+	ResizeMode="Default"
+	Padding="6">
+
+	<Rectangle Height="256"/>
+
+</Window>

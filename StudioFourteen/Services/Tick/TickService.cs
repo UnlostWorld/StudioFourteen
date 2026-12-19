@@ -32,7 +32,6 @@ public enum TickChannels
 	Game,
 	LateGame,
 	Studio,
-	ImGuiDraw,
 	Ui,
 }
 
@@ -229,7 +228,7 @@ public partial class TickService : IService
 
 	private void OnImGuiDraw()
 	{
-		this.PerformTick(TickChannels.ImGuiDraw);
+		this.PerformTick(TickChannels.Ui);
 	}
 
 	public struct SwitchToTickChannel(TickChannels channel)
