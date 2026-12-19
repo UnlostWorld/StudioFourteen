@@ -40,6 +40,7 @@ public class MarkupService : IService
 		new EnumParser(),
 		new FloatParser(),
 		new MarginParser(),
+		new ColorParser(),
 	};
 
 	private readonly global::Dalamud.Interface.Windowing.WindowSystem windowSystem = new("StudioFourteen");

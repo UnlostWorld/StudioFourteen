@@ -15,15 +15,34 @@
 
 namespace StudioFourteen.Services.Markup.Shapes;
 
+using global::Dalamud.Bindings.ImGui;
+
 public class Rectangle : ShapeBase
 {
+	public float CornerRadius { get; set; } = 6;
+
 	public override void Draw(DrawContext context)
 	{
 		base.Draw(context);
 
+		ImDrawFlags flags = ImDrawFlags.RoundCornersAll;
+
+		if (this.Fill.A > 0)
+		{
+			context.DrawList.AddRectFilled(
+				this.layoutPosition,
+				this.layoutPosition + this.layoutSize,
+				this.Fill.ToImGuiColor(),
+				this.CornerRadius,
+				flags);
+		}
+
 		context.DrawList.AddRect(
 			this.layoutPosition,
 			this.layoutPosition + this.layoutSize,
-			uint.MaxValue);
+			this.Stroke.ToImGuiColor(),
+			this.CornerRadius,
+			flags,
+			this.Thickness);
 	}
 }

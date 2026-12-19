@@ -15,6 +15,11 @@
 
 namespace StudioFourteen.Services.Markup.Shapes;
 
+using StudioFourteen.Services.Rendering;
+
 public abstract class ShapeBase : ElementBase
 {
+	public float Thickness { get; set; } = 1;
+	public Color Stroke { get; set; } = Color.White;
+	public Color Fill { get; set; } = Color.Transparent;
 }

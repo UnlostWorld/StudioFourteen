@@ -4,6 +4,6 @@
 	ResizeMode="Default"
 	Padding="6">
 
-	<Rectangle Height="256"/>
+	<Rectangle Height="256" Fill="#00000022" Stroke="#222222FF"/>
 
 </Window>

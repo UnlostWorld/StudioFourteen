@@ -15,6 +15,8 @@
 
 namespace StudioFourteen.Services.Rendering;
 
+using System;
+using System.Globalization;
 using System.Numerics;
 using System.Runtime.InteropServices;
 
@@ -58,5 +60,30 @@ public struct Color
 			float.Lerp(from.G, to.G, p),
 			float.Lerp(from.B, to.B, p),
 			float.Lerp(from.A, to.A, p));
+	}
+
+	public static Color Parse(string value)
+	{
+		if (value.Length != 9 || value[0] != '#')
+			throw new FormatException("Color must be in #RRGGBBAA format.");
+
+		uint rgba = uint.Parse(
+			value.AsSpan(1),
+			NumberStyles.HexNumber,
+			CultureInfo.InvariantCulture);
+
+		byte r = (byte)rgba;
+		byte g = (byte)(rgba >> 24);
+		byte b = (byte)(rgba >> 16);
+		byte a = (byte)(rgba >> 8);
+		return new Color(r, g, b, a);
+	}
+
+	public uint ToImGuiColor()
+	{
+    	return (uint)(this.R * 255)
+			| ((uint)(this.G * 255) << 8)
+			| ((uint)(this.B * 255) << 16)
+			| ((uint)(this.A * 255) << 24);
 	}
 }
