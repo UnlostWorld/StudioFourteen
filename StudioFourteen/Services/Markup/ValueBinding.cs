@@ -24,37 +24,46 @@ public class ValueBinding : IDisposable
 	private readonly string propertyName;
 	private readonly ElementBase ownerElement;
 	private readonly PropertyInfo targetProperty;
-	private readonly INotifyPropertyChanged? originObject;
-	private readonly PropertyInfo? originProperty;
+	private object? originObject;
+	private PropertyInfo? originProperty;
 
 	public ValueBinding(Type type, string name, PropertyInfo targetProperty, ElementBase element)
 	{
 		this.propertyName = name;
 		this.ownerElement = element;
 		this.targetProperty = targetProperty;
+	}
 
-		if (!this.FindOriginProperty(element, name, out this.originObject, out this.originProperty))
-			throw new Exception($"Unable to locate binding property: {name}");
+	public void Attach()
+	{
+		if (this.FindOriginProperty(this.ownerElement, this.propertyName, out this.originObject, out this.originProperty) == false)
+			throw new Exception($"Unable to locate binding property: {this.propertyName}");
 
-		this.originObject?.PropertyChanged += this.OnPropertyChanged;
+		if (this.originObject is INotifyPropertyChanged notifyObject)
+			notifyObject.PropertyChanged += this.OnPropertyChanged;
+
 		this.UpdateValue();
 	}
 
 	public void Dispose()
 	{
-		this.originObject?.PropertyChanged -= this.OnPropertyChanged;
+		if (this.originObject is INotifyPropertyChanged notifyObject)
+			notifyObject.PropertyChanged -= this.OnPropertyChanged;
 	}
 
 	private bool FindOriginProperty(
 		ElementBase element,
 		string name,
-		out INotifyPropertyChanged? obj,
+		out object? obj,
 		out PropertyInfo? property)
 	{
-		// TODO: DataContext.
 		obj = element;
 
-		property = element.GetType().GetProperty(name);
+		if (element.DataContext != null)
+			obj = element.DataContext;
+
+		property = obj.GetType().GetProperty(name);
+
 		if (property != null && property != this.targetProperty)
 			return true;
 

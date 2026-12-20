@@ -57,10 +57,9 @@ public partial class List : Stack
 		{
 			ListItem item = new ListItem();
 			item.Template = this.ItemTemplate;
-			item.Value = obj;
+			item.DataContext = obj;
 			item.Parent = this;
 			this.Children.Add(item);
-			item.Content = new Rectangle();
 			item.Initialize();
 		}
 	}
@@ -68,10 +67,4 @@ public partial class List : Stack
 
 public partial class ListItem : ContentElement
 {
-	[ObservableProperty] public partial object? Value { get; set; }
-
-	protected override void OnApplyTemplate(Template template)
-	{
-		base.OnApplyTemplate(template);
-	}
 }

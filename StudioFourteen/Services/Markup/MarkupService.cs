@@ -28,6 +28,7 @@ public class MarkupService : IService
 		typeof(ContentPresenter),
 		typeof(Controls.Button),
 		typeof(IconBlock),
+		typeof(Image),
 		typeof(List),
 		typeof(Resources),
 		typeof(Setter),

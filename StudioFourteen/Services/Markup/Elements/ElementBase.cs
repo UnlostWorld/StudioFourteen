@@ -30,6 +30,7 @@ public abstract class ElementBase : StackableProperties, IDisposable
 
 	public string? Name { get; set; }
 	public string? Template { get; set; }
+	public object? DataContext { get; set; }
 
 	public Resources? Resources { get; set; }
 
@@ -82,7 +83,7 @@ public abstract class ElementBase : StackableProperties, IDisposable
 		}
 	}
 
-	public void Initialize()
+	public virtual void Initialize()
 	{
 		foreach(ElementBase element in this.Children)
 		{
@@ -90,6 +91,11 @@ public abstract class ElementBase : StackableProperties, IDisposable
 		}
 
 		this.ApplyTemplate();
+
+		foreach(ValueBinding binding in this.bindings)
+		{
+			binding.Attach();
+		}
 	}
 
 	public ElementBase? GetChild(string name)
@@ -183,7 +189,7 @@ public abstract class ElementBase : StackableProperties, IDisposable
 		return Studio.Markup.Parse(this.xmlElement);
 	}
 
-	public void Dispose()
+	public virtual void Dispose()
 	{
 		foreach(ElementBase child in this.Children)
 		{

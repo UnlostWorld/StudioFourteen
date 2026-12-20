@@ -23,6 +23,7 @@ using FFXIVClientStructs.FFXIV.Client.Graphics.Render;
 using FFXIVClientStructs.FFXIV.Client.System.Memory;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using ImageMagick;
+using ImageMagick.Drawing;
 using SharpDX.Direct3D11;
 using StudioFourteen.Services.Rendering;
 using Device = SharpDX.Direct3D11.Device;
@@ -128,6 +129,17 @@ public partial class Portrait : IDisposable
 			Directory.CreateDirectory(dir);
 
 		string path = $"{dir}{name}.png";
+
+		MagickImage mask = new ("xc:black", 100, 100);
+		mask.Settings.FillColor = MagickColors.White;
+		mask.Draw(new DrawableCircle(50, 50, 50, 90));
+		mask.HasAlpha = false;
+
+		image.Resize(100, 256);
+		image.Composite(mask, CompositeOperator.CopyAlpha);
+
+		MagickGeometry geo = new(100);
+		image.Crop(geo);
 
 		image.Write(path, MagickFormat.Png);
 		image.Dispose();

@@ -19,4 +19,7 @@ using System;
 
 public class Template : ElementBase
 {
+	public override void Initialize()
+	{
+	}
 }
