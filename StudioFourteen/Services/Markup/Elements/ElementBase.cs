@@ -161,7 +161,7 @@ public abstract class ElementBase : StackableProperties, IDisposable
 	{
 		if (this.Resources != null)
 		{
-			ElementBase? resource = this.Resources.GetChild(name);
+			ElementBase? resource = this.Resources.FindResource(name);
 			if (resource != null)
 				return resource;
 		}

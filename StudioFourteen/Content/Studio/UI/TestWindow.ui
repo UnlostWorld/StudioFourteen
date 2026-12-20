@@ -4,16 +4,8 @@
 	ResizeMode="Default"
 	Padding="6">
 
-	<Resources>
-		<Template Name="ButtonTemplate">
-			<Setter Condition="MouseOver" Target="BackgroundRect" Property="Fill" Value="#22222222"/>
-			<Setter Condition="MouseDown" Target="BackgroundRect" Property="Stroke" Value="#22222222"/>
-
-			<Stack>
-				<Rectangle Name="BackgroundRect" Fill="#00000022" Stroke="#222222FF"/>
-				<ContentElement Margin="6"/>
-			</Stack>
-		</Template>
+	<Resources Name="Window Resources">
+		<Resources Name="external resource button" Source="UI/Templates/Button.ui"/>
 	</Resources>
 
 	<Stack Direction="Vertical">

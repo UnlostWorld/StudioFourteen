@@ -1,0 +1,11 @@
+<Resources Name="button resources">
+	<Template Name="ButtonTemplate">
+		<Setter Condition="MouseOver" Target="BackgroundRect" Property="Fill" Value="#22222222"/>
+		<Setter Condition="MouseDown" Target="BackgroundRect" Property="Stroke" Value="#22222222"/>
+
+		<Stack>
+			<Rectangle Name="BackgroundRect" Fill="#00000022" Stroke="#222222FF"/>
+			<ContentElement Margin="6"/>
+		</Stack>
+	</Template>
+</Resources>
