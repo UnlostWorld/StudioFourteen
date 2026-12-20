@@ -16,17 +16,20 @@
 			<Rectangle Template="WindowBackgroundShape" />
 
 			<Stack Direction="Horizontal" Margin="5" Spacing="6">
-				<Button>
+
+				<Button Clicked="CloseStudio">
 					<IconBlock Icon="Times"/>
 				</Button>
-				<Button Content="Untitled Scene *" Width="128"/>
-				<Button>
+
+				<Button IsEnabled="False" Content="Untitled Scene *" Width="128"/>
+
+				<Button IsEnabled="False">
 					<IconBlock Icon="Book"/>
 				</Button>
-				<Button>
+				<Button IsEnabled="False">
 					<IconBlock Icon="Undo"/>
 				</Button>
-				<Button>
+				<Button IsEnabled="False">
 					<IconBlock Icon="Redo"/>
 				</Button>
 			</Stack>

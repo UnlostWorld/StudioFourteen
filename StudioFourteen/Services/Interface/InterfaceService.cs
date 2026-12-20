@@ -16,29 +16,30 @@
 namespace StudioFourteen.Services.Interface;
 
 using System;
-using System.Numerics;
-using global::Dalamud.Bindings.ImGui;
+using System.Collections.Generic;
 using StudioFourteen.Services.Markup;
 
 public class InterfaceService : IService
 {
 	private readonly global::Dalamud.Interface.Windowing.WindowSystem windowSystem = new("StudioFourteen");
+	private readonly Queue<Window> pendingWindowClosures = new();
+
+	private Window? outlinerWindow;
 
 	public InterfaceService()
 	{
 		Studio.Tick.Add(Tick.TickChannels.Ui, this.OnUiTick);
 	}
 
-	public void Test()
+	public void Open()
 	{
-		try
-		{
-			this.OpenWindow("UI/Outliner.ui");
-		}
-		catch(Exception ex)
-		{
-			Studio.Log.Error(ex, "Error creating test window");
-		}
+		this.outlinerWindow = this.OpenWindow("UI/Outliner.ui");
+	}
+
+	public void Close()
+	{
+		if (this.outlinerWindow != null)
+			this.CloseWindow(this.outlinerWindow);
 	}
 
 	public void Dispose()
@@ -59,11 +60,7 @@ public class InterfaceService : IService
 
 	public void CloseWindow(Window window)
 	{
-		if (window.Host == null)
-			return;
-
-		this.windowSystem.RemoveWindow(window.Host);
-		window.Host.Dispose();
+		this.pendingWindowClosures.Enqueue(window);
 	}
 
 	private void OnUiTick()
@@ -75,6 +72,15 @@ public class InterfaceService : IService
 		catch(Exception ex)
 		{
 			Studio.Log.Error(ex, "Error in window drawing.");
+		}
+
+		while(this.pendingWindowClosures.TryDequeue(out Window? window) && window != null)
+		{
+			if (window.Host != null)
+			{
+				this.windowSystem.RemoveWindow(window.Host);
+				window.Host.Dispose();
+			}
 		}
 	}
 }

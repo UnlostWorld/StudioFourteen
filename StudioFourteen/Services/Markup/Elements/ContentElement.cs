@@ -22,6 +22,7 @@ using System.Xml;
 
 public class ContentElement : UiElement
 {
+	private readonly Dictionary<string, bool> states = new();
 	private readonly Dictionary<string, List<Setter>> stateSetters = new();
 
 	public Margin Padding { get; set; }
@@ -67,6 +68,8 @@ public class ContentElement : UiElement
 
 	protected void SetState(string state, bool enabled)
 	{
+		this.states[state] = enabled;
+
 		if (this.Content == null)
 			return;
 
@@ -118,6 +121,11 @@ public class ContentElement : UiElement
 				this.stateSetters.Add(setter.Condition, new List<Setter>());
 
 			this.stateSetters[setter.Condition].Add(setter);
+
+			if (this.states.TryGetValue(setter.Condition, out bool value) && value == true)
+			{
+				setter.Apply(this.Content);
+			}
 		}
 	}
 }

@@ -56,6 +56,18 @@ public class StackableProperties : ObservableObject
 		propertyInfo.SetValue(this, this.propertyStacks[property].CurrentValue);
 	}
 
+	protected void ApplyPropertyStacks()
+	{
+		foreach((string name, PropertyStack stack) in this.propertyStacks)
+		{
+			PropertyInfo? propertyInfo = this.GetType().GetProperty(name);
+			if (propertyInfo == null)
+				throw new Exception($"Unable to locate property: {name}");
+
+			propertyInfo.SetValue(this, stack.CurrentValue);
+		}
+	}
+
 	private struct PropertySetter
 	{
 		public object? Owner;

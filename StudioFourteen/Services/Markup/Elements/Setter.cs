@@ -15,6 +15,8 @@
 
 namespace StudioFourteen.Services.Markup;
 
+using System;
+
 public class Setter : ElementBase
 {
 	public string? Condition { get; set; }
@@ -25,17 +27,17 @@ public class Setter : ElementBase
 	public void Apply(ElementBase element)
 	{
 		if (this.Value == null)
-			return;
+			throw new Exception("Setter missing a value");
 
 		if (this.Property == null)
-			return;
+			throw new Exception("Setter missing a property");
 
 		ElementBase? target = element;
 		if (this.Target != null)
 			target = element.GetChild(this.Target);
 
 		if (target == null)
-			return;
+			throw new Exception("Failed to find target for setter");
 
 		target.PushProperty(this, this.Property, this.Value);
 	}

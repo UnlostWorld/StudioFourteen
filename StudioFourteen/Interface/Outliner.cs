@@ -65,7 +65,6 @@ public partial class Outliner : Window
 	[ObservableProperty]
 	public partial ObservableCollection<AvailableObject> AvailableObjects { get; private set; }
 
-	[RelayCommand]
 	public void CloseStudio()
 	{
 		Studio.Close();

@@ -17,4 +17,18 @@ namespace StudioFourteen.Services.Markup.Controls;
 
 public abstract class ControlBase : ContentElement
 {
+	private bool isEnabled = true;
+
+	public bool IsEnabled
+	{
+		get => this.isEnabled;
+		set
+		{
+			if (this.isEnabled != value)
+			{
+				this.isEnabled = value;
+				this.SetState("Disabled", !value);
+			}
+		}
+	}
 }

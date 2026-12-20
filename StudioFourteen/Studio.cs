@@ -112,12 +112,13 @@ public sealed class Studio : IDalamudPlugin
 
 	public static void Open()
 	{
-		Interface.Test();
+		Interface.Open();
 	}
 
 	public static void Close()
 	{
 		Scene.ClearSelection();
+		Interface.Close();
 	}
 
 	public void Dispose()

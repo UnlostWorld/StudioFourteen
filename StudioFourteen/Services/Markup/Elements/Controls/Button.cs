@@ -63,6 +63,9 @@ public class Button : ControlBase
 	{
 		base.Draw(context);
 
+		if (!this.IsEnabled)
+			return;
+
 		Vector2 mousePos = ImGui.GetMousePos();
 
 		this.IsMouseOver = mousePos.X > this.LayoutPosition.X
