@@ -13,19 +13,31 @@
 //        @@@@@@@@@@@@@@                This software is licensed under the
 //            @@@@  @                  GNU AFFERO GENERAL PUBLIC LICENSE v3
 
-namespace StudioFourteen.Services.Interface;
+namespace StudioFourteen.Services.Markup.Shapes;
 
-using CommunityToolkit.Mvvm.ComponentModel;
-using StudioFourteen.Services.Markup;
+using System;
+using System.Numerics;
 
-public partial class TestWindow : Window
+public class Circle : ShapeBase
 {
-	private int count = 0;
-
-	[ObservableProperty] public partial string? Text { get; set; } = "Click Me!";
-
-	public void OnClicked()
+	public override void Draw(DrawContext context)
 	{
-		this.Text = $"Clicked {++this.count} times";
+		base.Draw(context);
+
+		Vector2 pos = this.LayoutPosition + (this.LayoutSize / 2);
+		float radius = MathF.Min(this.layoutSize.X, this.LayoutSize.Y) / 2;
+
+		if (this.Fill.A > 0)
+		{
+			context.DrawList.AddCircleFilled(
+				pos,
+				radius,
+				this.Fill.ToImGuiColor());
+		}
+
+		context.DrawList.AddCircle(
+			pos,
+			radius,
+			this.Stroke.ToImGuiColor());
 	}
 }

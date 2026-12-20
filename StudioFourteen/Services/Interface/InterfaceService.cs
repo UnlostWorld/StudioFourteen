@@ -33,7 +33,7 @@ public class InterfaceService : IService
 	{
 		try
 		{
-			this.OpenWindow("UI/TestWindow.ui");
+			this.OpenWindow("UI/Outliner.ui");
 		}
 		catch(Exception ex)
 		{
@@ -68,16 +68,6 @@ public class InterfaceService : IService
 
 	private void OnUiTick()
 	{
-		ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding, 12);
-
-		// Hide the window resize grips
-		ImGui.PushStyleColor(ImGuiCol.ResizeGrip, new Vector4(0, 0, 0, 0));
-		ImGui.PushStyleColor(ImGuiCol.ResizeGripActive, new Vector4(0, 0, 0, 0));
-		ImGui.PushStyleColor(ImGuiCol.ResizeGripHovered, new Vector4(0, 0, 0, 0));
-
-		// Set window background
-		ImGui.PushStyleColor(ImGuiCol.WindowBg, new Vector4(0.05f, 0.05f, 0.05f, 1.0f));
-
 		try
 		{
 			this.windowSystem.Draw();
@@ -85,14 +75,6 @@ public class InterfaceService : IService
 		catch(Exception ex)
 		{
 			Studio.Log.Error(ex, "Error in window drawing.");
-		}
-		finally
-		{
-			ImGui.PopStyleColor();
-			ImGui.PopStyleColor();
-			ImGui.PopStyleColor();
-			ImGui.PopStyleColor();
-			ImGui.PopStyleVar();
 		}
 	}
 }

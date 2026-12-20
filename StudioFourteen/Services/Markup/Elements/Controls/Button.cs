@@ -57,6 +57,8 @@ public class Button : ControlBase
 		}
 	}
 
+	protected override string? DefaultTemplate => "Button";
+
 	public override void Draw(DrawContext context)
 	{
 		base.Draw(context);

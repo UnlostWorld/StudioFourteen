@@ -34,6 +34,8 @@ public abstract class ElementBase : StackableProperties, IDisposable
 
 	public Resources? Resources { get; set; }
 
+	protected virtual string? DefaultTemplate => null;
+
 	public virtual void Parse(XmlElement element)
 	{
 		this.xmlElement = element;
@@ -88,14 +90,7 @@ public abstract class ElementBase : StackableProperties, IDisposable
 			element.Initialize();
 		}
 
-		if (!string.IsNullOrEmpty(this.Template))
-		{
-			Template? template = this.GetResource<Template>(this.Template);
-			if (template == null)
-				throw new Exception($"Failed to find template: {this.Template}");
-
-			this.OnApplyTemplate(template);
-		}
+		this.ApplyTemplate();
 	}
 
 	public ElementBase? GetChild(string name)
@@ -199,7 +194,31 @@ public abstract class ElementBase : StackableProperties, IDisposable
 		this.Children.Clear();
 	}
 
+	protected void ApplyTemplate()
+	{
+		string? templateName = this.Template;
+		if (string.IsNullOrEmpty(templateName))
+			templateName = this.DefaultTemplate;
+
+		if (!string.IsNullOrEmpty(templateName))
+		{
+			Template? template = this.GetResource<Template>(templateName);
+			if (template == null)
+				throw new Exception($"Failed to find template: {templateName}");
+
+			this.OnApplyTemplate(template);
+		}
+	}
+
 	protected virtual void OnApplyTemplate(Template template)
 	{
+		List<Setter> setters = template.GetChildren<Setter>();
+		foreach(Setter setter in setters)
+		{
+			if (string.IsNullOrEmpty(setter.Condition))
+			{
+				setter.Apply(this);
+			}
+		}
 	}
 }

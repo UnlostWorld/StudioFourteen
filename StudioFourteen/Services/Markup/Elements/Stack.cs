@@ -28,6 +28,7 @@ public class Stack : UiElement
 
 	public Directions Direction { get; set; } = Directions.Z;
 	public Margin Padding { get; set; }
+	public float Spacing { get; set; } = 0;
 
 	public override void Layout(Vector2 position, Vector2 maxSize)
 	{
@@ -58,13 +59,22 @@ public class Stack : UiElement
 				if (element is UiElement uiElement)
 				{
 					uiElement.Layout(childPosition, childMaxSize);
-					childPosition.Y += uiElement.LayoutSize.Y;
-					childMaxSize.Y -= uiElement.LayoutSize.Y;
+					childPosition.Y += uiElement.LayoutSize.Y + this.Spacing;
+					childMaxSize.Y -= uiElement.LayoutSize.Y + this.Spacing;
 				}
 			}
 		}
 		else if (this.Direction == Directions.Horizontal)
 		{
+			foreach(ElementBase element in this.Children)
+			{
+				if (element is UiElement uiElement)
+				{
+					uiElement.Layout(childPosition, childMaxSize);
+					childPosition.X += uiElement.LayoutSize.X + this.Spacing;
+					childMaxSize.X -= uiElement.LayoutSize.X + this.Spacing;
+				}
+			}
 		}
 	}
 

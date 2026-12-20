@@ -1,0 +1,28 @@
+<Outliner
+	Title="Outliner"
+	CanClose="false"
+	ResizeMode="NoResize"
+	Padding="6"
+	Width="303">
+
+	<Resources>
+		<Resources Source="UI/Templates/Button.ui"/>
+		<Resources Source="UI/Templates/Window.ui"/>
+	</Resources>
+
+	<Stack Direction="Vertical">
+		<Stack Height="42">
+			<Rectangle Template="WindowShadowShape" />
+			<Rectangle Template="WindowBackgroundShape" />
+
+			<Stack Direction="Horizontal" Margin="5" Spacing="6">
+				<Button Content="X"/>
+				<Button Content="Untitled Scene *" Width="128"/>
+				<Button Content="L"/>
+				<Button Content="U"/>
+				<Button Content="R"/>
+			</Stack>
+		</Stack>
+	</Stack>
+
+</Outliner>

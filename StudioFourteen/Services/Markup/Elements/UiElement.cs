@@ -23,9 +23,21 @@ public abstract class UiElement : ElementBase
 	protected Vector2 layoutPosition;
 	protected Vector2 layoutSize;
 
+	public enum HorizontalAlignments
+	{
+		Stretch,
+		Left,
+		Center,
+		Right,
+	}
+
 	public Margin Margin { get; set; }
+	public float MinWidth { get; set; } = 0;
 	public float Width { get; set; } = float.MaxValue;
+	public float MinHeight { get; set; } = 0;
 	public float Height { get; set; } = float.MaxValue;
+
+	public HorizontalAlignments HorizontalAlignment { get; set; }
 
 	public Vector2 LayoutPosition => this.layoutPosition;
 	public Vector2 LayoutSize => this.layoutSize;
@@ -33,9 +45,31 @@ public abstract class UiElement : ElementBase
 	public virtual void Layout(Vector2 position, Vector2 maxSize)
 	{
 		this.layoutPosition = position;
-		this.layoutSize = new Vector2(
-			MathF.Min(maxSize.X, this.Width),
-			MathF.Min(maxSize.Y, this.Height));
+
+		if (this.HorizontalAlignment == HorizontalAlignments.Stretch)
+		{
+			this.layoutSize = maxSize;
+		}
+		else
+		{
+			// TODO: Get the desired size of children elements...
+			this.layoutSize.X = 0;
+			this.layoutSize.Y = 0;
+		}
+
+		this.layoutPosition.X += this.Margin.Left;
+		this.layoutPosition.Y += this.Margin.Top;
+
+		if (this.Width != float.MaxValue)
+			this.layoutSize.X = this.Width;
+
+		if (this.Height != float.MaxValue)
+			this.layoutSize.Y = this.Height;
+
+		this.layoutSize.X -= this.Margin.Left + this.Margin.Right;
+		this.layoutSize.Y -= this.Margin.Top + this.Margin.Bottom;
+		this.layoutSize.X = MathF.Max(this.layoutSize.X, this.MinWidth);
+		this.layoutSize.Y = MathF.Max(this.layoutSize.Y, this.MinHeight);
 	}
 
 	public virtual void Draw(DrawContext context)

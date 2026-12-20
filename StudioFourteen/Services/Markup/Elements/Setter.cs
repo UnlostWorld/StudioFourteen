@@ -22,24 +22,33 @@ public class Setter : ElementBase
 	public string? Property { get; set; }
 	public string? Value { get; set; }
 
-	public void Apply(UiElement element)
+	public void Apply(ElementBase element)
 	{
-		if (this.Target == null || this.Property == null || this.Value == null)
+		if (this.Value == null)
 			return;
 
-		ElementBase? target = element.GetChild(this.Target);
+		if (this.Property == null)
+			return;
+
+		ElementBase? target = element;
+		if (this.Target != null)
+			target = element.GetChild(this.Target);
+
 		if (target == null)
 			return;
 
 		target.PushProperty(this, this.Property, this.Value);
 	}
 
-	public void Revert(UiElement element)
+	public void Revert(ElementBase element)
 	{
-		if (this.Target == null || this.Property == null)
+		if (this.Property == null)
 			return;
 
-		ElementBase? target = element.GetChild(this.Target);
+		ElementBase? target = element;
+		if (this.Target != null)
+			target = element.GetChild(this.Target);
+
 		if (target == null)
 			return;
 

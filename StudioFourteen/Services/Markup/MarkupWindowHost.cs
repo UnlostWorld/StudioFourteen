@@ -70,7 +70,8 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		this.Flags = ImGuiWindowFlags.None;
 		this.Flags |= ImGuiWindowFlags.NoCollapse;
 		this.Flags |= ImGuiWindowFlags.NoTitleBar;
-		this.BgAlpha = 0.85f;
+		this.Flags |= ImGuiWindowFlags.NoBackground;
+		this.AllowBackgroundBlur = false;
 
 		if (this.Window.ResizeMode != Window.ResizeModes.Default)
 		{
@@ -86,12 +87,16 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		constraints.MaximumSize = new Vector2(1920, 1080);
 		this.SizeConstraints = constraints;
 
-		/*Vector2 size = default;
-		size.X = 800;
-		size.Y = 600;
-		this.Size = size;*/
+		Vector2 size = default;
 
-		this.AllowBackgroundBlur = true;
+		if (this.Window.Width > 0 && this.Window.Width < float.MaxValue)
+			size.X = this.Window.Width;
+
+		if (this.Window.Height > 0 && this.Window.Height < float.MaxValue)
+			size.Y = this.Window.Height;
+
+		this.Size = size;
+
 		this.RequestFocus = true;
 
 		this.Window.Initialize();

@@ -18,7 +18,7 @@ namespace StudioFourteen.Services.Markup;
 using System;
 using System.Collections.Generic;
 using System.Xml;
-using StudioFourteen.Services.Interface;
+using StudioFourteen.Interface;
 using StudioFourteen.Services.Markup.ValueParsers;
 
 public class MarkupService : IService
@@ -28,6 +28,7 @@ public class MarkupService : IService
 		typeof(ContentElement),
 		typeof(Controls.Button),
 		typeof(Resources),
+		typeof(Shapes.Circle),
 		typeof(Shapes.Rectangle),
 		typeof(Stack),
 		typeof(Template),
@@ -35,7 +36,7 @@ public class MarkupService : IService
 		typeof(Window),
 		typeof(Setter),
 
-		typeof(TestWindow),
+		typeof(Outliner),
 	};
 
 	private readonly List<ParserBase> valueParsers = new()
