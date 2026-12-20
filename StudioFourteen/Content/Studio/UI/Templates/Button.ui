@@ -24,7 +24,33 @@
 				Stroke="#555555FF"
 				CornerRadius="16"/>
 
-			<ContentElement
+			<ContentPresenter
+				Padding="4,3"
+				Margin="6"/>
+		</Stack>
+	</Template>
+
+	<Template Name="CircleButton">
+		<Setter Condition="MouseOver" Target="Background" Property="Fill" Value="#333333FF"/>
+		<Setter Condition="MouseOver" Target="Background" Property="Stroke" Value="#888888FF"/>
+		<Setter Condition="MouseDown" Target="Background" Property="Fill" Value="#111111FF"/>
+
+		<Setter Condition="Disabled" Target="Background" Property="Fill" Value="#222222FF"/>
+		<Setter Condition="Disabled" Target="Background" Property="Stroke" Value="#111111FF"/>
+		<Setter Condition="Disabled" Target="Shadow" Property="Stroke" Value="#00000000"/>
+
+		<Stack>
+			<Circle
+				Name="Shadow"
+				Stroke="#000000FF"/>
+
+			<Circle
+				Name="Background"
+				Margin="1"
+				Fill="#222222FF"
+				Stroke="#555555FF"/>
+
+			<ContentPresenter
 				Padding="4,3"
 				Margin="6"/>
 		</Stack>

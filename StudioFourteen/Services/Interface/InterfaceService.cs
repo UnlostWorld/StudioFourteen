@@ -33,7 +33,14 @@ public class InterfaceService : IService
 
 	public void Open()
 	{
-		this.outlinerWindow = this.OpenWindow("UI/Outliner.ui");
+		try
+		{
+			this.outlinerWindow = this.OpenWindow("UI/Outliner.ui");
+		}
+		catch (Exception ex)
+		{
+			Studio.Log.Error(ex, "Unable to open Studio interface");
+		}
 	}
 
 	public void Close()
@@ -44,7 +51,18 @@ public class InterfaceService : IService
 
 	public void Dispose()
 	{
+		this.Close();
+
 		Studio.Tick.Remove(Tick.TickChannels.Ui, this.OnUiTick);
+
+		while(this.pendingWindowClosures.TryDequeue(out Window? window) && window != null)
+		{
+			if (window.Host != null)
+			{
+				this.windowSystem.RemoveWindow(window.Host);
+				window.Host.Dispose();
+			}
+		}
 	}
 
 	public Window OpenWindow(string path)

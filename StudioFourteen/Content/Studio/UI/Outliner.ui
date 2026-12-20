@@ -3,11 +3,17 @@
 	CanClose="false"
 	ResizeMode="NoResize"
 	Padding="6"
-	Width="303">
+	Width="303"
+	Height="1024">
 
 	<Resources>
 		<Resources Source="UI/Templates/Button.ui"/>
 		<Resources Source="UI/Templates/Window.ui"/>
+
+		<Template Name="SceneObject">
+			<Button Margin="6" Template="CircleButton" Height="64" Width="64"/>
+		</Template>
+
 	</Resources>
 
 	<Stack Direction="Vertical">
@@ -21,7 +27,7 @@
 					<IconBlock Icon="Times"/>
 				</Button>
 
-				<Button IsEnabled="False" Content="Untitled Scene *" Width="128"/>
+				<Button IsEnabled="False" Content="Untitled Scene" Width="128"/>
 
 				<Button IsEnabled="False">
 					<IconBlock Icon="Book"/>
@@ -34,6 +40,13 @@
 				</Button>
 			</Stack>
 		</Stack>
+
+		<List Items="$SceneObjects" ItemTemplate="SceneObject" Direction="Vertical" Height="128"/>
+
+		<Button IsEnabled="False">
+			<IconBlock Icon="Plus"/>
+		</Button>
+
 	</Stack>
 
 </Outliner>

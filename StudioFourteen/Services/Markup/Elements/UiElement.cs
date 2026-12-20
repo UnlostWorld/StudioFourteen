@@ -74,5 +74,9 @@ public abstract class UiElement : ElementBase
 
 	public virtual void Draw(DrawContext context)
 	{
+		/*context.DrawList.AddRect(
+			this.LayoutPosition,
+			this.LayoutPosition + this.LayoutSize,
+			uint.MaxValue);*/
 	}
 }

@@ -19,7 +19,6 @@ using System;
 using System.Xml;
 using System.Reflection;
 using System.Collections.Generic;
-using System.ComponentModel;
 
 public abstract class ElementBase : StackableProperties, IDisposable
 {
@@ -194,7 +193,7 @@ public abstract class ElementBase : StackableProperties, IDisposable
 		this.Children.Clear();
 	}
 
-	protected void ApplyTemplate()
+	public void ApplyTemplate()
 	{
 		string? templateName = this.Template;
 		if (string.IsNullOrEmpty(templateName))

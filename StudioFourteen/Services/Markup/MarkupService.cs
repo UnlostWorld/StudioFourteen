@@ -25,17 +25,18 @@ public class MarkupService : IService
 {
 	private readonly List<Type> elements = new()
 	{
-		typeof(ContentElement),
+		typeof(ContentPresenter),
 		typeof(Controls.Button),
 		typeof(IconBlock),
+		typeof(List),
 		typeof(Resources),
+		typeof(Setter),
 		typeof(Shapes.Circle),
 		typeof(Shapes.Rectangle),
 		typeof(Stack),
 		typeof(Template),
 		typeof(TextBlock),
 		typeof(Window),
-		typeof(Setter),
 
 		typeof(Outliner),
 	};

@@ -20,7 +20,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Xml;
 
-public class ContentElement : UiElement
+public abstract class ContentElement : UiElement
 {
 	private readonly Dictionary<string, bool> states = new();
 	private readonly Dictionary<string, List<Setter>> stateSetters = new();
@@ -101,14 +101,15 @@ public class ContentElement : UiElement
 
 		UiElement? oldContent = this.Content;
 
+		uiTemplateInstance.Parent = this;
+		uiTemplateInstance.Initialize();
+
 		this.Content = uiTemplateInstance;
 		this.Content.Parent = this;
 
-		ContentElement? presenter = this.Content.GetDescendant<ContentElement>();
-		if (presenter == null)
-			throw new Exception("Content element template missing a content presenter");
-
-		presenter.Content = oldContent;
+		ContentPresenter? innerPresenter = this.Content.GetDescendant<ContentPresenter>();
+		if (innerPresenter != null && oldContent != null)
+			innerPresenter.Content = oldContent;
 
 		List<Setter> setters = template.GetChildren<Setter>();
 

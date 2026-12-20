@@ -44,7 +44,7 @@ public class PortraitService : IService
 	{
 		if (this.current != null)
 		{
-			this.current.OnGameTick();
+			////this.current.OnGameTick();
 
 			if (this.current.IsDone)
 				this.current = null;
