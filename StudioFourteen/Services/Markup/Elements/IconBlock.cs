@@ -15,6 +15,8 @@
 
 namespace StudioFourteen.Services.Markup;
 
+using System.Numerics;
+using global::Dalamud.Bindings.ImGui;
 using global::Dalamud.Interface;
 using StudioFourteen.Services.Rendering;
 
@@ -22,6 +24,31 @@ public class IconBlock : UiElement
 {
 	public FontAwesomeIcon Icon { get; set; } = FontAwesomeIcon.None;
 	public Color Foreground { get; set; } = Color.White;
+	public float IconSize { get; set; } = 12;
+
+	public override Vector2 GetDesiredSize()
+	{
+		int remainder;
+		Vector2 desiredSize = ImGui.CalcTextSizeA(
+				UiBuilder.IconFont,
+				this.IconSize,
+				float.MaxValue,
+				-1,
+				this.Icon.ToIconString(),
+				out remainder);
+
+		if (this.Width != float.MaxValue)
+		{
+			desiredSize.X = this.Width;
+		}
+
+		if (this.Height != float.MaxValue)
+		{
+			desiredSize.Y = this.Height;
+		}
+
+		return desiredSize;
+	}
 
 	public override void Draw(DrawContext context)
 	{
@@ -32,7 +59,7 @@ public class IconBlock : UiElement
 
 		context.DrawList.AddText(
 			UiBuilder.IconFont,
-			12,
+			this.IconSize,
 			this.LayoutPosition,
 			this.Foreground.ToImGuiColor(),
 			this.Icon.ToIconString());

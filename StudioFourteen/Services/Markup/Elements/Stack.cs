@@ -30,6 +30,38 @@ public class Stack : UiElement
 	public Margin Padding { get; set; }
 	public float Spacing { get; set; } = 0;
 
+	public override Vector2 GetDesiredSize()
+	{
+		Vector2 desiredSize = base.GetDesiredSize();
+
+		if (this.Direction == Directions.Horizontal)
+		{
+			desiredSize.X = 0;
+			foreach(ElementBase element in this.Children)
+			{
+				if (element is UiElement uiElement)
+				{
+					Vector2 childDesiredSize = uiElement.GetDesiredSize();
+					desiredSize.X += childDesiredSize.X + this.Spacing;
+				}
+			}
+		}
+		else if (this.Direction == Directions.Vertical)
+		{
+			desiredSize.Y = 0;
+			foreach(ElementBase element in this.Children)
+			{
+				if (element is UiElement uiElement)
+				{
+					Vector2 childDesiredSize = uiElement.GetDesiredSize();
+					desiredSize.Y += childDesiredSize.Y + this.Spacing;
+				}
+			}
+		}
+
+		return desiredSize;
+	}
+
 	public override void Layout(Vector2 position, Vector2 maxSize)
 	{
 		base.Layout(position, maxSize);

@@ -14,7 +14,9 @@
 			<Button Margin="6" Template="CircleButton" Height="64" Width="64">
 				<Image
 					Margin="-13, -12"
-					Source="$Portrait"/>
+					Source="$Portrait"
+					Width="32"
+					Height="32"/>
 			</Button>
 		</Template>
 
@@ -45,7 +47,7 @@
 			</Stack>
 		</Stack>
 
-		<List Items="$SceneObjects" ItemTemplate="SceneObject" Direction="Vertical" Height="128"/>
+		<List Items="$SceneObjects" ItemTemplate="SceneObject" Direction="Vertical"/>
 
 		<Button IsEnabled="False">
 			<IconBlock Icon="Plus"/>
