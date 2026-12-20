@@ -22,6 +22,7 @@ using FFXIVClientStructs.FFXIV.Client.Graphics.Kernel;
 using FFXIVClientStructs.FFXIV.Client.Graphics.Render;
 using FFXIVClientStructs.FFXIV.Client.System.Memory;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using ImageMagick;
 using SharpDX.Direct3D11;
 using StudioFourteen.Services.Rendering;
 using Device = SharpDX.Direct3D11.Device;
@@ -74,7 +75,7 @@ public partial class Portrait : IDisposable
 			Character* pCharacter = (Character*)Studio.Scene.GetXivObject(this.objectIndex);
 			this.pView->ModelData.CopyFromCharacter(pCharacter);
 
-			// Chnging the name of the preview character causes it to not appear...
+			// Changing the name of the preview character causes it to not appear...
 			// Unsure why, or how to get mods to work here otherwise. 🤔
 			////this.pView->GetCharacter()->NameString = pCharacter->NameString;
 
@@ -109,9 +110,7 @@ public partial class Portrait : IDisposable
 		if (this.characterTexture == null)
 			return;
 
-		throw new NotImplementedException();
-
-		/*Image? image = this.pass?.Image;
+		MagickImage? image = this.pass?.Image;
 		if (image == null)
 			return;
 
@@ -130,17 +129,10 @@ public partial class Portrait : IDisposable
 
 		string path = $"{dir}{name}.png";
 
-		PngEncoder encoder = new()
-		{
-			ColorType = PngColorType.RgbWithAlpha,
-			TransparentColorMode = TransparentColorMode.Preserve,
-			CompressionLevel = PngCompressionLevel.BestSpeed,
-		};
-
-		image.SaveAsPng(path, encoder);
+		image.Write(path, MagickFormat.Png);
 		image.Dispose();
 
 		this.IsDone = true;
-		this.callback.Invoke(path);*/
+		this.callback.Invoke(path);
 	}
 }

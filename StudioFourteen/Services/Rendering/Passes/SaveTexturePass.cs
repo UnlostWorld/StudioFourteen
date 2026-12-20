@@ -25,22 +25,22 @@ using StudioFourteen.Services.Rendering;
 using StudioFourteen.Services.Rendering.Draw;
 using StudioFourteen.Services.Rendering.Materials;
 using StudioFourteen.Services.Rendering.Passes;
+using ImageMagick;
 
 using Device = SharpDX.Direct3D11.Device;
 
 public class SaveTexturePass(Texture2D texture)
 	: InstanceRenderPassBase<SaveTexturePass.PassDataStruct>
 {
-	public object? Image;
+	public MagickImage? Image;
 
 	public unsafe override void Render(Renderer renderer, Device device, DeviceContext deviceContext)
 	{
-		this.Image = texture;
 		base.Render(renderer, device, deviceContext);
-		////this.Image = this.Convert(device, texture);
+		this.Image = this.Convert(device, texture);
 	}
 
-	/*private Image Convert(Device device, Texture2D texture)
+	private MagickImage Convert(Device device, Texture2D texture)
 	{
 		Texture2DDescription desc = texture.Description;
 		desc.BindFlags = 0;
@@ -67,25 +67,50 @@ public class SaveTexturePass(Texture2D texture)
 		stream.CopyTo(ms);
 		byte[] pixels = ms.ToArray();
 
+		MagickImage image = new();
+		PixelReadSettings settings;
+
 		if (texture.Description.Format == SharpDX.DXGI.Format.R8G8B8A8_UNorm)
 		{
-			return Image.LoadPixelData<Rgba32>(pixels, texture.Description.Width, texture.Description.Height);
-		}
-		else if (texture.Description.Format == SharpDX.DXGI.Format.R16G16B16A16_Float)
-		{
-			return Image.LoadPixelData<Rgba64>(pixels, texture.Description.Width, texture.Description.Height);
+			settings = new PixelReadSettings(
+				(uint)texture.Description.Width,
+				(uint)texture.Description.Height,
+				StorageType.Char,
+				PixelMapping.RGBA);
 		}
 		else if (texture.Description.Format == SharpDX.DXGI.Format.B8G8R8A8_UNorm)
 		{
-			return Image.LoadPixelData<Bgra32>(pixels, texture.Description.Width, texture.Description.Height);
+			settings = new PixelReadSettings(
+				(uint)texture.Description.Width,
+				(uint)texture.Description.Height,
+				StorageType.Char,
+				PixelMapping.BGRA);
 		}
-		else if (texture.Description.Format == SharpDX.DXGI.Format.R16G16_Float)
+		else if (texture.Description.Format == SharpDX.DXGI.Format.R16G16B16A16_Float)
 		{
-			return Image.LoadPixelData<Rg32>(pixels, texture.Description.Width, texture.Description.Height);
+			settings = new PixelReadSettings(
+				(uint)texture.Description.Width,
+				(uint)texture.Description.Height,
+				StorageType.Float,
+				PixelMapping.RGBA);
 		}
 
-		throw new NotImplementedException($"No support for {texture.Description.Format} buffers");
-	}*/
+		/*else if (texture.Description.Format == SharpDX.DXGI.Format.R16G16_Float)
+		{
+			settings = new PixelReadSettings(
+				(uint)texture.Description.Width,
+				(uint)texture.Description.Height,
+				StorageType.Float,
+				PixelMapping.RGB);
+		}*/
+		else
+		{
+			throw new NotImplementedException($"No support for {texture.Description.Format} buffers");
+		}
+
+		image.ReadPixels(pixels, settings);
+		return image;
+	}
 
 	[StructLayout(LayoutKind.Sequential)]
 	public struct PassDataStruct

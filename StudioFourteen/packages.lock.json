@@ -42,6 +42,15 @@
           "lz4net.unsafe.netcore": "[1.0.15.93]"
         }
       },
+      "Magick.NET-Q16-AnyCPU": {
+        "type": "Direct",
+        "requested": "[15.1.2, )",
+        "resolved": "15.1.2",
+        "contentHash": "WX4Kzvx9WdXdct16BOLOZ36m7NIp87EvqMueFbsafVHV86pl9EMKkxexnm5w46/E/TZen8QqyJfXppO3otWL2w==",
+        "dependencies": {
+          "Magick.NET.Core": "15.1.2"
+        }
+      },
       "Microsoft.CodeAnalysis.Common": {
         "type": "Direct",
         "requested": "[5.13.0, )",
@@ -147,6 +156,11 @@
         "dependencies": {
           "NETStandard.Library": "1.6.1"
         }
+      },
+      "Magick.NET.Core": {
+        "type": "Transitive",
+        "resolved": "15.1.2",
+        "contentHash": "M22/jgdjaHrV4Msda2fv3VHs1WPT1zfSzYtBSd2QBBJR37ovaK+pOEb0WDD3ouKfnaKR7ZyxsTbgbAJ07ARzBA=="
       },
       "Microsoft.CodeAnalysis.Analyzers": {
         "type": "Transitive",
