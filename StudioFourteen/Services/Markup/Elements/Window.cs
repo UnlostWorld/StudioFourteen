@@ -27,4 +27,6 @@ public class Window : ContentElement
 	public string? Title { get; set; }
 	public bool CanClose { get; set; } = true;
 	public ResizeModes ResizeMode { get; set; } = ResizeModes.Default;
+
+	public MarkupWindowHost? Host { get; set; }
 }

@@ -1,16 +1,20 @@
-<Window
+<TestWindow
 	Title="Hello World"
 	CanClose="false"
 	ResizeMode="Default"
 	Padding="6">
 
-	<Resources Name="Window Resources">
-		<Resources Name="external resource button" Source="UI/Templates/Button.ui"/>
+	<Resources>
+		<Resources Source="UI/Templates/Button.ui"/>
 	</Resources>
 
 	<Stack Direction="Vertical">
 		<TextBlock Text="Hello there!" Height="32"/>
-		<Button Template="ButtonTemplate" Content="Click Me!" Height="32"/>
+		<Button
+			Template="ButtonTemplate"
+			Content="Click Me!"
+			Height="32"
+			Clicked="OnClicked"/>
 	</Stack>
 
-</Window>
+</TestWindow>

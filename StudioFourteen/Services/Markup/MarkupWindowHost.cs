@@ -27,7 +27,6 @@ using DalamudImGuiWindow = global::Dalamud.Interface.Windowing.Window;
 public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 {
 	private readonly XmlContentReference contentReference;
-	private Window? window;
 
 	public MarkupWindowHost(string path)
 		: base(path)
@@ -37,38 +36,43 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		this.OnContentReloaded();
 	}
 
+	public Window? Window { get; private set; }
+
 	public void Dispose()
 	{
 		this.contentReference.Dispose();
+		this.Window?.Dispose();
 	}
 
 	public override void Draw()
 	{
 		Vector2 position = ImGui.GetWindowPos();
 		Vector2 maxSize = ImGui.GetWindowSize();
-		this.window?.Layout(position, maxSize);
+		this.Window?.Layout(position, maxSize);
 
 		DrawContext context = default;
 		context.DrawList = ImGui.GetWindowDrawList();
-		this.window?.Draw(context);
+		this.Window?.Draw(context);
 	}
 
 	private void OnContentReloaded()
 	{
 		XmlDocument doc = this.contentReference.Get();
-		this.window = Studio.Markup.Get<Window>(doc);
+		this.Window = Studio.Markup.Get<Window>(doc);
 
-		if (this.window == null)
+		if (this.Window == null)
 			throw new Exception($"Could not find window element in window ui file: {this.contentReference.Path}");
 
-		this.WindowName = this.window.Title ?? this.contentReference.Path;
+		this.Window.Host = this;
+
+		this.WindowName = this.Window.Title ?? this.contentReference.Path;
 
 		this.Flags = ImGuiWindowFlags.None;
 		this.Flags |= ImGuiWindowFlags.NoCollapse;
 		this.Flags |= ImGuiWindowFlags.NoTitleBar;
 		this.BgAlpha = 0.85f;
 
-		if (this.window.ResizeMode != Window.ResizeModes.Default)
+		if (this.Window.ResizeMode != Window.ResizeModes.Default)
 		{
 			this.Flags |= global::Dalamud.Bindings.ImGui.ImGuiWindowFlags.NoResize;
 		}
@@ -90,7 +94,7 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		this.AllowBackgroundBlur = true;
 		this.RequestFocus = true;
 
-		this.window.Initialize();
+		this.Window.Initialize();
 
 		this.IsOpen = true;
 	}

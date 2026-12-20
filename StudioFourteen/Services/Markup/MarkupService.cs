@@ -17,10 +17,8 @@ namespace StudioFourteen.Services.Markup;
 
 using System;
 using System.Collections.Generic;
-using System.Numerics;
-using System.Reflection;
 using System.Xml;
-using global::Dalamud.Bindings.ImGui;
+using StudioFourteen.Services.Interface;
 using StudioFourteen.Services.Markup.ValueParsers;
 
 public class MarkupService : IService
@@ -36,6 +34,8 @@ public class MarkupService : IService
 		typeof(TextBlock),
 		typeof(Window),
 		typeof(Setter),
+
+		typeof(TestWindow),
 	};
 
 	private readonly List<ParserBase> valueParsers = new()
@@ -46,36 +46,17 @@ public class MarkupService : IService
 		new FloatParser(),
 		new MarginParser(),
 		new UiElementParser(),
+		new CallbackParser(),
 	};
 
-	private readonly global::Dalamud.Interface.Windowing.WindowSystem windowSystem = new("StudioFourteen");
 	private readonly Dictionary<Type, ParserBase?> parserLookup = new();
 	private readonly Dictionary<string, Type> elementLookup = new();
-
-	private MarkupWindowHost? markupWindow;
 
 	public MarkupService()
 	{
 		foreach(Type elementType in this.elements)
 		{
 			this.elementLookup.Add(elementType.Name, elementType);
-		}
-
-		Studio.Tick.Add(Tick.TickChannels.Ui, this.OnUiTick);
-	}
-
-	public void Test()
-	{
-		try
-		{
-			this.markupWindow = new("UI/TestWindow.ui");
-
-			this.windowSystem.RemoveAllWindows();
-			this.windowSystem.AddWindow(this.markupWindow);
-		}
-		catch(Exception ex)
-		{
-			Studio.Log.Error(ex, "Error creating test window");
 		}
 	}
 
@@ -121,37 +102,6 @@ public class MarkupService : IService
 
 	public void Dispose()
 	{
-		Studio.Tick.Remove(Tick.TickChannels.Ui, this.OnUiTick);
-	}
-
-	private void OnUiTick()
-	{
-		ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding, 12);
-
-		// Hide the window resize grips
-		ImGui.PushStyleColor(ImGuiCol.ResizeGrip, new Vector4(0, 0, 0, 0));
-		ImGui.PushStyleColor(ImGuiCol.ResizeGripActive, new Vector4(0, 0, 0, 0));
-		ImGui.PushStyleColor(ImGuiCol.ResizeGripHovered, new Vector4(0, 0, 0, 0));
-
-		// Set window background
-		ImGui.PushStyleColor(ImGuiCol.WindowBg, new Vector4(0.05f, 0.05f, 0.05f, 1.0f));
-
-		try
-		{
-			this.windowSystem.Draw();
-		}
-		catch(Exception ex)
-		{
-			Studio.Log.Error(ex, "Error in window drawing.");
-		}
-		finally
-		{
-			ImGui.PopStyleColor();
-			ImGui.PopStyleColor();
-			ImGui.PopStyleColor();
-			ImGui.PopStyleColor();
-			ImGui.PopStyleVar();
-		}
 	}
 
 	private ParserBase? GetParser(Type targetType)

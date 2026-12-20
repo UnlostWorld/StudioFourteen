@@ -16,12 +16,14 @@
 namespace StudioFourteen.Services.Markup.Controls;
 
 using System.Numerics;
-using global::Dalamud.Bindings.ImGui;
+using ImGui = global::Dalamud.Bindings.ImGui.ImGui;
 
 public class Button : ControlBase
 {
 	private bool isMouseOver;
 	private bool isMouseDown;
+
+	public Callback? Clicked { get; set; }
 
 	public bool IsMouseOver
 	{
@@ -44,6 +46,12 @@ public class Button : ControlBase
 			if (this.isMouseDown != value)
 			{
 				this.isMouseDown = value;
+
+				if (this.isMouseDown)
+				{
+					this.Clicked?.Invoke(this);
+				}
+
 				this.SetState("MouseDown", value);
 			}
 		}
