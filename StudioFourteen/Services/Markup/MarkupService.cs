@@ -27,6 +27,7 @@ public class MarkupService : IService
 	{
 		typeof(ContentElement),
 		typeof(Controls.Button),
+		typeof(IconBlock),
 		typeof(Resources),
 		typeof(Shapes.Circle),
 		typeof(Shapes.Rectangle),

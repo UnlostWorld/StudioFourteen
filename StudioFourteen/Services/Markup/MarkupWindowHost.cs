@@ -58,7 +58,16 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 	private void OnContentReloaded()
 	{
 		XmlDocument doc = this.contentReference.Get();
-		this.Window = Studio.Markup.Get<Window>(doc);
+
+		try
+		{
+			this.Window = Studio.Markup.Get<Window>(doc);
+		}
+		catch(Exception ex)
+		{
+			Studio.Log.Error(ex, "Failed to load window");
+			return;
+		}
 
 		if (this.Window == null)
 			throw new Exception($"Could not find window element in window ui file: {this.contentReference.Path}");

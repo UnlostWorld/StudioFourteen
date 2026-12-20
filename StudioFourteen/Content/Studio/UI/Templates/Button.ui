@@ -22,6 +22,7 @@
 				CornerRadius="16"/>
 
 			<ContentElement
+				Padding="4,3"
 				Margin="6"/>
 		</Stack>
 	</Template>

@@ -16,11 +16,19 @@
 			<Rectangle Template="WindowBackgroundShape" />
 
 			<Stack Direction="Horizontal" Margin="5" Spacing="6">
-				<Button Content="X"/>
+				<Button>
+					<IconBlock Icon="Times"/>
+				</Button>
 				<Button Content="Untitled Scene *" Width="128"/>
-				<Button Content="L"/>
-				<Button Content="U"/>
-				<Button Content="R"/>
+				<Button>
+					<IconBlock Icon="Book"/>
+				</Button>
+				<Button>
+					<IconBlock Icon="Undo"/>
+				</Button>
+				<Button>
+					<IconBlock Icon="Redo"/>
+				</Button>
 			</Stack>
 		</Stack>
 	</Stack>
