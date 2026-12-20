@@ -9,7 +9,7 @@
 	</Resources>
 
 	<Stack Direction="Vertical">
-		<TextBlock Text="Hello there!" Height="32"/>
+		<TextBlock Text="$Text" Height="32"/>
 		<Button
 			Template="ButtonTemplate"
 			Content="Click Me!"

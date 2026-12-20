@@ -19,9 +19,11 @@ using System;
 using System.Xml;
 using System.Reflection;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 public abstract class ElementBase : StackableProperties, IDisposable
 {
+	private readonly List<ValueBinding> bindings = new();
 	private XmlElement? xmlElement;
 
 	public ElementBase? Parent { get; set; }
@@ -45,14 +47,22 @@ public abstract class ElementBase : StackableProperties, IDisposable
 			string stringValue = attribute.Value;
 			Type targetType = property.PropertyType;
 
-			if (targetType.IsAssignableTo(typeof(string)))
+			if (stringValue.StartsWith('$'))
 			{
-				property.SetValue(this, stringValue);
+				ValueBinding binding = new(targetType, stringValue.TrimStart('$'), property, this);
+				this.bindings.Add(binding);
 			}
 			else
 			{
-				object? value = Studio.Markup.Parse(stringValue, targetType);
-				property.SetValue(this, value);
+				if (targetType.IsAssignableTo(typeof(string)))
+				{
+					property.SetValue(this, stringValue);
+				}
+				else
+				{
+					object? value = Studio.Markup.Parse(stringValue, targetType);
+					property.SetValue(this, value);
+				}
 			}
 		}
 
@@ -62,8 +72,7 @@ public abstract class ElementBase : StackableProperties, IDisposable
 			{
 				if (childNode is XmlElement childXmlElement)
 				{
-					ElementBase childElement = Studio.Markup.Parse(childXmlElement);
-					childElement.Parent = this;
+					ElementBase childElement = Studio.Markup.Parse(childXmlElement, this);
 					this.Children.Add(childElement);
 				}
 			}

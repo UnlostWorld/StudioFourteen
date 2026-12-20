@@ -18,9 +18,10 @@ namespace StudioFourteen.Services.Markup;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using CommunityToolkit.Mvvm.ComponentModel;
 using StudioFourteen;
 
-public class StackableProperties
+public class StackableProperties : ObservableObject
 {
 	private readonly Dictionary<string, PropertyStack> propertyStacks = new();
 

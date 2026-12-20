@@ -41,6 +41,9 @@ public class TextBlock : UiElement
 	{
 		base.Draw(context);
 
+		if (string.IsNullOrEmpty(this.Text))
+			return;
+
 		context.DrawList.AddText(
 			this.LayoutPosition,
 			this.Foreground.ToImGuiColor(),

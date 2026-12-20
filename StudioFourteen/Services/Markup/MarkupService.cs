@@ -60,7 +60,7 @@ public class MarkupService : IService
 		}
 	}
 
-	public ElementBase Parse(XmlElement xmlElement)
+	public ElementBase Parse(XmlElement xmlElement, ElementBase? parent = null)
 	{
 		this.elementLookup.TryGetValue(xmlElement.Name, out Type? elementType);
 		if (elementType == null)
@@ -70,6 +70,7 @@ public class MarkupService : IService
 		if (element == null)
 			throw new Exception($"Failed to create element type: {xmlElement.Name}");
 
+		element.Parent = parent;
 		element.Parse(xmlElement);
 		return element;
 	}

@@ -15,12 +15,17 @@
 
 namespace StudioFourteen.Services.Interface;
 
+using CommunityToolkit.Mvvm.ComponentModel;
 using StudioFourteen.Services.Markup;
 
-public class TestWindow : Window
+public partial class TestWindow : Window
 {
+	private int count = 0;
+
+	[ObservableProperty] public partial string? Text { get; set; } = "Click Me!";
+
 	public void OnClicked()
 	{
-		Studio.Log.Information("!!");
+		this.Text = $"Clicked {++this.count} times";
 	}
 }
