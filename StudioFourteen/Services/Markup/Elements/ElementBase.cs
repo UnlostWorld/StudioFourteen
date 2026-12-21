@@ -35,6 +35,8 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 
 	public Resources? Resources { get; set; }
 
+	public bool Debug { get; set; } = false;
+
 	protected virtual string? DefaultTemplate => null;
 
 	public virtual void Parse(XmlElement element)

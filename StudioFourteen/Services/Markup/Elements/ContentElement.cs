@@ -26,12 +26,6 @@ public abstract class ContentElement : UiElement
 	private readonly Dictionary<string, bool> states = new();
 	private readonly Dictionary<string, List<Setter>> stateSetters = new();
 
-	public ContentElement()
-	{
-		this.HorizontalAlignment = HorizontalAlignments.Center;
-		this.VerticalAlignment = VerticalAlignments.Center;
-	}
-
 	public Margin Padding { get; set; }
 	public UiElement? Content { get; set; }
 
@@ -43,24 +37,6 @@ public abstract class ContentElement : UiElement
 		{
 			this.Content = this.GetChild<UiElement>();
 		}
-	}
-
-	public override Vector2 GetDesiredSize()
-	{
-		Vector2 desiredSize = base.GetDesiredSize();
-
-		if (this.Content != null)
-		{
-			Vector2 contentSize = this.Content.GetDesiredSize();
-
-			if (contentSize.X != float.MaxValue)
-				desiredSize.X = MathF.Max(desiredSize.X, contentSize.X);
-
-			if (contentSize.Y != float.MaxValue)
-				desiredSize.Y = MathF.Max(desiredSize.Y, contentSize.Y);
-		}
-
-		return desiredSize;
 	}
 
 	public override void Layout(Vector2 position, Vector2 maxSize)

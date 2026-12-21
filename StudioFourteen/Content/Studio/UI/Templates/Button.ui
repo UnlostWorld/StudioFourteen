@@ -2,7 +2,7 @@
 	<Template Name="Button">
 		<Setter Property="MinWidth" Value="32"/>
 		<Setter Property="MinHeight" Value="32"/>
-		<Setter Property="HorizontalAlignment" Value="Left"/>
+		<Setter Property="Height" Value="32"/>
 		<Setter Condition="MouseOver" Target="Background" Property="Fill" Value="#333333FF"/>
 		<Setter Condition="MouseOver" Target="Background" Property="Stroke" Value="#888888FF"/>
 		<Setter Condition="MouseDown" Target="Background" Property="Fill" Value="#111111FF"/>

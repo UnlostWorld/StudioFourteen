@@ -13,7 +13,7 @@
 
 	<Stack Direction="Vertical" Name="ContentArea">
 		<Stack Direction="Horizontal" Name="TopBar">
-			<Button Name="CloseButton">
+			<Button Name="CloseButton" Width="32">
 				<IconBlock Icon="Times"/>
 			</Button>
 
@@ -22,6 +22,7 @@
 				DataContext="$Target"
 				Text="$Name"
 				Margin="15,5,5,5"
+				Width="276"
 				FontSize="18"/>
 
 			<Image

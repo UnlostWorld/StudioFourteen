@@ -31,27 +31,31 @@
 
 			<Stack Direction="Horizontal" Margin="5" Spacing="6">
 
-				<Button Clicked="CloseStudio">
+				<Button Clicked="CloseStudio" Width="32">
 					<IconBlock Icon="Times"/>
 				</Button>
 
 				<Button IsEnabled="False" Content="Untitled Scene *" Width="128"/>
 
-				<Button IsEnabled="False">
+				<Button IsEnabled="False" Width="32">
 					<IconBlock Icon="Book"/>
 				</Button>
-				<Button IsEnabled="False">
+				<Button IsEnabled="False" Width="32">
 					<IconBlock Icon="Undo"/>
 				</Button>
-				<Button IsEnabled="False">
+				<Button IsEnabled="False" Width="32">
 					<IconBlock Icon="Redo"/>
 				</Button>
 			</Stack>
 		</Stack>
 
-		<List Items="$SceneObjects" ItemTemplate="SceneObject" Direction="Vertical"/>
+		<List
+			Items="$SceneObjects"
+			ItemTemplate="SceneObject"
+			Direction="Vertical"
+			ItemHeight="64"/>
 
-		<Button IsEnabled="False">
+		<Button IsEnabled="False" Width="32">
 			<IconBlock Icon="Plus"/>
 		</Button>
 

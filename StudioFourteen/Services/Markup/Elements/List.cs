@@ -18,14 +18,16 @@ namespace StudioFourteen.Services.Markup;
 using System;
 using System.Collections;
 using System.Collections.Specialized;
+using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
-using StudioFourteen.Services.Markup.Shapes;
 
 public partial class List : Stack
 {
 	[ObservableProperty] public partial IEnumerable? Items { get; set; }
 
 	public string? ItemTemplate { get; set; }
+	public float ItemWidth { get; set; } = float.MaxValue;
+	public float ItemHeight { get; set; } = float.MaxValue;
 
 	partial void OnItemsChanged(IEnumerable? oldValue, IEnumerable? newValue)
 	{
@@ -56,6 +58,8 @@ public partial class List : Stack
 		foreach(object obj in this.Items)
 		{
 			ListItem item = new ListItem();
+			item.Height = this.ItemHeight;
+			item.Width = this.ItemWidth;
 			item.Template = this.ItemTemplate;
 			item.DataContext = obj;
 			item.Parent = this;

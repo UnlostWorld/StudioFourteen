@@ -30,6 +30,20 @@ public class MarkupDebugger : DalamudImGuiWindow
 	{
 	}
 
+	public ElementBase? Selected
+	{
+		get => this.selectedElement;
+		set
+		{
+			if (value == this.selectedElement)
+				return;
+
+			this.selectedElement?.Debug = false;
+			this.selectedElement = value;
+			this.selectedElement?.Debug = true;
+		}
+	}
+
 	public override void Draw()
 	{
 		if (ImGui.BeginChild("L", new Vector2(256, -1)))
@@ -46,16 +60,16 @@ public class MarkupDebugger : DalamudImGuiWindow
 
 		if (ImGui.BeginChild("R", new Vector2(-1, -1)))
 		{
-			if (this.selectedElement != null)
+			if (this.Selected != null)
 			{
-				Type type = this.selectedElement.GetType();
-				ImGui.LabelText("Type", $"{type.Name}");
+				Type type = this.Selected.GetType();
+				ImGui.Text($"{type.Name}");
 
 				PropertyInfo[] props = type.GetProperties();
 				ImGui.BeginDisabled();
 				foreach(PropertyInfo prop in props)
 				{
-					object? propVal = prop.GetValue(this.selectedElement);
+					object? propVal = prop.GetValue(this.Selected);
 					Type propType = prop.PropertyType;
 
 					string propDisplay = $"{propVal}";
@@ -81,7 +95,7 @@ public class MarkupDebugger : DalamudImGuiWindow
 		if (element.Children.Count <= 0)
 			flags |= ImGuiTreeNodeFlags.Leaf;
 
-		if (element == this.selectedElement)
+		if (element == this.Selected)
 			flags |= ImGuiTreeNodeFlags.Selected;
 
 		string name = $"[{element.GetType().Name}] {element.Name}";
@@ -89,14 +103,21 @@ public class MarkupDebugger : DalamudImGuiWindow
 
 		if (ImGui.IsItemClicked())
 		{
-			this.selectedElement = element;
+			this.Selected = element;
 		}
 
 		if (expanded)
 		{
-			foreach(ElementBase child in element.Children)
+			if (element is ContentElement contentElement && contentElement.Content != null)
 			{
-				this.DrawTreeNode(child);
+				this.DrawTreeNode(contentElement.Content);
+			}
+			else
+			{
+				foreach(ElementBase child in element.Children)
+				{
+					this.DrawTreeNode(child);
+				}
 			}
 
 			ImGui.TreePop();

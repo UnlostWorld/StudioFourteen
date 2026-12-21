@@ -26,30 +26,6 @@ public class IconBlock : UiElement
 	public Color Foreground { get; set; } = Color.White;
 	public float IconSize { get; set; } = 12;
 
-	public override Vector2 GetDesiredSize()
-	{
-		int remainder;
-		Vector2 desiredSize = ImGui.CalcTextSizeA(
-				UiBuilder.IconFont,
-				this.IconSize,
-				float.MaxValue,
-				-1,
-				this.Icon.ToIconString(),
-				out remainder);
-
-		if (this.Width != float.MaxValue)
-		{
-			desiredSize.X = this.Width;
-		}
-
-		if (this.Height != float.MaxValue)
-		{
-			desiredSize.Y = this.Height;
-		}
-
-		return desiredSize;
-	}
-
 	public override void Draw(DrawContext context)
 	{
 		base.Draw(context);
