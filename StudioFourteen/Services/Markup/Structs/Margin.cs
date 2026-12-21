@@ -45,4 +45,9 @@ public struct Margin
 		this.Right = value;
 		this.Bottom = value;
 	}
+
+	public override string ToString()
+	{
+		return $"<{this.Left}, {this.Top}, {this.Right}, {this.Bottom}>";
+	}
 }

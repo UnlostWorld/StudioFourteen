@@ -12,7 +12,7 @@
 	</Resources>
 
 	<Stack Direction="Vertical" Name="ContentArea">
-		<Stack Direction="Horizontal" Name="TopBar">
+		<Stack Direction="Horizontal" Name="TopBar" Height="32" Margin="0,0,0,10">
 			<Button Name="CloseButton" Width="32">
 				<IconBlock Icon="Times"/>
 			</Button>
@@ -33,8 +33,12 @@
 				Height="32"/>
 
 		</Stack>
+
+		<Stack Direction="Vertical" Margin="0,20,0,0">
+			<TextBlock Text="Hello there"/>
+		</Stack>
+
 	</Stack>
 
-	<TextBlock Text="Hello there"/>
 
 </Inspector>

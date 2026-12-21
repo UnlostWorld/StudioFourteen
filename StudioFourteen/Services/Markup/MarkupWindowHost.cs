@@ -104,11 +104,11 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 
 		Vector2 size = default;
 
-		if (this.Window.Width > 0 && this.Window.Width < float.MaxValue)
-			size.X = this.Window.Width;
+		if (this.Window.Width.IsValue)
+			size.X = this.Window.Width.Value;
 
-		if (this.Window.Height > 0 && this.Window.Height < float.MaxValue)
-			size.Y = this.Window.Height;
+		if (this.Window.Height.IsValue)
+			size.Y = this.Window.Height.Value;
 
 		this.Size = size;
 

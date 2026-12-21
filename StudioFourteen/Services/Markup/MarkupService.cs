@@ -24,7 +24,7 @@ using StudioFourteen.Services.Markup.ValueParsers;
 public class MarkupService : IService
 {
 	private readonly global::Dalamud.Interface.Windowing.WindowSystem windowSystem = new("StudioFourteenMarkupService");
-	private readonly MarkupDebugger debugWindow = new();
+	private readonly MarkupInspector debugWindow = new();
 
 	private readonly List<Type> elements = new()
 	{
@@ -54,6 +54,7 @@ public class MarkupService : IService
 		new EnumParser(),
 		new FloatParser(),
 		new MarginParser(),
+		new SizeParser(),
 		new UiElementParser(),
 		new CallbackParser(),
 	};

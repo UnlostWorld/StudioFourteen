@@ -26,8 +26,8 @@ public partial class List : Stack
 	[ObservableProperty] public partial IEnumerable? Items { get; set; }
 
 	public string? ItemTemplate { get; set; }
-	public float ItemWidth { get; set; } = float.MaxValue;
-	public float ItemHeight { get; set; } = float.MaxValue;
+	public Size ItemWidth { get; set; } = Size.Expand;
+	public Size ItemHeight { get; set; } = Size.Expand;
 
 	partial void OnItemsChanged(IEnumerable? oldValue, IEnumerable? newValue)
 	{

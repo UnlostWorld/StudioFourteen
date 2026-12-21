@@ -60,12 +60,12 @@ public class Stack : UiElement
 				if (element is UiElement uiElement)
 				{
 					uiElement.Layout(childPosition, childMaxSize);
-					childPosition.Y += uiElement.LayoutSize.Y + this.Spacing;
-					childMaxSize.Y -= uiElement.LayoutSize.Y + this.Spacing;
+					childPosition.Y += uiElement.LayoutSize.Y + this.Spacing + uiElement.Margin.Bottom;
+					childMaxSize.Y -= uiElement.LayoutSize.Y + this.Spacing + uiElement.Margin.Bottom;
 				}
 			}
 
-			this.layoutSize.Y = childPosition.Y;
+			////this.layoutSize.Y = childPosition.Y + this.Margin.Bottom;
 		}
 		else if (this.Direction == Directions.Horizontal)
 		{
@@ -74,12 +74,12 @@ public class Stack : UiElement
 				if (element is UiElement uiElement)
 				{
 					uiElement.Layout(childPosition, childMaxSize);
-					childPosition.X += uiElement.LayoutSize.X + this.Spacing;
-					childMaxSize.X -= uiElement.LayoutSize.X + this.Spacing;
+					childPosition.X += uiElement.LayoutSize.X + this.Spacing + uiElement.Margin.Right;
+					childMaxSize.X -= uiElement.LayoutSize.X + this.Spacing + uiElement.Margin.Right;
 				}
 			}
 
-			this.layoutSize.X = childPosition.X;
+			////this.layoutSize.X = childPosition.X + this.Margin.Right;
 		}
 	}
 

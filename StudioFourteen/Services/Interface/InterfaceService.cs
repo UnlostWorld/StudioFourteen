@@ -22,7 +22,7 @@ using StudioFourteen.Services.Markup;
 public class InterfaceService : IService
 {
 	private readonly global::Dalamud.Interface.Windowing.WindowSystem windowSystem = new("StudioFourteen");
-	private readonly Queue<Window> pendingWindowClosures = new();
+	private readonly Queue<MarkupWindowHost> pendingWindowClosures = new();
 
 	private Window? outlinerWindow;
 	private Window? inspectorWindow;
@@ -32,7 +32,7 @@ public class InterfaceService : IService
 		Studio.Tick.Add(Tick.TickChannels.Ui, this.OnUiTick);
 	}
 
-	public List<Window> Windows { get; init; } = new();
+	public List<MarkupWindowHost> Windows { get; init; } = new();
 
 	public void Open()
 	{
@@ -63,13 +63,10 @@ public class InterfaceService : IService
 
 		Studio.Tick.Remove(Tick.TickChannels.Ui, this.OnUiTick);
 
-		while(this.pendingWindowClosures.TryDequeue(out Window? window) && window != null)
+		while(this.pendingWindowClosures.TryDequeue(out MarkupWindowHost? window) && window != null)
 		{
-			if (window.Host != null)
-			{
-				this.windowSystem.RemoveWindow(window.Host);
-				window.Host.Dispose();
-			}
+			this.windowSystem.RemoveWindow(window);
+			window.Dispose();
 		}
 	}
 
@@ -80,15 +77,18 @@ public class InterfaceService : IService
 		if (host.Window == null)
 			throw new Exception("Failed to create window");
 
-		this.Windows.Add(host.Window);
+		this.Windows.Add(host);
 		this.windowSystem.AddWindow(host);
 		return host.Window;
 	}
 
 	public void CloseWindow(Window window)
 	{
-		this.pendingWindowClosures.Enqueue(window);
-		this.Windows.Remove(window);
+		if (window.Host == null)
+			return;
+
+		this.pendingWindowClosures.Enqueue(window.Host);
+		this.Windows.Remove(window.Host);
 	}
 
 	private void OnUiTick()
@@ -102,13 +102,10 @@ public class InterfaceService : IService
 			Studio.Log.Error(ex, "Error in window drawing.");
 		}
 
-		while(this.pendingWindowClosures.TryDequeue(out Window? window) && window != null)
+		while(this.pendingWindowClosures.TryDequeue(out MarkupWindowHost? window) && window != null)
 		{
-			if (window.Host != null)
-			{
-				this.windowSystem.RemoveWindow(window.Host);
-				window.Host.Dispose();
-			}
+			this.windowSystem.RemoveWindow(window);
+			window.Dispose();
 		}
 	}
 }

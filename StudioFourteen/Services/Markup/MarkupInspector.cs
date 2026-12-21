@@ -21,11 +21,11 @@ using System.Reflection;
 using global::Dalamud.Bindings.ImGui;
 using DalamudImGuiWindow = global::Dalamud.Interface.Windowing.Window;
 
-public class MarkupDebugger : DalamudImGuiWindow
+public class MarkupInspector : DalamudImGuiWindow
 {
 	private ElementBase? selectedElement;
 
-	public MarkupDebugger()
+	public MarkupInspector()
 		: base("S14 Markup Debugger")
 	{
 	}
@@ -48,9 +48,12 @@ public class MarkupDebugger : DalamudImGuiWindow
 	{
 		if (ImGui.BeginChild("L", new Vector2(256, -1)))
 		{
-			foreach(Window window in Studio.Interface.Windows)
+			foreach(MarkupWindowHost host in Studio.Interface.Windows)
 			{
-				this.DrawTreeNode(window);
+				if (host.Window == null)
+					continue;
+
+				this.DrawTreeNode(host.Window);
 			}
 
 			ImGui.EndChild();
