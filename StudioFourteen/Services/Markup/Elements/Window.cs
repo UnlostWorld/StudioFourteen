@@ -28,5 +28,5 @@ public class Window : ContentElement
 	public bool CanClose { get; set; } = true;
 	public ResizeModes ResizeMode { get; set; } = ResizeModes.Default;
 
-	public MarkupWindowHost? Host { get; set; }
+	public bool IsOverlayWindow { get; set; }
 }

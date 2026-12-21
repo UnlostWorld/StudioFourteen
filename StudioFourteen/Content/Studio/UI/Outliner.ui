@@ -4,7 +4,8 @@
 	ResizeMode="NoResize"
 	Padding="6"
 	Width="303"
-	Height="1024">
+	Height="1024"
+	IsOverlayWindow="True">
 
 	<Resources>
 		<Resources Source="UI/Templates/Button.ui"/>

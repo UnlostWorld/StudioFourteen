@@ -15,20 +15,44 @@
 
 namespace StudioFourteen.Services.Markup.Controls;
 
-public abstract class ControlBase : ContentElement
-{
-	private bool isEnabled = true;
+using System.Numerics;
+using CommunityToolkit.Mvvm.ComponentModel;
+using global::Dalamud.Bindings.ImGui;
 
-	public bool IsEnabled
+public abstract partial class ControlBase : ContentElement
+{
+	[ObservableProperty] public partial bool IsMouseOver { get; private set; }
+	[ObservableProperty] public partial bool IsEnabled { get; set; } = true;
+
+	public override void Draw(DrawContext context)
 	{
-		get => this.isEnabled;
-		set
+		base.Draw(context);
+
+		if (!this.IsEnabled)
+			return;
+
+		Vector2 mousePos = ImGui.GetMousePos();
+
+		this.IsMouseOver = mousePos.X > this.LayoutPosition.X
+			&& mousePos.X < this.LayoutPosition.X + this.LayoutSize.X
+			&& mousePos.Y > this.LayoutPosition.Y
+			&& mousePos.Y < this.LayoutPosition.Y + this.LayoutSize.Y;
+	}
+
+	partial void OnIsMouseOverChanged(bool value)
+	{
+		this.SetState("MouseOver", value);
+
+		// Flip the Click Through flag when the mouse enters interactive elements
+		// on overlay windows.
+		if (this.Host != null && this.Root?.IsOverlayWindow == true)
 		{
-			if (this.isEnabled != value)
-			{
-				this.isEnabled = value;
-				this.SetState("Disabled", !value);
-			}
+			this.Host.IsClickthrough = !value;
 		}
+	}
+
+	partial void OnIsEnabledChanged(bool value)
+	{
+		this.SetState("Disabled", !value);
 	}
 }

@@ -51,6 +51,9 @@ public abstract class UiElement : ElementBase
 	public Vector2 LayoutPosition => this.layoutPosition;
 	public Vector2 LayoutSize => this.layoutSize;
 
+	public Window? Root { get; private set; }
+	public MarkupWindowHost? Host { get; private set; }
+
 	public virtual Vector2 GetDesiredSize()
 	{
 		float desiredWidth = this.Width;
@@ -104,6 +107,9 @@ public abstract class UiElement : ElementBase
 
 	public virtual void Draw(DrawContext context)
 	{
+		this.Host = context.Host;
+		this.Root = context.Root;
+
 		/*context.DrawList.AddRect(
 			this.LayoutPosition,
 			this.LayoutPosition + this.LayoutSize,

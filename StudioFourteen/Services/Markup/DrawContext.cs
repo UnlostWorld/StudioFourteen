@@ -21,4 +21,6 @@ using global::Dalamud.Bindings.ImGui;
 public struct DrawContext
 {
 	public ImDrawListPtr DrawList;
+	public MarkupWindowHost Host;
+	public Window Root;
 }

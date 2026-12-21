@@ -46,13 +46,18 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 
 	public override void Draw()
 	{
+		if (this.Window == null)
+			return;
+
 		Vector2 position = ImGui.GetWindowPos();
 		Vector2 maxSize = ImGui.GetWindowSize();
-		this.Window?.Layout(position, maxSize);
+		this.Window.Layout(position, maxSize);
 
 		DrawContext context = default;
+		context.Host = this;
 		context.DrawList = ImGui.GetWindowDrawList();
-		this.Window?.Draw(context);
+		context.Root = this.Window;
+		this.Window.Draw(context);
 	}
 
 	private void OnContentReloaded()
@@ -72,14 +77,15 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		if (this.Window == null)
 			throw new Exception($"Could not find window element in window ui file: {this.contentReference.Path}");
 
-		this.Window.Host = this;
-
 		this.WindowName = this.Window.Title ?? this.contentReference.Path;
 
 		this.Flags = ImGuiWindowFlags.None;
 		this.Flags |= ImGuiWindowFlags.NoCollapse;
 		this.Flags |= ImGuiWindowFlags.NoTitleBar;
 		this.Flags |= ImGuiWindowFlags.NoBackground;
+		this.Flags |= ImGuiWindowFlags.NoMove;
+		this.AllowClickthrough = this.Window.IsOverlayWindow;
+		this.IsClickthrough = this.Window.IsOverlayWindow;
 		this.AllowBackgroundBlur = false;
 
 		if (this.Window.ResizeMode != Window.ResizeModes.Default)

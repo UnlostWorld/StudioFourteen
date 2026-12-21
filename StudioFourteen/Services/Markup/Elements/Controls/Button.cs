@@ -23,8 +23,7 @@ public partial class Button : ControlBase
 {
 	public Callback? Clicked { get; set; }
 
-	[ObservableProperty] public partial bool IsMouseOver { get; set; }
-	[ObservableProperty] public partial bool IsMouseDown { get; set; }
+	[ObservableProperty] public partial bool IsMouseDown { get; private set; }
 
 	protected override string? DefaultTemplate => "Button";
 
@@ -36,12 +35,6 @@ public partial class Button : ControlBase
 			return;
 
 		Vector2 mousePos = ImGui.GetMousePos();
-
-		this.IsMouseOver = mousePos.X > this.LayoutPosition.X
-			&& mousePos.X < this.LayoutPosition.X + this.LayoutSize.X
-			&& mousePos.Y > this.LayoutPosition.Y
-			&& mousePos.Y < this.LayoutPosition.Y + this.LayoutSize.Y;
-
 		this.IsMouseDown = this.IsMouseOver && ImGui.IsMouseDown(0);
 	}
 
@@ -58,10 +51,5 @@ public partial class Button : ControlBase
 		{
 			this.OnClicked();
 		}
-	}
-
-	partial void OnIsMouseOverChanged(bool value)
-	{
-		this.SetState("MouseOver", value);
 	}
 }
