@@ -35,7 +35,7 @@
 					<IconBlock Icon="Times"/>
 				</Button>
 
-				<Button IsEnabled="False" Content="Untitled Scene" Width="128"/>
+				<Button IsEnabled="False" Content="Untitled Scene *" Width="128"/>
 
 				<Button IsEnabled="False">
 					<IconBlock Icon="Book"/>

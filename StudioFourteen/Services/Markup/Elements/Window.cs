@@ -29,4 +29,17 @@ public class Window : ContentElement
 	public ResizeModes ResizeMode { get; set; } = ResizeModes.Default;
 
 	public bool IsOverlayWindow { get; set; }
+
+	protected override string? DefaultTemplate => this.IsOverlayWindow ? null : "Window";
+
+	public void Show()
+	{
+		Studio.Log.Information("Show!");
+		this.Host?.IsOpen = true;
+	}
+
+	public void Hide()
+	{
+		this.Host?.IsOpen = false;
+	}
 }

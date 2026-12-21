@@ -1,0 +1,39 @@
+<Inspector
+	Title="Inspector"
+	CanClose="false"
+	ResizeMode="NoResize"
+	Padding="6"
+	Width="350"
+	Height="512">
+
+	<Resources>
+		<Resources Source="UI/Templates/Button.ui"/>
+		<Resources Source="UI/Templates/Window.ui"/>
+	</Resources>
+
+	<Stack Direction="Vertical" Name="ContentArea">
+		<Stack Direction="Horizontal" Name="TopBar">
+			<Button Name="CloseButton">
+				<IconBlock Icon="Times"/>
+			</Button>
+
+			<TextBlock
+				Name="TargetName"
+				DataContext="$Target"
+				Text="$Name"
+				Margin="15,5,5,5"
+				FontSize="18"/>
+
+			<Image
+				Name="TargetPortrait"
+				DataContext="$Target"
+				Source="$Portrait"
+				Width="32"
+				Height="32"/>
+
+		</Stack>
+	</Stack>
+
+	<TextBlock Text="Hello there"/>
+
+</Inspector>

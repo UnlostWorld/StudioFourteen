@@ -38,8 +38,10 @@ public class ValueBinding : IDisposable
 
 	public void Attach()
 	{
-		if (this.FindModelProperty(this.view, this.modelPropertyName, out this.model, out this.modelProperty) == false)
-			throw new Exception($"Unable to locate model property: {this.modelPropertyName}");
+		if (!this.FindModelProperty(this.view, this.modelPropertyName, out this.model, out this.modelProperty))
+		{
+			Studio.Log.Warning($"Unable to locate model property: {this.modelPropertyName}");
+		}
 
 		if (this.model is INotifyPropertyChanged notifyObject)
 			notifyObject.PropertyChanged += this.OnModelPropertyChanged;

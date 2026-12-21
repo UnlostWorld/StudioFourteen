@@ -35,13 +35,18 @@ public class TextBlock : UiElement
 	public override Vector2 GetDesiredSize()
 	{
 		int remainder;
-		Vector2 desiredSize = ImGui.CalcTextSizeA(
-				UiBuilder.DefaultFont,
-				this.FontSize,
-				float.MaxValue,
-				-1,
-				this.Text,
-				out remainder);
+		Vector2 desiredSize = new Vector2(0, 0);
+
+		if (this.Text != null)
+		{
+			desiredSize = ImGui.CalcTextSizeA(
+					UiBuilder.DefaultFont,
+					this.FontSize,
+					float.MaxValue,
+					-1,
+					this.Text,
+					out remainder);
+		}
 
 		if (this.Width != float.MaxValue)
 		{
@@ -66,7 +71,10 @@ public class TextBlock : UiElement
 	{
 		base.Layout(position, maxSize);
 
-		Vector2 textSize = ImGui.CalcTextSize(this.Text, false, this.LayoutSize.X);
+		if (this.Text == null)
+			return;
+
+		Vector2 textSize = ImGui.CalcTextSize(this.Text, false, maxSize.X);
 
 		////float horizPadding = (this.LayoutSize.X - textSize.X) / 2;
 		////float vertPadding = (this.LayoutSize.Y - textSize.Y) / 2;

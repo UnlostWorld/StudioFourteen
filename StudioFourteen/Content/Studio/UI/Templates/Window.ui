@@ -1,6 +1,14 @@
 <Resources>
+	<Template Name="Window">
+		<Stack Name="WindowContent">
+			<Rectangle Template="WindowShadowShape" />
+			<Rectangle Template="WindowBackgroundShape" />
+			<ContentPresenter Margin="10"/>
+		</Stack>
+	</Template>
+
 	<Template Name="WindowBackgroundShape">
-		<Setter Property="Fill" Value="#222222BB"/>
+		<Setter Property="Fill" Value="#222222EE"/>
 		<Setter Property="Stroke" Value="#555555FF"/>
 		<Setter Property="Margin" Value="1"/>
 		<Setter Property="CornerRadius" Value="24"/>

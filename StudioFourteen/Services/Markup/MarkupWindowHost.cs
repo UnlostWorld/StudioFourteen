@@ -114,7 +114,14 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 
 		this.RequestFocus = true;
 
-		this.Window.Initialize();
+		try
+		{
+			this.Window.Initialize();
+		}
+		catch(Exception ex)
+		{
+			Studio.Log.Error(ex, "Failed to initialize window content");
+		}
 
 		this.IsOpen = true;
 	}

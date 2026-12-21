@@ -23,6 +23,9 @@ using StudioFourteen.Services.Markup.ValueParsers;
 
 public class MarkupService : IService
 {
+	private readonly global::Dalamud.Interface.Windowing.WindowSystem windowSystem = new("StudioFourteenMarkupService");
+	private readonly MarkupDebugger debugWindow = new();
+
 	private readonly List<Type> elements = new()
 	{
 		typeof(ContentPresenter),
@@ -41,6 +44,7 @@ public class MarkupService : IService
 		typeof(Window),
 
 		typeof(Outliner),
+		typeof(Inspector),
 	};
 
 	private readonly List<ParserBase> valueParsers = new()
@@ -59,6 +63,12 @@ public class MarkupService : IService
 
 	public MarkupService()
 	{
+		Studio.Tick.Add(Tick.TickChannels.Ui, this.OnUiTick);
+
+		this.debugWindow = new();
+		this.debugWindow.IsOpen = true;
+		this.windowSystem.AddWindow(this.debugWindow);
+
 		foreach(Type elementType in this.elements)
 		{
 			this.elementLookup.Add(elementType.Name, elementType);
@@ -108,6 +118,12 @@ public class MarkupService : IService
 
 	public void Dispose()
 	{
+		Studio.Tick.Add(Tick.TickChannels.Ui, this.OnUiTick);
+	}
+
+	private void OnUiTick()
+	{
+		this.windowSystem.Draw();
 	}
 
 	private ParserBase? GetParser(Type targetType)

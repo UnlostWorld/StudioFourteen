@@ -25,17 +25,22 @@ public class InterfaceService : IService
 	private readonly Queue<Window> pendingWindowClosures = new();
 
 	private Window? outlinerWindow;
+	private Window? inspectorWindow;
 
 	public InterfaceService()
 	{
 		Studio.Tick.Add(Tick.TickChannels.Ui, this.OnUiTick);
 	}
 
+	public List<Window> Windows { get; init; } = new();
+
 	public void Open()
 	{
 		try
 		{
 			this.outlinerWindow = this.OpenWindow("UI/Outliner.ui");
+			this.inspectorWindow = this.OpenWindow("UI/Inspector.ui");
+			this.inspectorWindow.Hide();
 		}
 		catch (Exception ex)
 		{
@@ -47,6 +52,9 @@ public class InterfaceService : IService
 	{
 		if (this.outlinerWindow != null)
 			this.CloseWindow(this.outlinerWindow);
+
+		if (this.inspectorWindow != null)
+			this.CloseWindow(this.inspectorWindow);
 	}
 
 	public void Dispose()
@@ -72,6 +80,7 @@ public class InterfaceService : IService
 		if (host.Window == null)
 			throw new Exception("Failed to create window");
 
+		this.Windows.Add(host.Window);
 		this.windowSystem.AddWindow(host);
 		return host.Window;
 	}
@@ -79,6 +88,7 @@ public class InterfaceService : IService
 	public void CloseWindow(Window window)
 	{
 		this.pendingWindowClosures.Enqueue(window);
+		this.Windows.Remove(window);
 	}
 
 	private void OnUiTick()

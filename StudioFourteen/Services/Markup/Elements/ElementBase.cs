@@ -19,8 +19,9 @@ using System;
 using System.Xml;
 using System.Reflection;
 using System.Collections.Generic;
+using CommunityToolkit.Mvvm.ComponentModel;
 
-public abstract class ElementBase : StackableProperties, IDisposable
+public abstract partial class ElementBase : StackableProperties, IDisposable
 {
 	private readonly List<ValueBinding> bindings = new();
 	private XmlElement? xmlElement;
@@ -28,9 +29,9 @@ public abstract class ElementBase : StackableProperties, IDisposable
 	public ElementBase? Parent { get; set; }
 	public List<ElementBase> Children { get; init; } = new();
 
-	public string? Name { get; set; }
-	public string? Template { get; set; }
-	public object? DataContext { get; set; }
+	[ObservableProperty] public partial string? Name { get; set; }
+	[ObservableProperty] public partial string? Template { get; set; }
+	[ObservableProperty] public partial object? DataContext { get; set; }
 
 	public Resources? Resources { get; set; }
 
@@ -224,6 +225,15 @@ public abstract class ElementBase : StackableProperties, IDisposable
 			{
 				setter.Apply(this);
 			}
+		}
+	}
+
+	partial void OnDataContextChanged(object? value)
+	{
+		foreach(ValueBinding binding in this.bindings)
+		{
+			binding.Dispose();
+			binding.Attach();
 		}
 	}
 }
