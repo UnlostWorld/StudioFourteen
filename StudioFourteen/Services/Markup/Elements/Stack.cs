@@ -55,17 +55,30 @@ public class Stack : UiElement
 		}
 		else if (this.Direction == Directions.Vertical)
 		{
+			float totalHeight = this.Padding.Top;
+			int index = 0;
 			foreach(ElementBase element in this.Children)
 			{
 				if (element is UiElement uiElement)
 				{
 					uiElement.Layout(childPosition, childMaxSize);
-					childPosition.Y += uiElement.LayoutSize.Y + this.Spacing + uiElement.Margin.Bottom;
-					childMaxSize.Y -= uiElement.LayoutSize.Y + this.Spacing + uiElement.Margin.Bottom;
+
+					float offset = uiElement.LayoutSize.Y + uiElement.Margin.Bottom;
+
+					if (index != 0)
+						offset += this.Spacing;
+
+					childPosition.Y += offset;
+					childMaxSize.Y -= offset;
+					totalHeight += offset;
+					index++;
 				}
 			}
 
-			////this.layoutSize.Y = childPosition.Y + this.Margin.Bottom;
+			if (this.Height.IsShrink)
+			{
+				this.layoutSize.Y = totalHeight + this.Padding.Bottom + this.Margin.Bottom;
+			}
 		}
 		else if (this.Direction == Directions.Horizontal)
 		{

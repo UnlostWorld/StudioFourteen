@@ -46,6 +46,9 @@ public struct Margin
 		this.Bottom = value;
 	}
 
+	public float Horizontal => this.Left + this.Right;
+	public float Vertical => this.Top + this.Bottom;
+
 	public override string ToString()
 	{
 		return $"<{this.Left}, {this.Top}, {this.Right}, {this.Bottom}>";
