@@ -16,46 +16,15 @@
 namespace StudioFourteen.Services.Markup.Controls;
 
 using System.Numerics;
+using CommunityToolkit.Mvvm.ComponentModel;
 using ImGui = global::Dalamud.Bindings.ImGui.ImGui;
 
-public class Button : ControlBase
+public partial class Button : ControlBase
 {
-	private bool isMouseOver;
-	private bool isMouseDown;
-
 	public Callback? Clicked { get; set; }
 
-	public bool IsMouseOver
-	{
-		get => this.isMouseOver;
-		set
-		{
-			if (this.isMouseOver != value)
-			{
-				this.isMouseOver = value;
-				this.SetState("MouseOver", value);
-			}
-		}
-	}
-
-	public bool IsMouseDown
-	{
-		get => this.isMouseDown;
-		set
-		{
-			if (this.isMouseDown != value)
-			{
-				this.isMouseDown = value;
-
-				if (this.isMouseDown)
-				{
-					this.Clicked?.Invoke(this);
-				}
-
-				this.SetState("MouseDown", value);
-			}
-		}
-	}
+	[ObservableProperty] public partial bool IsMouseOver { get; set; }
+	[ObservableProperty] public partial bool IsMouseDown { get; set; }
 
 	protected override string? DefaultTemplate => "Button";
 
@@ -74,5 +43,25 @@ public class Button : ControlBase
 			&& mousePos.Y < this.LayoutPosition.Y + this.LayoutSize.Y;
 
 		this.IsMouseDown = this.IsMouseOver && ImGui.IsMouseDown(0);
+	}
+
+	protected virtual void OnClicked()
+	{
+		this.Clicked?.Invoke(this);
+	}
+
+	partial void OnIsMouseDownChanged(bool value)
+	{
+		this.SetState("MouseDown", value);
+
+		if (value)
+		{
+			this.OnClicked();
+		}
+	}
+
+	partial void OnIsMouseOverChanged(bool value)
+	{
+		this.SetState("MouseOver", value);
 	}
 }

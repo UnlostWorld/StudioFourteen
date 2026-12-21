@@ -21,37 +21,41 @@ using System.Reflection;
 
 public class ValueBinding : IDisposable
 {
-	private readonly string propertyName;
-	private readonly ElementBase ownerElement;
-	private readonly PropertyInfo targetProperty;
-	private object? originObject;
-	private PropertyInfo? originProperty;
+	private readonly string modelPropertyName;
+	private readonly ElementBase view;
+	private readonly PropertyInfo viewProperty;
+	private object? model;
+	private PropertyInfo? modelProperty;
 
 	public ValueBinding(Type type, string name, PropertyInfo targetProperty, ElementBase element)
 	{
-		this.propertyName = name;
-		this.ownerElement = element;
-		this.targetProperty = targetProperty;
+		this.modelPropertyName = name;
+		this.view = element;
+		this.viewProperty = targetProperty;
+
+		this.view.PropertyChanged += this.OnViewPropertyChanged;
 	}
 
 	public void Attach()
 	{
-		if (this.FindOriginProperty(this.ownerElement, this.propertyName, out this.originObject, out this.originProperty) == false)
-			throw new Exception($"Unable to locate binding property: {this.propertyName}");
+		if (this.FindModelProperty(this.view, this.modelPropertyName, out this.model, out this.modelProperty) == false)
+			throw new Exception($"Unable to locate model property: {this.modelPropertyName}");
 
-		if (this.originObject is INotifyPropertyChanged notifyObject)
-			notifyObject.PropertyChanged += this.OnPropertyChanged;
+		if (this.model is INotifyPropertyChanged notifyObject)
+			notifyObject.PropertyChanged += this.OnModelPropertyChanged;
 
-		this.UpdateValue();
+		this.PushModelToView();
 	}
 
 	public void Dispose()
 	{
-		if (this.originObject is INotifyPropertyChanged notifyObject)
-			notifyObject.PropertyChanged -= this.OnPropertyChanged;
+		if (this.model is INotifyPropertyChanged notifyObject)
+			notifyObject.PropertyChanged -= this.OnModelPropertyChanged;
+
+		this.view.PropertyChanged -= this.OnViewPropertyChanged;
 	}
 
-	private bool FindOriginProperty(
+	private bool FindModelProperty(
 		ElementBase element,
 		string name,
 		out object? obj,
@@ -64,12 +68,12 @@ public class ValueBinding : IDisposable
 
 		property = obj.GetType().GetProperty(name);
 
-		if (property != null && property != this.targetProperty)
+		if (property != null && property != this.viewProperty)
 			return true;
 
 		if (element.Parent != null)
 		{
-			this.FindOriginProperty(element.Parent, name, out obj, out property);
+			this.FindModelProperty(element.Parent, name, out obj, out property);
 			if (property != null)
 				return true;
 		}
@@ -77,20 +81,59 @@ public class ValueBinding : IDisposable
 		return false;
 	}
 
-	private void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+	private void OnViewPropertyChanged(object? sender, PropertyChangedEventArgs e)
 	{
-		if (e.PropertyName != this.propertyName)
+		if (e.PropertyName != this.viewProperty.Name)
 			return;
 
-		if (sender != this.originObject)
-			return;
-
-		this.UpdateValue();
+		this.PushViewToModel();
 	}
 
-	private void UpdateValue()
+	private void OnModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
 	{
-		object? value = this.originProperty?.GetValue(this.originObject);
-		this.targetProperty.SetValue(this.ownerElement, value);
+		if (e.PropertyName != this.modelPropertyName)
+			return;
+
+		if (sender != this.model)
+			return;
+
+		this.PushModelToView();
+	}
+
+	private void PushModelToView()
+	{
+		if(this.modelProperty == null || this.viewProperty == null)
+			return;
+
+		try
+		{
+			object? value = this.modelProperty.GetValue(this.model);
+			this.viewProperty.SetValue(this.view, value);
+		}
+		catch(Exception ex)
+		{
+			Studio.Log.Error(ex, $"Error pushing model value to view for binding: ${this.modelPropertyName} on object: {this.view}");
+		}
+	}
+
+	private void PushViewToModel()
+	{
+		if(this.modelProperty == null || this.viewProperty == null)
+			return;
+
+		try
+		{
+			object? newValue = this.viewProperty.GetValue(this.view);
+			object? oldValue = this.modelProperty.GetValue(this.model);
+
+			if (oldValue == newValue)
+				return;
+
+			this.modelProperty.SetValue(this.model, newValue);
+		}
+		catch(Exception ex)
+		{
+			Studio.Log.Error(ex, $"Error pushing view value to model for binding: ${this.modelPropertyName} on object: {this.view}");
+		}
 	}
 }

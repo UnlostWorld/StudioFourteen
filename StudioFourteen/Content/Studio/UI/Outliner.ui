@@ -8,16 +8,17 @@
 
 	<Resources>
 		<Resources Source="UI/Templates/Button.ui"/>
+		<Resources Source="UI/Templates/ToggleButton.ui"/>
 		<Resources Source="UI/Templates/Window.ui"/>
 
 		<Template Name="SceneObject">
-			<Button Margin="6" Template="CircleButton" Height="64" Width="64">
+			<ToggleButton Margin="6" Template="CircleToggleButton" Height="64" Width="64" IsOn="$IsSelected">
 				<Image
 					Margin="-13, -12"
 					Source="$Portrait"
 					Width="32"
 					Height="32"/>
-			</Button>
+			</ToggleButton>
 		</Template>
 
 	</Resources>
