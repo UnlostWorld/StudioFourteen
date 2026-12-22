@@ -30,6 +30,7 @@ public class MarkupService : IService
 	{
 		typeof(ContentPresenter),
 		typeof(Controls.Button),
+		typeof(Controls.TextBox),
 		typeof(Controls.ToggleButton),
 		typeof(IconBlock),
 		typeof(Image),

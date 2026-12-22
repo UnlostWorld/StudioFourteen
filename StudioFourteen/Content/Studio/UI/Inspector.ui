@@ -9,6 +9,7 @@
 	<Resources>
 		<Resources Source="UI/Templates/Button.ui"/>
 		<Resources Source="UI/Templates/Window.ui"/>
+		<Resources Source="UI/Templates/TextBox.ui"/>
 	</Resources>
 
 	<Stack Direction="Vertical" Name="ContentArea">
@@ -34,8 +35,9 @@
 
 		</Stack>
 
-		<Stack Direction="Vertical" Margin="0,20,0,0">
-			<TextBlock Text="Hello there"/>
+		<Stack Direction="Vertical" Margin="0,0,0,0">
+			<TextBlock Text="Hello there" Margin="0, 12"/>
+			<TextBox />
 		</Stack>
 
 	</Stack>

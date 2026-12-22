@@ -63,7 +63,7 @@ public class Stack : UiElement
 				{
 					uiElement.Layout(childPosition, childMaxSize);
 
-					float offset = uiElement.LayoutSize.Y + uiElement.Margin.Bottom;
+					float offset = uiElement.Margin.Top + uiElement.LayoutSize.Y + uiElement.Margin.Bottom;
 
 					if (index != 0)
 						offset += this.Spacing;

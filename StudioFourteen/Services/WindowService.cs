@@ -65,7 +65,7 @@ public partial class WindowService : IService
 			return;
 
 		// hook wndproc once we're in-game to ensure dalamud got to it first, otherwise stopping studio
-		// will break dalamuds input. 😰
+		// will break dalamud's input. 😰
 		uint mapId = Studio.ClientState.MapId;
 		if (mapId > 0)
 		{

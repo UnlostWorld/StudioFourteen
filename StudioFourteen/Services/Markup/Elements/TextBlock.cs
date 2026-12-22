@@ -22,6 +22,11 @@ using StudioFourteen.Services.Rendering;
 
 public class TextBlock : UiElement
 {
+	public TextBlock()
+	{
+		this.Height = Size.Shrink;
+	}
+
 	public string? Text { get; set; }
 	public Color Foreground { get; set; } = Color.White;
 	public float FontSize { get; set; } = 16;
@@ -34,6 +39,11 @@ public class TextBlock : UiElement
 			return;
 
 		Vector2 textSize = ImGui.CalcTextSize(this.Text, false, maxSize.X);
+
+		if (this.Height.IsShrink)
+		{
+			this.layoutSize.Y = textSize.Y;
+		}
 
 		////float horizPadding = (this.LayoutSize.X - textSize.X) / 2;
 		////float vertPadding = (this.LayoutSize.Y - textSize.Y) / 2;
