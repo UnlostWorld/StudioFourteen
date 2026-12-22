@@ -15,6 +15,8 @@
 
 namespace StudioFourteen.Services.Markup;
 
+using System.Numerics;
+
 public struct Margin
 {
 	public float Left;
@@ -46,8 +48,14 @@ public struct Margin
 		this.Bottom = value;
 	}
 
+	public static Margin Zero => new(0);
+
 	public float Horizontal => this.Left + this.Right;
 	public float Vertical => this.Top + this.Bottom;
+
+	public Vector2 TL => new(this.Left, this.Top);
+	public Vector2 BR => new(this.Right, this.Bottom);
+	public Vector2 HV => new(this.Horizontal, this.Vertical);
 
 	public override string ToString()
 	{

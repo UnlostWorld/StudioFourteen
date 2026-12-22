@@ -18,11 +18,12 @@ namespace StudioFourteen.Services.Markup;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using System.Security.Cryptography;
 using System.Xml;
 
 public abstract class ContentElement : UiElement
 {
+	protected ContentPresenter? innerPresenter;
+
 	private readonly Dictionary<string, bool> states = new();
 	private readonly Dictionary<string, List<Setter>> stateSetters = new();
 
@@ -108,9 +109,9 @@ public abstract class ContentElement : UiElement
 		this.Content = uiTemplateInstance;
 		this.Content.Parent = this;
 
-		ContentPresenter? innerPresenter = this.Content.GetDescendant<ContentPresenter>();
-		if (innerPresenter != null && oldContent != null)
-			innerPresenter.Content = oldContent;
+		this.innerPresenter = this.Content.GetDescendant<ContentPresenter>();
+		if (this.innerPresenter != null && oldContent != null)
+			this.innerPresenter.Content = oldContent;
 
 		List<Setter> setters = template.GetChildren<Setter>();
 

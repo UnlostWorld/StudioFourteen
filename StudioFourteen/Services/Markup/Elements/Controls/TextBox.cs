@@ -27,13 +27,10 @@ using ImGui = global::Dalamud.Bindings.ImGui.ImGui;
 
 public partial class TextBox : ControlBase
 {
-	private bool cursorState = false;
-	private int blinkTimer = 0;
-
-	[ObservableProperty] public partial int CursorBlinkRate { get; private set; } = 30;
 	[ObservableProperty] public partial bool IsMouseDown { get; private set; }
 	[ObservableProperty] public partial bool IsFocused { get; private set; }
 	[ObservableProperty] public partial string Text { get; private set; }
+	[ObservableProperty] public partial string Hint { get; private set; }
 	[ObservableProperty] public partial float FontSize { get; private set; } = 16;
 	[ObservableProperty] public partial Color Foreground { get; set; } = Color.White;
 
@@ -49,53 +46,48 @@ public partial class TextBox : ControlBase
 		Vector2 mousePos = ImGui.GetMousePos();
 		this.IsMouseDown = this.IsMouseOver && ImGui.IsMouseDown(0);
 
+		// TODO: Tie focus to the InputText focus state
 		if (this.IsFocused && !this.IsMouseOver && ImGui.IsMouseDown(0))
 		{
 			this.IsFocused = false;
 		}
 		else if (this.IsFocused)
 		{
-			ImGui.GetIO().WantTextInput = true;
-			ImGui.SetNextFrameWantCaptureKeyboard(true);
-			////ImGui.SetNextFrameWantCaptureMouse(true);
-
-			if (ImGui.IsKeyPressed(ImGuiKey.Space))
-			{
-				Studio.Log.Information("!!");
-			}
 		}
 
-		if (this.IsFocused)
+		string text = this.Text;
+
+		if (text == null)
+			text = string.Empty;
+
+		if (this.Root == null)
+			return;
+
+		string hint = this.Hint;
+		int maxLength = 1024;
+
+		Margin padding = this.Padding;
+		if (this.innerPresenter != null)
+			padding = this.innerPresenter.Padding;
+
+		Vector2 pos = this.LayoutPosition - this.Root.LayoutPosition + padding.TL;
+		Vector2 size = this.layoutSize - padding.HV;
+
+		ImGui.PushStyleColor(ImGuiCol.FrameBg, 0);
+
+		try
 		{
-			Vector2 cursorPos = this.layoutPosition + new Vector2(12, 7);
-			Vector2 cursorSize = new(2, this.FontSize);
+			ImGuiInputTextFlags flags = ImGuiInputTextFlags.None;
 
-			this.blinkTimer--;
-
-			if (this.blinkTimer <= 0)
-			{
-				this.blinkTimer = this.CursorBlinkRate;
-				this.cursorState = !this.cursorState;
-			}
-
-			if (this.cursorState)
-			{
-				context.DrawList.AddRectFilled(
-						cursorPos,
-						cursorPos + cursorSize,
-						this.Foreground.ToImGuiColor());
-			}
+			ImGui.SetCursorPos(pos);
+			ImGui.InputTextEx($"###{this.Name}", hint, ref text, maxLength, size, flags);
 		}
-
-		if (!string.IsNullOrEmpty(this.Text))
+		finally
 		{
-			context.DrawList.AddText(
-				UiBuilder.DefaultFont,
-				this.FontSize,
-				this.LayoutPosition,
-				this.Foreground.ToImGuiColor(),
-				this.Text);
+			ImGui.PopStyleColor();
 		}
+
+		this.Text = text;
 	}
 
 	protected override void OnApplyTemplate(Template template)
@@ -114,7 +106,5 @@ public partial class TextBox : ControlBase
 	partial void OnIsFocusedChanged(bool value)
 	{
 		this.SetState("Focused", value);
-		this.cursorState = !value;
-		this.blinkTimer = 0;
 	}
 }

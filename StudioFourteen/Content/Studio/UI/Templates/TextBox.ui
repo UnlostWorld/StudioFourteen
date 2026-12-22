@@ -29,9 +29,7 @@
 				Stroke="#555555FF"
 				CornerRadius="16"/>
 
-			<ContentPresenter
-				Padding="4,3"
-				Margin="6"/>
+			<ContentPresenter Padding="10,4"/>
 		</Stack>
 	</Template>
 </Resources>
