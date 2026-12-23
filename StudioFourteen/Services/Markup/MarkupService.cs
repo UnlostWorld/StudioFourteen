@@ -32,6 +32,8 @@ public class MarkupService : IService
 		typeof(Controls.Button),
 		typeof(Controls.TextBox),
 		typeof(Controls.ToggleButton),
+		typeof(Controls.TransformControl),
+		typeof(Controls.Vector3Control),
 		typeof(IconBlock),
 		typeof(Image),
 		typeof(List),

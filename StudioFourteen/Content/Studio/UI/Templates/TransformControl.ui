@@ -1,0 +1,9 @@
+<Resources>
+	<Template Name="TransformControl">
+		<Stack Direction="Vertical">
+			<Vector3Control />
+			<Vector3Control />
+			<Vector3Control />
+		</Stack>
+	</Template>
+</Resources>

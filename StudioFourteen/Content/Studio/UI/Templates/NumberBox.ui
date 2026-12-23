@@ -1,0 +1,36 @@
+<Resources>
+	<Template Name="NumberBox">
+		<Setter Property="MinWidth" Value="32"/>
+		<Setter Property="MinHeight" Value="32"/>
+		<Setter Property="Height" Value="32"/>
+
+		<Setter Condition="MouseOver" Target="Background" Property="Fill" Value="#151515FF"/>
+		<Setter Condition="MouseOver" Target="Background" Property="Stroke" Value="#888888FF"/>
+
+		<Setter Condition="MouseDown" Target="Background" Property="Fill" Value="#111111FF"/>
+
+		<Setter Condition="Focused" Target="Background" Property="Fill" Value="#111111FF"/>
+		<Setter Condition="Focused" Target="Background" Property="Stroke" Value="#888888FF"/>
+
+		<Setter Condition="Disabled" Target="Background" Property="Fill" Value="#222222FF"/>
+		<Setter Condition="Disabled" Target="Background" Property="Stroke" Value="#111111FF"/>
+		<Setter Condition="Disabled" Target="Shadow" Property="Stroke" Value="#00000000"/>
+
+		<Stack>
+			<Rectangle
+				Name="Shadow"
+				Stroke="#000000FF"
+				CornerRadius="16"/>
+
+			<Rectangle
+				Name="Background"
+				Margin="1"
+				Fill="#111111FF"
+				Stroke="#555555FF"
+				CornerRadius="16"/>
+
+			<ContentPresenter
+				Padding="10,4"/>
+		</Stack>
+	</Template>
+</Resources>

@@ -29,9 +29,9 @@ public partial class TextBox : ControlBase
 {
 	[ObservableProperty] public partial bool IsMouseDown { get; private set; }
 	[ObservableProperty] public partial bool IsFocused { get; private set; }
-	[ObservableProperty] public partial string Text { get; private set; }
-	[ObservableProperty] public partial string Hint { get; private set; }
-	[ObservableProperty] public partial float FontSize { get; private set; } = 16;
+	[ObservableProperty] public partial string Text { get; set; }
+	[ObservableProperty] public partial string Hint { get; set; }
+	[ObservableProperty] public partial float FontSize { get; set; } = 16;
 	[ObservableProperty] public partial Color Foreground { get; set; } = Color.White;
 
 	protected override string? DefaultTemplate => "TextBox";

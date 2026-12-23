@@ -1,0 +1,9 @@
+<Resources>
+	<Template Name="Vector3Control">
+		<Stack Direction="Horizontal">
+			<NumberBox Value="$ValueX"/>
+			<NumberBox Value="$ValueY"/>
+			<NumberBox Value="$ValueZ"/>
+		</Stack>
+	</Template>
+</Resources>
