@@ -46,15 +46,6 @@ public partial class TextBox : ControlBase
 		Vector2 mousePos = ImGui.GetMousePos();
 		this.IsMouseDown = this.IsMouseOver && ImGui.IsMouseDown(0);
 
-		// TODO: Tie focus to the InputText focus state
-		if (this.IsFocused && !this.IsMouseOver && ImGui.IsMouseDown(0))
-		{
-			this.IsFocused = false;
-		}
-		else if (this.IsFocused)
-		{
-		}
-
 		string text = this.Text;
 
 		if (text == null)
@@ -79,8 +70,13 @@ public partial class TextBox : ControlBase
 		{
 			ImGuiInputTextFlags flags = ImGuiInputTextFlags.None;
 
+			if(this.IsMouseDown && !this.IsFocused)
+				ImGui.SetKeyboardFocusHere();
+
 			ImGui.SetCursorPos(pos);
 			ImGui.InputTextEx($"###{this.Name}", hint, ref text, maxLength, size, flags);
+
+			this.IsFocused = ImGui.IsItemFocused() && ImGui.IsWindowFocused() && ImGui.GetIO().WantTextInput;
 		}
 		finally
 		{
@@ -93,14 +89,6 @@ public partial class TextBox : ControlBase
 	protected override void OnApplyTemplate(Template template)
 	{
 		base.OnApplyTemplate(template);
-	}
-
-	partial void OnIsMouseDownChanged(bool value)
-	{
-		if (value)
-		{
-			this.IsFocused = true;
-		}
 	}
 
 	partial void OnIsFocusedChanged(bool value)

@@ -36,8 +36,8 @@
 		</Stack>
 
 		<Stack Direction="Vertical" Margin="0,0,0,0">
-			<TextBlock Text="Hello there" Margin="0, 8"/>
-			<TextBox Hint="Search"/>
+			<TextBlock Text="$Text" Margin="0, 8"/>
+			<TextBox Hint="Search" Text="$Text"/>
 		</Stack>
 
 	</Stack>

@@ -33,23 +33,13 @@ public partial class Inspector : Window
 		Studio.Scene.ObjectDeselected += this.OnObjectDeselected;
 	}
 
-	[ObservableProperty]
-	public partial SceneObjectBase? Target { get; set; }
-
-	[ObservableProperty]
-	public partial int TabIndex { get; set; } = 0;
-
-	[ObservableProperty]
-	public partial string? InspectorPath { get; private set; }
-
-	[ObservableProperty]
-	public partial string? Page { get; set; } = "UI/Inspectors/EmptyPage.ui";
-
-	[ObservableProperty]
-	public partial object? PageDataContext { get; set; }
-
-	[ObservableProperty]
-	public partial bool IsPageOpen { get; set; }
+	[ObservableProperty] public partial string Text { get; set; } = "Hi";
+	[ObservableProperty] public partial SceneObjectBase? Target { get; set; }
+	[ObservableProperty] public partial int TabIndex { get; set; } = 0;
+	[ObservableProperty] public partial string? InspectorPath { get; private set; }
+	[ObservableProperty] public partial string? Page { get; set; } = "UI/Inspectors/EmptyPage.ui";
+	[ObservableProperty] public partial object? PageDataContext { get; set; }
+	[ObservableProperty] public partial bool IsPageOpen { get; set; }
 
 	public override void Dispose()
 	{
