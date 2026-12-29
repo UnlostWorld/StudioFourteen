@@ -27,7 +27,7 @@ public partial class NumberBox : TextBox
 	public override void Draw(DrawContext context)
 	{
 		if (!this.IsFocused)
-			this.Text = this.Value.ToString("D3");
+			this.Text = this.Value.ToString("F2");
 
 		base.Draw(context);
 

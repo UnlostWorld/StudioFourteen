@@ -218,6 +218,19 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		}
 	}
 
+	public ValueBinding? GetBinding(PropertyInfo property)
+	{
+		foreach(ValueBinding binding in this.bindings)
+		{
+			if (binding.ViewProperty == property)
+			{
+				return binding;
+			}
+		}
+
+		return null;
+	}
+
 	protected virtual void OnApplyTemplate(Template template)
 	{
 		List<Setter> setters = template.GetChildren<Setter>();

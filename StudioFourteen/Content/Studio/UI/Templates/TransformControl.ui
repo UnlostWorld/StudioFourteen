@@ -1,9 +1,9 @@
 <Resources>
 	<Template Name="TransformControl">
 		<Stack Direction="Vertical">
+			<Vector3Control Value="$Translation"/>
 			<Vector3Control />
-			<Vector3Control />
-			<Vector3Control />
+			<Vector3Control Value="$Scale"/>
 		</Stack>
 	</Template>
 </Resources>

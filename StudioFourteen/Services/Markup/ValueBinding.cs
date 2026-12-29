@@ -23,27 +23,33 @@ public class ValueBinding : IDisposable
 {
 	private readonly string modelPropertyName;
 	private readonly ElementBase view;
-	private readonly PropertyInfo viewProperty;
-	private object? model;
-	private PropertyInfo? modelProperty;
 
 	public ValueBinding(Type type, string name, PropertyInfo targetProperty, ElementBase element)
 	{
 		this.modelPropertyName = name;
 		this.view = element;
-		this.viewProperty = targetProperty;
+		this.ViewProperty = targetProperty;
 
 		this.view.PropertyChanged += this.OnViewPropertyChanged;
 	}
 
+	public PropertyInfo ViewProperty { get; init; }
+	public object? Model { get; private set; }
+	public PropertyInfo? ModelProperty { get; private set; }
+
 	public void Attach()
 	{
-		if (!this.FindModelProperty(this.view, this.modelPropertyName, out this.model, out this.modelProperty))
+		object? model = null;
+		PropertyInfo? property;
+		if (!this.FindModelProperty(this.view, this.modelPropertyName, out model, out property))
 		{
-			Studio.Log.Warning($"Unable to locate model property: {this.modelPropertyName}");
+			Studio.Log.Warning($"Unable to locate model property: {this.modelPropertyName} on object: {model?.GetType()}");
 		}
 
-		if (this.model is INotifyPropertyChanged notifyObject)
+		this.Model = model;
+		this.ModelProperty = property;
+
+		if (this.Model is INotifyPropertyChanged notifyObject)
 			notifyObject.PropertyChanged += this.OnModelPropertyChanged;
 
 		this.PushModelToView();
@@ -51,7 +57,7 @@ public class ValueBinding : IDisposable
 
 	public void Dispose()
 	{
-		if (this.model is INotifyPropertyChanged notifyObject)
+		if (this.Model is INotifyPropertyChanged notifyObject)
 			notifyObject.PropertyChanged -= this.OnModelPropertyChanged;
 
 		this.view.PropertyChanged -= this.OnViewPropertyChanged;
@@ -70,7 +76,7 @@ public class ValueBinding : IDisposable
 
 		property = obj.GetType().GetProperty(name);
 
-		if (property != null && property != this.viewProperty)
+		if (property != null && property != this.ViewProperty)
 			return true;
 
 		if (element.Parent != null)
@@ -85,7 +91,7 @@ public class ValueBinding : IDisposable
 
 	private void OnViewPropertyChanged(object? sender, PropertyChangedEventArgs e)
 	{
-		if (e.PropertyName != this.viewProperty.Name)
+		if (e.PropertyName != this.ViewProperty.Name)
 			return;
 
 		this.PushViewToModel();
@@ -96,21 +102,23 @@ public class ValueBinding : IDisposable
 		if (e.PropertyName != this.modelPropertyName)
 			return;
 
-		if (sender != this.model)
+		if (sender != this.Model)
 			return;
+
+		Studio.Log.Information($"{e.PropertyName}");
 
 		this.PushModelToView();
 	}
 
 	private void PushModelToView()
 	{
-		if(this.modelProperty == null || this.viewProperty == null)
+		if(this.ModelProperty == null || this.ViewProperty == null)
 			return;
 
 		try
 		{
-			object? value = this.modelProperty.GetValue(this.model);
-			this.viewProperty.SetValue(this.view, value);
+			object? value = this.ModelProperty.GetValue(this.Model);
+			this.ViewProperty.SetValue(this.view, value);
 		}
 		catch(Exception ex)
 		{
@@ -120,18 +128,18 @@ public class ValueBinding : IDisposable
 
 	private void PushViewToModel()
 	{
-		if(this.modelProperty == null || this.viewProperty == null)
+		if(this.ModelProperty == null || this.ViewProperty == null)
 			return;
 
 		try
 		{
-			object? newValue = this.viewProperty.GetValue(this.view);
-			object? oldValue = this.modelProperty.GetValue(this.model);
+			object? newValue = this.ViewProperty.GetValue(this.view);
+			object? oldValue = this.ModelProperty.GetValue(this.Model);
 
 			if (oldValue == newValue)
 				return;
 
-			this.modelProperty.SetValue(this.model, newValue);
+			this.ModelProperty.SetValue(this.Model, newValue);
 		}
 		catch(Exception ex)
 		{

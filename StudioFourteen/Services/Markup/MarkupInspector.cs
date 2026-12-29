@@ -26,7 +26,7 @@ public class MarkupInspector : DalamudImGuiWindow
 	private ElementBase? selectedElement;
 
 	public MarkupInspector()
-		: base("S14 Markup Debugger")
+		: base("S14 Markup Inspector")
 	{
 	}
 
@@ -46,7 +46,7 @@ public class MarkupInspector : DalamudImGuiWindow
 
 	public override void Draw()
 	{
-		if (ImGui.BeginChild("L", new Vector2(256, -1)))
+		if (ImGui.BeginChild("L", new Vector2(350, -1)))
 		{
 			foreach(MarkupWindowHost host in Studio.Interface.Windows)
 			{
@@ -66,23 +66,7 @@ public class MarkupInspector : DalamudImGuiWindow
 			if (this.Selected != null)
 			{
 				Type type = this.Selected.GetType();
-				ImGui.Text($"{type.Name}");
-
-				PropertyInfo[] props = type.GetProperties();
-				ImGui.BeginDisabled();
-				foreach(PropertyInfo prop in props)
-				{
-					object? propVal = prop.GetValue(this.Selected);
-					Type propType = prop.PropertyType;
-
-					string propDisplay = $"{propVal}";
-					if (propVal is float f && f == float.MaxValue)
-						propDisplay = "max";
-
-					ImGui.InputText($"{prop.Name}", ref propDisplay);
-				}
-
-				ImGui.EndDisabled();
+				this.DrawProperties(type, this.Selected);
 			}
 
 			ImGui.EndChild();
@@ -124,6 +108,38 @@ public class MarkupInspector : DalamudImGuiWindow
 			}
 
 			ImGui.TreePop();
+		}
+	}
+
+	private void DrawProperties(Type type, ElementBase element)
+	{
+		ImGui.Text($"{type.Name}");
+
+		PropertyInfo[] props = type.GetProperties(BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.Instance);
+		ImGui.BeginDisabled();
+		foreach(PropertyInfo prop in props)
+		{
+			object? propVal = prop.GetValue(element);
+			Type propType = prop.PropertyType;
+
+			string propDisplay = $"{propVal}";
+			if (propVal is float f && f == float.MaxValue)
+				propDisplay = "max";
+
+			ImGui.InputText($"{prop.Name}", ref propDisplay);
+
+			ValueBinding? binding = element.GetBinding(prop);
+			if (binding != null)
+			{
+				ImGui.Text($"> {binding.Model?.GetType().Name}.{binding.ModelProperty?.Name}");
+			}
+		}
+
+		ImGui.EndDisabled();
+
+		if (type.BaseType != null)
+		{
+			this.DrawProperties(type.BaseType, element);
 		}
 	}
 }
