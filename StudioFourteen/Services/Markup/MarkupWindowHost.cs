@@ -32,8 +32,8 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		: base(path)
 	{
 		this.contentReference = new(path);
-		this.contentReference.Reloaded += this.OnContentReloaded;
-		this.OnContentReloaded();
+		this.contentReference.Reloaded += this.ReloadMarkup;
+		this.ReloadMarkup();
 	}
 
 	public Window? Window { get; private set; }
@@ -60,7 +60,7 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		this.Window.Draw(context);
 	}
 
-	private void OnContentReloaded()
+	public void ReloadMarkup()
 	{
 		XmlDocument doc = this.contentReference.Get();
 

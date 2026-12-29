@@ -2,9 +2,9 @@
 	<Template Name="Vector3Control">
 		<Setter Property="Height" Value="32"/>
 		<Grid Columns="3">
-			<NumberBox Value="$ValueX"/>
-			<NumberBox Value="$ValueY"/>
-			<NumberBox Value="$ValueZ"/>
-	</Grid>
+			<NumberBox Value="$ValueX" Marker="#CC2222FF" Margin="0,0,2,0"/>
+			<NumberBox Value="$ValueY" Marker="#22CC22FF" Margin="1,0,1,0"/>
+			<NumberBox Value="$ValueZ" Marker="#2222CCFF" Margin="2,0,0,0"/>
+		</Grid>
 	</Template>
 </Resources>

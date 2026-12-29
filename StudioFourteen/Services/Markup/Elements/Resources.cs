@@ -77,6 +77,7 @@ public class Resources : ElementBase
 		if (this.contentReference == null)
 			return;
 
+		bool isReload = this.contentResources != null;
 		this.contentResources?.Dispose();
 
 		XmlDocument? doc = this.contentReference.Get();
@@ -86,5 +87,19 @@ public class Resources : ElementBase
 		this.contentResources = Studio.Markup.Get<Resources>(doc);
 		if (this.contentResources == null)
 			throw new Exception($"Invalid resource source: {this.Source}");
+
+		if (isReload)
+		{
+			ElementBase? el = this;
+			while(el != null)
+			{
+				el = el.Parent;
+
+				if (el is Window wnd)
+				{
+					wnd.Host?.ReloadMarkup();
+				}
+			}
+		}
 	}
 }

@@ -2,7 +2,7 @@
 	<Template Name="TransformControl">
 		<Stack Direction="Vertical">
 			<Vector3Control Value="$Translation"/>
-			<Vector3Control />
+			<QuaternionControl Value="$Rotation" />
 			<Vector3Control Value="$Scale"/>
 		</Stack>
 	</Template>

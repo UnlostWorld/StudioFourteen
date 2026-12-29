@@ -18,11 +18,16 @@ namespace StudioFourteen.Services.Markup.Controls;
 using System;
 using System.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
+using StudioFourteen.Services.Rendering;
 
 public partial class NumberBox : TextBox
 {
 	[ObservableProperty] public partial float Value { get; set; }
 	[ObservableProperty] public partial bool ParseError { get; private set; }
+
+	[ObservableProperty] public partial Color Marker { get; set; } = Color.Transparent;
+
+	protected override string? DefaultTemplate => "NumberBox";
 
 	public override void Draw(DrawContext context)
 	{
@@ -42,5 +47,10 @@ public partial class NumberBox : TextBox
 		{
 			this.ParseError = true;
 		}
+	}
+
+	partial void OnMarkerChanged(Color value)
+	{
+		this.SetState("HasMarker", value.A > 0);
 	}
 }

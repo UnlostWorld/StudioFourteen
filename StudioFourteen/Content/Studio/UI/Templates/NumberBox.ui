@@ -16,6 +16,8 @@
 		<Setter Condition="Disabled" Target="Background" Property="Stroke" Value="#111111FF"/>
 		<Setter Condition="Disabled" Target="Shadow" Property="Stroke" Value="#00000000"/>
 
+		<Setter Condition="HasMarker" Target="Content" Property="Padding" Value="25, 4, 10, 4"/>
+
 		<Stack>
 			<Rectangle
 				Name="Shadow"
@@ -29,8 +31,16 @@
 				Stroke="#555555FF"
 				CornerRadius="16"/>
 
+			<Circle
+				Fill="$Marker"
+				Stroke="#00000000"
+				Width="12"
+				Height="12"
+				Margin="10"/>
+
 			<ContentPresenter
-				Padding="10,4"/>
+				Name="Content"
+				Padding="10, 4, 10, 4"/>
 		</Stack>
 	</Template>
 </Resources>
