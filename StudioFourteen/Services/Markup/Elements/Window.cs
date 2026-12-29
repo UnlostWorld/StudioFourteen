@@ -34,7 +34,6 @@ public class Window : ContentElement
 
 	public void Show()
 	{
-		Studio.Log.Information("Show!");
 		this.Host?.IsOpen = true;
 	}
 
