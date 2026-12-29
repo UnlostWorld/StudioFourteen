@@ -77,10 +77,7 @@ public class Resources : ElementBase
 		if (this.contentReference == null)
 			return;
 
-		if (this.contentResources != null)
-		{
-			this.contentResources.Dispose();
-		}
+		this.contentResources?.Dispose();
 
 		XmlDocument? doc = this.contentReference.Get();
 		if (doc == null)

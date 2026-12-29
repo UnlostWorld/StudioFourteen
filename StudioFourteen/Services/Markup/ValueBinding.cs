@@ -105,8 +105,6 @@ public class ValueBinding : IDisposable
 		if (sender != this.Model)
 			return;
 
-		Studio.Log.Information($"{e.PropertyName}");
-
 		this.PushModelToView();
 	}
 
