@@ -1,9 +1,14 @@
 <Resources>
 	<Template Name="TransformControl">
-		<Stack Direction="Vertical">
+		<Grid Columns="28,*">
+			<Image Source="Icons/Translate.png" Width="18" Height="18" Margin="3,6"/>
 			<Vector3Control Value="$Translation"/>
+
+			<Image Source="Icons/Rotate.png" Width="18" Height="18" Margin="3,6"/>
 			<QuaternionControl Value="$Rotation" />
+
+			<Image Source="Icons/Scale.png" Width="18" Height="18" Margin="3,6"/>
 			<Vector3Control Value="$Scale"/>
-		</Stack>
+		</Grid>
 	</Template>
 </Resources>

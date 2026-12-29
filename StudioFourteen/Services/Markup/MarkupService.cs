@@ -56,14 +56,15 @@ public class MarkupService : IService
 	private readonly List<ParserBase> valueParsers = new()
 	{
 		new BoolParser(),
+		new CallbackParser(),
 		new ColorParser(),
 		new EnumParser(),
 		new FloatParser(),
 		new IntParser(),
 		new MarginParser(),
+		new SizeListParser(),
 		new SizeParser(),
 		new UiElementParser(),
-		new CallbackParser(),
 	};
 
 	private readonly Dictionary<Type, ParserBase?> parserLookup = new();

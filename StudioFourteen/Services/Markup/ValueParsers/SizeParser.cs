@@ -19,13 +19,13 @@ using System;
 
 public class SizeParser : ParserBase<Size>
 {
-	protected override Size ParseValue(string value)
+	public static Size Parse(string value)
 	{
-		if (value.ToLower() == "expand")
+		if (value.Equals("expand", StringComparison.InvariantCultureIgnoreCase) || value == "*")
 		{
 			return new Size(float.MaxValue);
 		}
-		else if (value.ToLower() == "shrink")
+		else if (value.Equals("shrink", StringComparison.InvariantCultureIgnoreCase) || value == "-")
 		{
 			return new Size(-1);
 		}
@@ -33,5 +33,10 @@ public class SizeParser : ParserBase<Size>
 		{
 			return new Size(float.Parse(value));
 		}
+	}
+
+	protected override Size ParseValue(string value)
+	{
+		return SizeParser.Parse(value);
 	}
 }

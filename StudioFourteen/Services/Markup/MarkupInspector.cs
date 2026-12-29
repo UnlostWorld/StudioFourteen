@@ -46,6 +46,7 @@ public class MarkupInspector : DalamudImGuiWindow
 
 	public override void Draw()
 	{
+		int controlIndex = 0;
 		if (ImGui.BeginChild("L", new Vector2(350, -1)))
 		{
 			foreach(MarkupWindowHost host in Studio.Interface.Windows)
@@ -53,7 +54,7 @@ public class MarkupInspector : DalamudImGuiWindow
 				if (host.Window == null)
 					continue;
 
-				this.DrawTreeNode(host.Window);
+				this.DrawTreeNode(host.Window, ref controlIndex);
 			}
 
 			ImGui.EndChild();
@@ -73,19 +74,19 @@ public class MarkupInspector : DalamudImGuiWindow
 		}
 	}
 
-	private void DrawTreeNode(ElementBase element)
+	private void DrawTreeNode(ElementBase element, ref int controlIndex)
 	{
 		ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags.OpenOnArrow
 			| ImGuiTreeNodeFlags.OpenOnDoubleClick
 			| ImGuiTreeNodeFlags.SpanFullWidth;
 
-		if (element.Children.Count <= 0)
+		if (element.Children.Count <= 0 && element is not ContentElement)
 			flags |= ImGuiTreeNodeFlags.Leaf;
 
 		if (element == this.Selected)
 			flags |= ImGuiTreeNodeFlags.Selected;
 
-		string name = $"[{element.GetType().Name}] {element.Name}";
+		string name = $"[{element.GetType().Name}] {element.Name}###{controlIndex++}";
 		bool expanded = ImGui.TreeNodeEx(name, flags);
 
 		if (ImGui.IsItemClicked())
@@ -97,13 +98,13 @@ public class MarkupInspector : DalamudImGuiWindow
 		{
 			if (element is ContentElement contentElement && contentElement.Content != null)
 			{
-				this.DrawTreeNode(contentElement.Content);
+				this.DrawTreeNode(contentElement.Content, ref controlIndex);
 			}
 			else
 			{
 				foreach(ElementBase child in element.Children)
 				{
-					this.DrawTreeNode(child);
+					this.DrawTreeNode(child, ref controlIndex);
 				}
 			}
 

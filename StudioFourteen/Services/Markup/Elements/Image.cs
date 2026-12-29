@@ -15,39 +15,15 @@
 
 namespace StudioFourteen.Services.Markup;
 
-using System;
 using System.IO;
-using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
-using global::Dalamud.Bindings.ImGui;
-using global::Dalamud.Interface.Textures.TextureWraps;
+using global::Dalamud.Interface.Textures;
 
 public partial class Image : UiElement
 {
-	private IDalamudTextureWrap? texture;
-	private bool isLoadingTexture = false;
+	private ISharedImmediateTexture? texture;
 
 	[ObservableProperty] public partial string? Source { get; set; }
-
-	public async Task LoadTextureAsync()
-	{
-		if (this.texture != null)
-		{
-			this.texture.Dispose();
-			this.texture = null;
-		}
-
-		if (this.Source == null)
-			return;
-
-		this.isLoadingTexture = true;
-
-		string path = this.Source;
-		string texName = Path.GetFileNameWithoutExtension(path);
-		byte[] data = await File.ReadAllBytesAsync(path);
-		this.texture = await Studio.TextureProvider.CreateFromImageAsync(data, $"S14_{texName}_{this.Name}");
-		this.isLoadingTexture = false;
-	}
 
 	public override void Draw(DrawContext context)
 	{
@@ -57,7 +33,7 @@ public partial class Image : UiElement
 			return;
 
 		context.DrawList.AddImage(
-			this.texture.Handle,
+			this.texture.GetWrapOrEmpty().Handle,
 			this.LayoutPosition,
 			this.LayoutPosition + this.LayoutSize);
 	}
@@ -65,16 +41,26 @@ public partial class Image : UiElement
 	public override void Dispose()
 	{
 		base.Dispose();
-
-		this.texture?.Dispose();
 		this.texture = null;
 	}
 
 	partial void OnSourceChanged(string? value)
 	{
-		if (this.isLoadingTexture)
-			throw new Exception("I was too lazy to cancel the old load request, so threw an exception instead. wait longer.");
+		if (this.texture != null)
+		{
+			this.texture = null;
+		}
 
-		Task.Run(this.LoadTextureAsync);
+		if (this.Source == null)
+			return;
+
+		string path = this.Source;
+
+		if (!Path.IsPathRooted(path))
+			path = Studio.Content.ResolvePath(path);
+
+		string texName = Path.GetFileNameWithoutExtension(path);
+
+		this.texture = Studio.TextureProvider.GetFromFile(path);
 	}
 }

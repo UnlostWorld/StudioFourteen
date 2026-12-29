@@ -84,6 +84,8 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		this.Flags |= ImGuiWindowFlags.NoTitleBar;
 		this.Flags |= ImGuiWindowFlags.NoBackground;
 		this.Flags |= ImGuiWindowFlags.NoMove;
+		this.Flags |= ImGuiWindowFlags.NoScrollbar;
+		this.Flags |= ImGuiWindowFlags.NoScrollWithMouse;
 		this.AllowClickthrough = this.Window.IsOverlayWindow;
 		this.IsClickthrough = this.Window.IsOverlayWindow;
 		this.AllowBackgroundBlur = false;

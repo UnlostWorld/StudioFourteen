@@ -16,50 +16,74 @@
 namespace StudioFourteen.Services.Markup;
 
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 public partial class Grid : UiElement
 {
-	[ObservableProperty] public partial int Rows { get; set; } = 1;
-	[ObservableProperty] public partial int Columns { get; set; } = 1;
+	[ObservableProperty] public partial List<Size> Rows { get; set; } = new();
+	[ObservableProperty] public partial List<Size> Columns { get; set; } = new() { Size.Expand, };
 
 	public override void Layout(Vector2 position, Vector2 maxSize)
 	{
 		base.Layout(position, maxSize);
 
+		float[] columns = GetSizes(this.Columns, this.LayoutSize.X);
+		float[] rows = GetSizes(this.Rows, this.LayoutSize.Y);
+
 		Vector2 childPosition = this.LayoutPosition;
-		Vector2 childMaxSize = new (this.LayoutSize.X / this.Columns, this.LayoutSize.Y / this.Rows);
+		Vector2 childMaxSize = this.LayoutSize;
 
 		int column = 0;
 		int row = 0;
-		float height = 0;
+		float columnX = 0;
+		float rowY = 0;
 		float rowHeight = 0;
 		foreach(ElementBase element in this.Children)
 		{
 			if (element is UiElement uiElement)
 			{
-				childPosition.X = this.layoutPosition.X + (childMaxSize.X * column);
-				childPosition.Y = this.layoutPosition.Y + (childMaxSize.Y * row);
+				childPosition.X = this.layoutPosition.X + columnX;
+				childPosition.Y = this.layoutPosition.Y + rowY;
+
+				childMaxSize.X = columns[column];
+
+				// Any unspecified rows are just treated as 'shrink'
+				if (row < rows.Length)
+				{
+					childMaxSize.Y = rows[row];
+				}
+				else
+				{
+					childMaxSize.Y = this.layoutSize.Y;
+				}
 
 				uiElement.Layout(childPosition, childMaxSize);
-				rowHeight = MathF.Max(rowHeight, uiElement.LayoutSize.Y);
 
+				if (row >= this.Rows.Count || this.Rows[row].IsShrink)
+				{
+					rowHeight = MathF.Max(rowHeight, uiElement.LayoutSize.Y);
+				}
+				else
+				{
+					rowHeight = rows[row];
+				}
+
+				columnX += columns[column];
 				column++;
-				if (column > this.Columns)
+				if (column >= this.Columns.Count)
 				{
 					column = 0;
-					height += rowHeight;
+					columnX = 0;
+					rowY += rowHeight;
 					rowHeight = 0;
 					row++;
 				}
 			}
 		}
 
-		if (column == this.Columns)
-			height += rowHeight;
-
-		this.layoutSize.Y = height;
+		this.layoutSize.Y = rowY;
 	}
 
 	public override void Draw(DrawContext context)
@@ -73,5 +97,38 @@ public partial class Grid : UiElement
 				uiElement.Draw(context);
 			}
 		}
+	}
+
+	private static float[] GetSizes(List<Size> sizes, float maxTotal)
+	{
+		float[] values = new float[sizes.Count];
+
+		// Set the values of fixed width sizes, count the number of expanding sizes
+		// and divide the unused remainder amongst them.
+		float remainingMax = maxTotal;
+		int numberOfExpanding = 0;
+		for(int i = 0; i < sizes.Count; i++)
+		{
+			if (sizes[i].IsValue)
+			{
+				values[i] = sizes[i].Value;
+				remainingMax -= sizes[i].Value;
+			}
+			else if (sizes[i].IsExpand)
+			{
+				numberOfExpanding++;
+			}
+		}
+
+		float expandingValue = remainingMax / numberOfExpanding;
+		for(int i = 0; i < sizes.Count; i++)
+		{
+			if (sizes[i].IsExpand)
+			{
+				values[i] = expandingValue;
+			}
+		}
+
+		return values;
 	}
 }
