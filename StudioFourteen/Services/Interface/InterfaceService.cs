@@ -103,25 +103,24 @@ public class InterfaceService : IService
 		this.Windows.Remove(window.Host);
 	}
 
-	private async Task LoadFonts()
+	private void LoadFonts()
 	{
-		string path = Studio.Content.ResolvePath("Icons.ttf");
-		if (!File.Exists(path))
-			throw new Exception("Font missing!");
+		this.LoadFont("Icons.ttf", 40);
+	}
 
-		ImFontPtr primary = default;
+	private void LoadFont(string contentPath, float size)
+	{
+		string path = Studio.Content.ResolvePath(contentPath);
+		if (!File.Exists(path))
+			return;
+
 		SafeFontConfig config = new();
-		config.SizePx = 32;
-		config.GlyphRanges = [40, 200, 0];
+		config.SizePx = size;
+		config.GlyphRanges = [1, 200, 0];
 		this.iconFont = Studio.PluginInterface.UiBuilder.FontAtlas.NewDelegateFontHandle(e =>
 		{
-			e.OnPreBuild(tk =>
-			{
-				primary = tk.AddFontFromFile(path, config);
-			});
+			e.OnPreBuild(tk => tk.AddFontFromFile(path, config));
 		});
-
-		await this.iconFont.WaitAsync();
 	}
 
 	private void OnUiTick()

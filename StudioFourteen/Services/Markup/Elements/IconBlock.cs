@@ -15,6 +15,7 @@
 
 namespace StudioFourteen.Services.Markup;
 
+using System;
 using System.Numerics;
 using StudioFourteen.Services.Rendering;
 
@@ -41,27 +42,18 @@ public class IconBlock : UiElement
 		LightOn,
 		Open,
 		Redo,
+		Undo,
 		Save,
 		Scale,
 		SceneObject,
 		Search,
 		Skeleton,
 		Translate,
-		Undo = 'a',
-		Warning,
+		Warning = 'a',
 	}
 
 	public Icons Icon { get; set; } = Icons.Search;
 	public Color Foreground { get; set; } = Color.White;
-	public float IconSize { get; set; } = 28;
-
-	public override void Layout(Vector2 position, Vector2 maxSize)
-	{
-		base.Layout(position, maxSize);
-
-		this.layoutSize.X = this.IconSize * 0.8f;
-		this.layoutSize.Y = this.IconSize * 0.8f;
-	}
 
 	public override void Draw(DrawContext context)
 	{
@@ -72,7 +64,7 @@ public class IconBlock : UiElement
 
 		context.DrawList.AddText(
 			Studio.Interface.IconFont.ImFont,
-			this.IconSize,
+			MathF.Min(this.LayoutSize.X, this.LayoutSize.Y) * 1.25f,
 			this.LayoutPosition,
 			this.Foreground.ToImGuiColor(),
 			$"{(char)this.Icon}");
