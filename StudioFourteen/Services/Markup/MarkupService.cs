@@ -39,6 +39,7 @@ public class MarkupService : IService
 		typeof(Grid),
 		typeof(IconBlock),
 		typeof(Image),
+		typeof(Include),
 		typeof(List),
 		typeof(Resources),
 		typeof(Setter),

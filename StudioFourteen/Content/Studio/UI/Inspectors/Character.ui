@@ -1,0 +1,3 @@
+<Stack Direction="Vertical">
+	<TransformControl Value="$WorldTransform"/>
+</Stack>

@@ -42,7 +42,7 @@
 		<Stack
 			Direction="Vertical"
 			Margin="0,0,0,0">
-			<TransformControl Value="$WorldTransform" DataContext="$Target"/>
+			<Include Source="$InspectorPath" DataContext="$Target"/>
 		</Stack>
 
 	</Stack>
