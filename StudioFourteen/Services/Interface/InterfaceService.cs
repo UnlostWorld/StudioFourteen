@@ -17,6 +17,10 @@ namespace StudioFourteen.Services.Interface;
 
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Threading.Tasks;
+using global::Dalamud.Bindings.ImGui;
+using global::Dalamud.Interface.ManagedFontAtlas;
 using StudioFourteen.Services.Markup;
 
 public class InterfaceService : IService
@@ -27,12 +31,18 @@ public class InterfaceService : IService
 	private Window? outlinerWindow;
 	private Window? inspectorWindow;
 
+	private IFontHandle? iconFont;
+
 	public InterfaceService()
 	{
 		Studio.Tick.Add(Tick.TickChannels.Ui, this.OnUiTick);
+
+		Task.Run(this.LoadFonts);
 	}
 
 	public List<MarkupWindowHost> Windows { get; init; } = new();
+
+	public ILockedImFont? IconFont => this.iconFont?.Available == true ? this.iconFont?.Lock() : null;
 
 	public void Open()
 	{
@@ -68,6 +78,8 @@ public class InterfaceService : IService
 			this.windowSystem.RemoveWindow(window);
 			window.Dispose();
 		}
+
+		this.iconFont?.Dispose();
 	}
 
 	public Window OpenWindow(string path)
@@ -89,6 +101,27 @@ public class InterfaceService : IService
 
 		this.pendingWindowClosures.Enqueue(window.Host);
 		this.Windows.Remove(window.Host);
+	}
+
+	private async Task LoadFonts()
+	{
+		string path = Studio.Content.ResolvePath("Icons.ttf");
+		if (!File.Exists(path))
+			throw new Exception("Font missing!");
+
+		ImFontPtr primary = default;
+		SafeFontConfig config = new();
+		config.SizePx = 32;
+		config.GlyphRanges = [40, 200, 0];
+		this.iconFont = Studio.PluginInterface.UiBuilder.FontAtlas.NewDelegateFontHandle(e =>
+		{
+			e.OnPreBuild(tk =>
+			{
+				primary = tk.AddFontFromFile(path, config);
+			});
+		});
+
+		await this.iconFont.WaitAsync();
 	}
 
 	private void OnUiTick()

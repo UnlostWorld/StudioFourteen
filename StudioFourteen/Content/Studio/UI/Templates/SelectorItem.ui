@@ -1,0 +1,19 @@
+<Resources>
+	<Template Name="SelectorItem">
+		<Setter Condition="MouseOver" Target="Background" Property="Fill" Value="#333333FF"/>
+		<Setter Condition="On" Target="Background" Property="Fill" Value="#222222FF"/>
+
+		<Stack>
+			<Rectangle
+				Name="Background"
+				Margin="1"
+				Fill="#00000000"
+				Stroke="#00000000"
+				CornerRadius="16"/>
+
+			<ContentPresenter
+				Padding="4,3"
+				Margin="3, 1"/>
+		</Stack>
+	</Template>
+</Resources>

@@ -55,6 +55,7 @@ public abstract class ContentElement : UiElement
 				this.LayoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
 
 			this.Content.Layout(childPosition, childMaxSize);
+			this.layoutSize = this.Content.LayoutSize;
 		}
 	}
 

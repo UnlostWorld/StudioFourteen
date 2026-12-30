@@ -46,6 +46,14 @@ public class MarkupInspector : DalamudImGuiWindow
 
 	public override void Draw()
 	{
+		if (Studio.Interface.IconFont != null)
+		{
+			ImGui.PushFont(Studio.Interface.IconFont.ImFont);
+			ImGui.Text("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+			ImGui.Text("abcdefghijklmnopqrstuvwxyz");
+			ImGui.PopFont();
+		}
+
 		int controlIndex = 0;
 		if (ImGui.BeginChild("L", new Vector2(350, -1)))
 		{

@@ -1,3 +1,10 @@
 <Stack Direction="Vertical">
 	<TransformControl Value="$WorldTransform"/>
+
+	<Selector>
+		<TextBlock Text="Eq"/>
+		<TextBlock Text="Cz"/>
+		<TextBlock Text="Sk"/>
+		<TextBlock Text="An"/>
+	</Selector>
 </Stack>

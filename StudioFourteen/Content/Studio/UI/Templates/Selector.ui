@@ -1,0 +1,23 @@
+<Resources>
+	<Template Name="Selector">
+		<Setter Property="Height" Value="32"/>
+		<Setter Property="Margin" Value="3"/>
+		<Stack>
+			<Rectangle
+				Name="Shadow"
+				Stroke="#000000FF"
+				CornerRadius="16"/>
+
+			<Rectangle
+				Name="Background"
+				Margin="1"
+				Fill="#111111FF"
+				Stroke="#555555FF"
+				CornerRadius="16"/>
+
+			<ContentPresenter
+				Padding="4,3"
+				Margin="6"/>
+		</Stack>
+	</Template>
+</Resources>

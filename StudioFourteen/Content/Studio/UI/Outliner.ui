@@ -32,13 +32,13 @@
 			<Stack Direction="Horizontal" Margin="5" Spacing="6">
 
 				<Button Clicked="CloseStudio" Width="32">
-					<IconBlock Icon="Times"/>
+					<IconBlock Icon="Close"/>
 				</Button>
 
 				<Button IsEnabled="False" Content="Untitled Scene *" Width="128"/>
 
 				<Button IsEnabled="False" Width="32">
-					<IconBlock Icon="Book"/>
+					<IconBlock Icon="Library"/>
 				</Button>
 				<Button IsEnabled="False" Width="32">
 					<IconBlock Icon="Undo"/>
@@ -59,7 +59,7 @@
 			Spacing="6"/>
 
 		<Button IsEnabled="False" Width="32">
-			<IconBlock Icon="Plus"/>
+			<IconBlock Icon="Add"/>
 		</Button>
 
 	</Stack>
