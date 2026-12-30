@@ -17,6 +17,7 @@ namespace StudioFourteen.Services.Tick;
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -45,6 +46,7 @@ public partial class TickService : IService
 
 	private readonly Dictionary<TickChannels, List<Action?>> tickListeners = new();
 	private readonly Dictionary<TickChannels, Queue<Action?>> tickDispatchers = new();
+	private readonly Dictionary<TickChannels, Stopwatch> tickTimers = new();
 	private bool shouldTick = true;
 
 	public TickService()
@@ -147,6 +149,17 @@ public partial class TickService : IService
 	{
 		currentChannel = channel;
 
+		this.tickTimers.TryGetValue(channel, out Stopwatch? sw);
+		if (sw == null)
+		{
+			this.tickTimers.Add(channel, new Stopwatch());
+		}
+		else
+		{
+			DeltaTime = (float)sw.Elapsed.TotalSeconds;
+			sw.Restart();
+		}
+
 		Dictionary<TickChannels, List<Action?>> tickListeners;
 		lock (this.tickListeners)
 		{
@@ -206,7 +219,7 @@ public partial class TickService : IService
 	{
 		Thread.CurrentThread.Name = "Game Tick";
 
-		DeltaTime = pFramework->FrameDeltaTime;
+		////DeltaTime = pFramework->FrameDeltaTime;
 
 		this.PerformTick(TickChannels.EarlyGame);
 		this.PerformTick(TickChannels.Game);
@@ -221,7 +234,6 @@ public partial class TickService : IService
 		while (this.shouldTick && !Studio.IsDisposed)
 		{
 			Thread.Sleep(TickDelay);
-			DeltaTime = TickDelay / 1000.0f;
 			this.PerformTick(TickChannels.Studio);
 		}
 	}

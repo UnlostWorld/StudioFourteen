@@ -18,6 +18,7 @@ namespace StudioFourteen.Services.Markup.Controls;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Xml;
+using StudioFourteen.Services.Markup.Motion;
 
 public class Selector : ControlBase
 {
@@ -68,19 +69,41 @@ public class Selector : ControlBase
 
 public class SelectorThumb : ContentElement
 {
+	private readonly Vector2Animation positionAnimation;
+	private readonly FloatAnimation sizeAnimation;
+
 	private SelectorItem? highlightingItem;
+
+	public SelectorThumb()
+	{
+		this.positionAnimation = this.CreateAnimation<Vector2Animation>(nameof(SelectorThumb.DesiredLayoutPosition));
+		this.sizeAnimation = this.CreateAnimation<FloatAnimation>(nameof(SelectorThumb.DesiredLayoutWidth));
+	}
+
+	public Vector2 DesiredLayoutPosition { get; set; }
+	public float DesiredLayoutWidth { get; set; }
 
 	public void Highlight(SelectorItem item)
 	{
 		this.highlightingItem = item;
+
+		this.positionAnimation.From = this.LayoutPosition;
+		this.positionAnimation.To = this.highlightingItem.LayoutPosition;
+		this.positionAnimation.Duration = 0.5f;
+		this.positionAnimation.Begin();
+
+		this.sizeAnimation.From = this.LayoutSize.X;
+		this.sizeAnimation.To = this.highlightingItem.LayoutSize.X;
+		this.sizeAnimation.Duration = 0.5f;
+		this.sizeAnimation.Begin();
 	}
 
 	public override void Layout(Vector2 position, Vector2 maxSize)
 	{
 		if (this.highlightingItem != null)
 		{
-			position = this.highlightingItem.LayoutPosition;
-			maxSize = this.highlightingItem.LayoutSize;
+			position = this.DesiredLayoutPosition;
+			maxSize.X = this.DesiredLayoutWidth;
 		}
 
 		base.Layout(position, maxSize);

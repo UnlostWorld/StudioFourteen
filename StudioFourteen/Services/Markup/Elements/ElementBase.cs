@@ -20,6 +20,8 @@ using System.Xml;
 using System.Reflection;
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
+using StudioFourteen.Scene;
+using StudioFourteen.Services.Markup.Motion;
 
 public abstract partial class ElementBase : StackableProperties, IDisposable
 {

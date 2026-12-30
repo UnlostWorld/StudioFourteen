@@ -15,7 +15,7 @@
 				Stroke="#555555FF"
 				CornerRadius="16"/>
 
-			<SelectorThumb>
+			<SelectorThumb Height="26">
 				<Rectangle
 					Name="Thumb"
 					Margin="1"
