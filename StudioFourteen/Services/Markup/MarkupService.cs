@@ -45,6 +45,7 @@ public class MarkupService : IService
 		typeof(Image),
 		typeof(Include),
 		typeof(List),
+		typeof(Pages),
 		typeof(Resources),
 		typeof(Setter),
 		typeof(Shapes.Circle),

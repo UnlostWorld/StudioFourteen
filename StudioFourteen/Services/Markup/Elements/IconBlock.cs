@@ -73,6 +73,9 @@ public class IconBlock : UiElement
 	{
 		base.Draw(context);
 
+		if (this.Visibility != Visibilities.Visible)
+			return;
+
 		if (Studio.Interface.IconFont == null)
 			return;
 

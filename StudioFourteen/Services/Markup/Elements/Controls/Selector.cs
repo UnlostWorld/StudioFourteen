@@ -18,15 +18,18 @@ namespace StudioFourteen.Services.Markup.Controls;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Xml;
+using CommunityToolkit.Mvvm.ComponentModel;
 using StudioFourteen.Services.Markup.Motion;
 using StudioFourteen.Services.Markup.Motion.Easing;
 
-public class Selector : ControlBase
+public partial class Selector : ControlBase
 {
+	private readonly List<SelectorItem> items = new();
 	private SelectorThumb? thumb;
 
-	public float Spacing { get; set; } = 0;
-	public float AnimationDuration { get; set; } = 0.25f;
+	[ObservableProperty] public partial float Spacing { get; set; } = 0;
+	[ObservableProperty] public partial float AnimationDuration { get; set; } = 0.25f;
+	[ObservableProperty] public partial int SelectedIndex { get; set; } = 0;
 
 	protected override string? DefaultTemplate => "Selector";
 
@@ -34,26 +37,30 @@ public class Selector : ControlBase
 	{
 		base.Parse(element);
 
+		this.items.Clear();
+
 		SelectorTrack track = new();
 		List<UiElement> els = this.GetChildren<UiElement>();
 		foreach(UiElement el in els)
 		{
 			this.RemoveChild(el);
-			SelectorItem item = new(this);
+			SelectorItem item = new(this, this.items.Count);
 			item.Content = el;
 			track.AddChild(item);
+			this.items.Add(item);
 		}
 
 		this.Content = track;
+
+		this.OnSelectedIndexChanged(this.SelectedIndex);
 	}
 
-	public void Select(SelectorItem el)
+	public void Select(SelectorItem el, int index)
 	{
 		if (this.thumb != null)
-		{
 			this.thumb.Highlight(el);
-			this.thumb.Visibility = Visibilities.Visible;
-		}
+
+		this.SelectedIndex = index;
 	}
 
 	protected override void OnApplyTemplate(Template template)
@@ -65,7 +72,17 @@ public class Selector : ControlBase
 		if (this.thumb != null)
 		{
 			this.thumb.AnimationDuration = this.AnimationDuration;
-			this.thumb.Visibility = Visibilities.Collapsed;
+		}
+
+		this.OnSelectedIndexChanged(this.SelectedIndex);
+	}
+
+	partial void OnSelectedIndexChanged(int value)
+	{
+		if (value < this.items.Count && value >= 0)
+		{
+			SelectorItem el = this.items[value];
+			this.Select(el, value);
 		}
 	}
 }
@@ -119,6 +136,12 @@ public class SelectorThumb : ContentElement
 	{
 		if (this.highlightingItem != null)
 		{
+			if (this.DesiredLeft == 0 && this.DesiredRight == 0)
+			{
+				this.DesiredLeft = this.highlightingItem.LayoutPosition.X;
+				this.DesiredRight = this.highlightingItem.LayoutPosition.X + this.highlightingItem.LayoutSize.X;
+			}
+
 			position.X = this.DesiredLeft;
 			position.Y = this.highlightingItem.LayoutPosition.Y;
 			maxSize.X = this.DesiredRight - this.DesiredLeft;
@@ -164,12 +187,12 @@ public class SelectorTrack : UiElement
 	}
 }
 
-public class SelectorItem(Selector selector) : Button
+public class SelectorItem(Selector selector, int index) : Button
 {
 	protected override string? DefaultTemplate => "SelectorItem";
 
 	protected override void OnClicked()
 	{
-		selector.Select(this);
+		selector.Select(this, index);
 	}
 }

@@ -1,10 +1,17 @@
 <Stack Direction="Vertical">
 	<TransformControl Value="$WorldTransform"/>
 
-	<Selector>
+	<Selector SelectedIndex="$InspectorTab">
 		<IconBlock Icon="CharacterEquipment"/>
 		<IconBlock Icon="CharacterCustomize"/>
 		<IconBlock Icon="Skeleton"/>
 		<IconBlock Icon="Animator"/>
 	</Selector>
+
+	<Pages PageIndex="$InspectorTab">
+		<Include Source="UI/Inspectors/Character/Equipment.ui"/>
+		<Include Source="UI/Inspectors/Character/Customize.ui"/>
+		<Include Source="UI/Inspectors/Character/Skeleton.ui"/>
+		<Include Source="UI/Inspectors/Character/Animation.ui"/>
+	</Pages>
 </Stack>

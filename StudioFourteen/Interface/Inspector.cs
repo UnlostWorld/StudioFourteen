@@ -34,7 +34,6 @@ public partial class Inspector : Window
 	}
 
 	[ObservableProperty] public partial SceneObjectBase? Target { get; set; }
-	[ObservableProperty] public partial int TabIndex { get; set; } = 0;
 	[ObservableProperty] public partial string? InspectorPath { get; private set; }
 	[ObservableProperty] public partial string? Page { get; set; } = "UI/Inspectors/EmptyPage.ui";
 	[ObservableProperty] public partial object? PageDataContext { get; set; }
@@ -92,10 +91,5 @@ public partial class Inspector : Window
 		{
 			this.Hide();
 		});
-	}
-
-	partial void OnTabIndexChanged(int oldValue, int newValue)
-	{
-		this.Target?.InspectorTab = newValue;
 	}
 }

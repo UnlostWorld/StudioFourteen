@@ -1,0 +1,17 @@
+<Stack Direction="Vertical">
+
+	<TextBlock Text="Equipment"/>
+	<Button/>
+	<Button/>
+	<Button/>
+	<Button/>
+	<Button/>
+
+	<TextBlock Text="Accessories"/>
+	<Button/>
+	<Button/>
+	<Button/>
+	<Button/>
+	<Button/>
+
+</Stack>

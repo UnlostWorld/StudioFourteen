@@ -45,7 +45,7 @@ public class TextBlock : UiElement
 		if (this.Text == null)
 			return layoutSize;
 
-		return ImGui.CalcTextSize(this.Text, false, layoutSize.X);
+		return ImGui.CalcTextSize(this.Text, false, layoutSize.X) + new Vector2(6, 0);
 	}
 
 	public override void Draw(DrawContext context)

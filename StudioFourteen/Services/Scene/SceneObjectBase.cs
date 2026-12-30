@@ -50,7 +50,7 @@ public abstract partial class SceneObjectBase : ObservableObject, IDisposable
 	[ObservableProperty] public partial bool IsReady { get; set; }
 	[ObservableProperty] public partial bool IsHovered { get; set; }
 	[ObservableProperty] public partial bool IsSelected { get; set; }
-	[ObservableProperty] public partial int InspectorTab { get; set; }
+	[ObservableProperty] public partial int InspectorTab { get; set; } = 0;
 
 	public override string ToString()
 	{
