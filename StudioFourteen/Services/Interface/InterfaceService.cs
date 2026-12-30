@@ -28,21 +28,27 @@ public class InterfaceService : IService
 	private readonly global::Dalamud.Interface.Windowing.WindowSystem windowSystem = new("StudioFourteen");
 	private readonly Queue<MarkupWindowHost> pendingWindowClosures = new();
 
+	private readonly IFontHandle iconFont;
+	private readonly IFontHandle defaultFont;
+	private readonly IFontHandle boldFont;
+
 	private Window? outlinerWindow;
 	private Window? inspectorWindow;
-
-	private IFontHandle? iconFont;
 
 	public InterfaceService()
 	{
 		Studio.Tick.Add(Tick.TickChannels.Ui, this.OnUiTick);
 
-		Task.Run(this.LoadFonts);
+		this.iconFont = this.LoadFont("Fonts/Icons.ttf", 40);
+		this.defaultFont = this.LoadFont("Fonts/Inter/Inter-Medium.ttf", 40);
+		this.boldFont = this.LoadFont("Fonts/Inter/Inter-SemiBold.ttf", 40);
 	}
 
 	public List<MarkupWindowHost> Windows { get; init; } = new();
 
 	public ILockedImFont? IconFont => this.iconFont?.Available == true ? this.iconFont?.Lock() : null;
+	public ILockedImFont? DefaultFont => this.defaultFont?.Available == true ? this.defaultFont?.Lock() : null;
+	public ILockedImFont? BoldFont => this.boldFont?.Available == true ? this.boldFont?.Lock() : null;
 
 	public void Open()
 	{
@@ -80,6 +86,8 @@ public class InterfaceService : IService
 		}
 
 		this.iconFont?.Dispose();
+		this.defaultFont?.Dispose();
+		this.boldFont?.Dispose();
 	}
 
 	public Window OpenWindow(string path)
@@ -103,21 +111,16 @@ public class InterfaceService : IService
 		this.Windows.Remove(window.Host);
 	}
 
-	private void LoadFonts()
-	{
-		this.LoadFont("Icons.ttf", 40);
-	}
-
-	private void LoadFont(string contentPath, float size)
+	private IFontHandle LoadFont(string contentPath, float size)
 	{
 		string path = Studio.Content.ResolvePath(contentPath);
 		if (!File.Exists(path))
-			return;
+			throw new Exception($"Font: {contentPath} not found.");
 
 		SafeFontConfig config = new();
 		config.SizePx = size;
 		config.GlyphRanges = [1, 200, 0];
-		this.iconFont = Studio.PluginInterface.UiBuilder.FontAtlas.NewDelegateFontHandle(e =>
+		return Studio.PluginInterface.UiBuilder.FontAtlas.NewDelegateFontHandle(e =>
 		{
 			e.OnPreBuild(tk => tk.AddFontFromFile(path, config));
 		});

@@ -30,7 +30,8 @@
 				Text="$Name"
 				Margin="5"
 				Width="242"
-				FontSize="18"/>
+				FontSize="18"
+				FontWeight="Bold"/>
 
 			<Image
 				Name="TargetPortrait"

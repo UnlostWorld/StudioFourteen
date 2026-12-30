@@ -14,6 +14,7 @@ Special thanks to the creators, maintainers, and contributors of these amazing p
 
 
 Some iconography by [iconoir](https://iconoir.com)
+Fonts by [Inter](https://interfont.org)
 
 ## INSTALLATION
 ❗ Studio Fourteen is currently in *Alpha* please be careful if you wish to try it.

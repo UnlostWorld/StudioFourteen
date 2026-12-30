@@ -17,7 +17,6 @@ namespace StudioFourteen.Services.Markup;
 
 using System.Numerics;
 using global::Dalamud.Bindings.ImGui;
-using global::Dalamud.Interface;
 using StudioFourteen.Services.Rendering;
 
 public class TextBlock : UiElement
@@ -27,9 +26,16 @@ public class TextBlock : UiElement
 		this.Height = Size.Shrink;
 	}
 
+	public enum FontWeights
+	{
+		Normal,
+		Bold,
+	}
+
 	public string? Text { get; set; }
 	public Color Foreground { get; set; } = Color.White;
 	public float FontSize { get; set; } = 16;
+	public FontWeights FontWeight { get; set; } = FontWeights.Normal;
 
 	public override void Layout(Vector2 position, Vector2 maxSize)
 	{
@@ -59,8 +65,15 @@ public class TextBlock : UiElement
 		if (string.IsNullOrEmpty(this.Text))
 			return;
 
+		ImFontPtr? font = Studio.Interface.DefaultFont?.ImFont;
+		if (this.FontWeight == FontWeights.Bold)
+			font = Studio.Interface.BoldFont?.ImFont;
+
+		if (font == null)
+			return;
+
 		context.DrawList.AddText(
-			UiBuilder.DefaultFont,
+			font.Value,
 			this.FontSize,
 			this.LayoutPosition,
 			this.Foreground.ToImGuiColor(),

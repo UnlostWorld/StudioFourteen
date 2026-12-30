@@ -1,13 +1,13 @@
 <Resources>
 	<Template Name="TransformControl">
 		<Grid Columns="28,*">
-			<IconBlock Icon="Translate" Width="20" Height="20" Margin="3,6"/>
+			<IconBlock Icon="Translate" Width="18" Height="18" Margin="3,6"/>
 			<Vector3Control Value="$Translation"/>
 
-			<IconBlock Icon="Rotate" Width="20" Height="20" Margin="3,6"/>
+			<IconBlock Icon="Rotate" Width="18" Height="18" Margin="3,6"/>
 			<QuaternionControl Value="$Rotation" />
 
-			<IconBlock Icon="Scale" Width="20" Height="20" Margin="3,6"/>
+			<IconBlock Icon="Scale" Width="18" Height="18" Margin="3,6"/>
 			<Vector3Control Value="$Scale"/>
 		</Grid>
 	</Template>
