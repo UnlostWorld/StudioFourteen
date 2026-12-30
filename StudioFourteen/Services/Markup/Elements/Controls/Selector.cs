@@ -19,12 +19,14 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Xml;
 using StudioFourteen.Services.Markup.Motion;
+using StudioFourteen.Services.Markup.Motion.Easing;
 
 public class Selector : ControlBase
 {
 	private SelectorThumb? thumb;
 
 	public float Spacing { get; set; } = 0;
+	public float AnimationDuration { get; set; } = 0.25f;
 
 	protected override string? DefaultTemplate => "Selector";
 
@@ -62,6 +64,7 @@ public class Selector : ControlBase
 
 		if (this.thumb != null)
 		{
+			this.thumb.AnimationDuration = this.AnimationDuration;
 			this.thumb.Visibility = Visibilities.Collapsed;
 		}
 	}
@@ -69,41 +72,57 @@ public class Selector : ControlBase
 
 public class SelectorThumb : ContentElement
 {
-	private readonly Vector2Animation positionAnimation;
-	private readonly FloatAnimation sizeAnimation;
+	private readonly FloatAnimation leftAnimation;
+	private readonly FloatAnimation rightAnimation;
 
 	private SelectorItem? highlightingItem;
 
 	public SelectorThumb()
 	{
-		this.positionAnimation = this.CreateAnimation<Vector2Animation>(nameof(SelectorThumb.DesiredLayoutPosition));
-		this.sizeAnimation = this.CreateAnimation<FloatAnimation>(nameof(SelectorThumb.DesiredLayoutWidth));
+		this.leftAnimation = this.CreateAnimation<FloatAnimation>(nameof(SelectorThumb.DesiredLeft));
+		this.leftAnimation.Easing = new SineEaseIn();
+		this.rightAnimation = this.CreateAnimation<FloatAnimation>(nameof(SelectorThumb.DesiredRight));
+		this.rightAnimation.Easing = new SineEaseOut();
 	}
 
-	public Vector2 DesiredLayoutPosition { get; set; }
-	public float DesiredLayoutWidth { get; set; }
+	public float AnimationDuration { get; set; }
+	public float DesiredLeft { get; set; }
+	public float DesiredRight { get; set; }
 
 	public void Highlight(SelectorItem item)
 	{
 		this.highlightingItem = item;
 
-		this.positionAnimation.From = this.LayoutPosition;
-		this.positionAnimation.To = this.highlightingItem.LayoutPosition;
-		this.positionAnimation.Duration = 0.5f;
-		this.positionAnimation.Begin();
+		this.leftAnimation.From = this.LayoutPosition.X;
+		this.leftAnimation.To = this.highlightingItem.LayoutPosition.X;
+		this.leftAnimation.Duration = this.AnimationDuration;
+		this.leftAnimation.Begin();
 
-		this.sizeAnimation.From = this.LayoutSize.X;
-		this.sizeAnimation.To = this.highlightingItem.LayoutSize.X;
-		this.sizeAnimation.Duration = 0.5f;
-		this.sizeAnimation.Begin();
+		this.rightAnimation.From = this.LayoutPosition.X + this.layoutSize.X;
+		this.rightAnimation.To = this.highlightingItem.LayoutPosition.X + this.highlightingItem.LayoutSize.X;
+		this.rightAnimation.Duration = this.AnimationDuration;
+		this.rightAnimation.Begin();
+
+		if (this.layoutPosition.X < this.highlightingItem.LayoutPosition.X)
+		{
+			this.leftAnimation.Easing = new SineEaseIn();
+			this.rightAnimation.Easing = new SineEaseOut();
+		}
+		else
+		{
+			this.leftAnimation.Easing = new SineEaseOut();
+			this.rightAnimation.Easing = new SineEaseIn();
+		}
 	}
 
 	public override void Layout(Vector2 position, Vector2 maxSize)
 	{
 		if (this.highlightingItem != null)
 		{
-			position = this.DesiredLayoutPosition;
-			maxSize.X = this.DesiredLayoutWidth;
+			position.X = this.DesiredLeft;
+			position.Y = this.highlightingItem.LayoutPosition.Y;
+			maxSize.X = this.DesiredRight - this.DesiredLeft;
+			maxSize.Y = this.highlightingItem.LayoutSize.Y;
 		}
 
 		base.Layout(position, maxSize);

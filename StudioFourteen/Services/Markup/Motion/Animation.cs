@@ -15,59 +15,7 @@
 
 namespace StudioFourteen.Services.Markup.Motion;
 
-using System.Reflection;
 using System;
-using System.Numerics;
-
-public abstract class AnimationBase
-{
-	public PropertyInfo? TargetProperty { get; set; }
-	public ElementBase? TargetElement { get; set; }
-
-	public float Time { get; set; } = 0.0f;
-	public float Duration { get; set; } = 1.0f;
-	public bool IsComplete { get; private set; }
-
-	public float Progress
-	{
-		get
-		{
-			return this.Time / this.Duration;
-		}
-	}
-
-	public virtual void Begin()
-	{
-		this.Time = 0;
-		this.IsComplete = false;
-	}
-
-	public void Advance(float deltaTime)
-	{
-		if (this.TargetElement == null || this.TargetProperty == null)
-			return;
-
-		if (this.IsComplete)
-			return;
-
-		this.Time += deltaTime;
-
-		if (this.Time > this.Duration)
-		{
-			this.IsComplete = true;
-			this.Time = this.Duration;
-		}
-
-		object? val = this.GetValue(this.Progress);
-
-		if (val == null)
-			return;
-
-		this.TargetProperty.SetValue(this.TargetElement, val);
-	}
-
-	protected abstract object? GetValue(float progress);
-}
 
 public abstract class Animation<T> : AnimationBase
 {
@@ -99,14 +47,4 @@ public abstract class Animation<T> : AnimationBase
 	}
 
 	protected abstract T Lerp(float progress);
-}
-
-public class FloatAnimation : Animation<float>
-{
-	protected override float Lerp(float progress) => float.Lerp(this.From, this.To, progress);
-}
-
-public class Vector2Animation : Animation<Vector2>
-{
-	protected override Vector2 Lerp(float progress) => Vector2.Lerp(this.From, this.To, progress);
 }
