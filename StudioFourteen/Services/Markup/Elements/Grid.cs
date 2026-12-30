@@ -63,7 +63,7 @@ public partial class Grid : UiElement
 
 				if (row >= this.Rows.Count || this.Rows[row].IsShrink)
 				{
-					rowHeight = MathF.Max(rowHeight, uiElement.LayoutSize.Y);
+					rowHeight = MathF.Max(rowHeight, uiElement.LayoutSize.Y + uiElement.Margin.Vertical);
 				}
 				else
 				{

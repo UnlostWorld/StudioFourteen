@@ -28,21 +28,23 @@ public class Selector : ControlBase
 	public override void Parse(XmlElement element)
 	{
 		base.Parse(element);
-		this.Content = null;
 
+		SelectorTrack track = new();
 		List<UiElement> els = this.GetChildren<UiElement>();
 		foreach(UiElement el in els)
 		{
 			this.RemoveChild(el);
-
 			SelectorItem item = new();
 			item.Content = el;
-			el.Parent = item;
-
-			this.AddChild(item);
+			track.AddChild(item);
 		}
-	}
 
+		this.Content = track;
+	}
+}
+
+public class SelectorTrack : UiElement
+{
 	public override void Layout(Vector2 position, Vector2 maxSize)
 	{
 		base.Layout(position, maxSize);

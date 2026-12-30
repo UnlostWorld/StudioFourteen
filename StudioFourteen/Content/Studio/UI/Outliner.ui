@@ -3,7 +3,7 @@
 	CanClose="false"
 	ResizeMode="NoResize"
 	Padding="6"
-	Width="303"
+	Width="350"
 	Height="1024"
 	IsOverlayWindow="True">
 
@@ -28,24 +28,30 @@
 			<Rectangle Template="WindowShadowShape" />
 			<Rectangle Template="WindowBackgroundShape" />
 
-			<Stack Direction="Horizontal" Margin="5" Spacing="6">
+			<Grid Columns="35,*,38,38,35" Margin="5">
 
-				<Button Clicked="CloseStudio" Width="32">
+				<Button Clicked="CloseStudio" Margin="0,0,3,0">
 					<IconBlock Icon="Close"/>
 				</Button>
 
-				<Button IsEnabled="False" Content="Untitled Scene *" Width="128"/>
-
-				<Button IsEnabled="False" Width="32">
-					<IconBlock Icon="Library"/>
+				<Button Margin="3,0">
+					<Grid Columns="24,23,*">
+						<Circle Fill="#CC9922FF" Stroke="#000000FF" Margin="2"/>
+						<IconBlock Icon="Save" Margin="1"/>
+						<TextBlock Text="Untitled Scene"/>
+					</Grid>
 				</Button>
-				<Button IsEnabled="False" Width="32">
+
+				<Button IsEnabled="False" Margin="3,0">
+					<IconBlock Icon="Library" Margin="2"/>
+				</Button>
+				<Button IsEnabled="False" Margin="3,0">
 					<IconBlock Icon="Undo"/>
 				</Button>
-				<Button IsEnabled="False" Width="32">
+				<Button IsEnabled="False" Margin="3,0,0,0">
 					<IconBlock Icon="Redo"/>
 				</Button>
-			</Stack>
+			</Grid>
 		</Stack>
 
 		<List

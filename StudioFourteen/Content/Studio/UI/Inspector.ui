@@ -32,7 +32,8 @@
 				Margin="5"
 				Width="242"
 				FontSize="18"
-				FontWeight="Bold"/>
+				FontWeight="Bold"
+				HorizontalAlignment="Left"/>
 
 			<Image
 				Name="TargetPortrait"

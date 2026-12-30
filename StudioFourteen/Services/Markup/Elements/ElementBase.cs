@@ -28,14 +28,13 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 
 	public ElementBase? Parent { get; set; }
 	public List<ElementBase> Children { get; init; } = new();
+	public bool IsInitialized { get; private set; } = false;
+	public Resources? Resources { get; set; }
+	public bool Debug { get; set; } = false;
 
 	[ObservableProperty] public partial string? Name { get; set; }
 	[ObservableProperty] public partial string? Template { get; set; }
 	[ObservableProperty] public partial object? DataContext { get; set; }
-
-	public Resources? Resources { get; set; }
-
-	public bool Debug { get; set; } = false;
 
 	protected virtual string? DefaultTemplate => null;
 
@@ -94,7 +93,10 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		element.Parent = this;
 		this.Children.Add(element);
 
-		element.Initialize();
+		if (this.IsInitialized)
+		{
+			element.Initialize();
+		}
 	}
 
 	public void RemoveChild(ElementBase element)
@@ -105,6 +107,8 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 
 	public virtual void Initialize()
 	{
+		this.IsInitialized = true;
+
 		foreach(ElementBase element in this.Children)
 		{
 			element.Initialize();

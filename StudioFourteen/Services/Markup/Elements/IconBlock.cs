@@ -21,6 +21,14 @@ using StudioFourteen.Services.Rendering;
 
 public class IconBlock : UiElement
 {
+	public IconBlock()
+	{
+		this.Width = Size.Shrink;
+		this.HorizontalAlignment = HorizontalAlignments.Center;
+		this.Height = Size.Shrink;
+		this.VerticalAlignment = VerticalAlignments.Center;
+	}
+
 	public enum Icons
 	{
 		Add = 'A',
@@ -55,12 +63,10 @@ public class IconBlock : UiElement
 	public Icons Icon { get; set; } = Icons.Search;
 	public Color Foreground { get; set; } = Color.White;
 
-	public override void Layout(Vector2 position, Vector2 maxSize)
+	public override Vector2 GetDesiredSize(Vector2 layoutSize)
 	{
-		base.Layout(position, maxSize);
-
-		this.layoutSize.X = MathF.Min(this.LayoutSize.X, this.LayoutSize.Y);
-		this.layoutSize.Y = MathF.Min(this.LayoutSize.X, this.LayoutSize.Y);
+		float size = MathF.Min(layoutSize.X, layoutSize.Y);
+		return new(size, size);
 	}
 
 	public override void Draw(DrawContext context)

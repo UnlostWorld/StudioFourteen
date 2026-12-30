@@ -61,12 +61,10 @@ public class Stack : UiElement
 			{
 				if (element is UiElement uiElement)
 				{
+					uiElement.VerticalAlignment = VerticalAlignments.Top;
 					uiElement.Layout(childPosition, childMaxSize);
 
-					float offset = uiElement.Margin.Top + uiElement.LayoutSize.Y + uiElement.Margin.Bottom;
-
-					if (index != 0)
-						offset += this.Spacing;
+					float offset = uiElement.Margin.Top + uiElement.LayoutSize.Y + uiElement.Margin.Bottom + this.Spacing;
 
 					childPosition.Y += offset;
 					childMaxSize.Y -= offset;
@@ -82,17 +80,28 @@ public class Stack : UiElement
 		}
 		else if (this.Direction == Directions.Horizontal)
 		{
+			float totalWidth = this.Padding.Left;
+			int index = 0;
 			foreach(ElementBase element in this.Children)
 			{
 				if (element is UiElement uiElement)
 				{
+					uiElement.HorizontalAlignment = HorizontalAlignments.Left;
 					uiElement.Layout(childPosition, childMaxSize);
-					childPosition.X += uiElement.LayoutSize.X + this.Spacing + uiElement.Margin.Right;
-					childMaxSize.X -= uiElement.LayoutSize.X + this.Spacing + uiElement.Margin.Right;
+
+					float offset = uiElement.Margin.Left + uiElement.LayoutSize.X + uiElement.Margin.Right + this.Spacing;
+
+					childPosition.X += offset;
+					childMaxSize.X -= offset;
+					totalWidth += offset;
+					index++;
 				}
 			}
 
-			////this.layoutSize.X = childPosition.X + this.Margin.Right;
+			if (this.Width.IsShrink)
+			{
+				this.layoutSize.X = totalWidth + this.Padding.Right + this.Margin.Right;
+			}
 		}
 	}
 

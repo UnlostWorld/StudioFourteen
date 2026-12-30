@@ -23,11 +23,27 @@ public abstract class UiElement : ElementBase
 	protected Vector2 layoutPosition;
 	protected Vector2 layoutSize;
 
+	public enum HorizontalAlignments
+	{
+		Left,
+		Center,
+		Right,
+	}
+
+	public enum VerticalAlignments
+	{
+		Top,
+		Center,
+		Bottom,
+	}
+
 	public Margin Margin { get; set; }
 	public float MinWidth { get; set; } = 0;
 	public Size Width { get; set; } = Size.Expand;
 	public float MinHeight { get; set; } = 0;
 	public Size Height { get; set; } = Size.Expand;
+	public HorizontalAlignments HorizontalAlignment { get; set; } = HorizontalAlignments.Center;
+	public VerticalAlignments VerticalAlignment { get; set; } = VerticalAlignments.Center;
 
 	public Vector2 LayoutPosition => this.layoutPosition;
 	public Vector2 LayoutSize => this.layoutSize;
@@ -60,6 +76,44 @@ public abstract class UiElement : ElementBase
 
 		this.layoutSize.X = MathF.Max(this.layoutSize.X, this.MinWidth);
 		this.layoutSize.Y = MathF.Max(this.layoutSize.Y, this.MinHeight);
+
+		this.LayoutAlign();
+	}
+
+	public virtual Vector2 GetDesiredSize(Vector2 layoutSize)
+	{
+		return layoutSize;
+	}
+
+	public virtual void LayoutAlign()
+	{
+		Vector2 finalSize = this.GetDesiredSize(this.layoutSize);
+
+		Vector2 delta = this.LayoutSize - finalSize;
+
+		if (this.Width.IsShrink)
+			this.layoutSize.X = finalSize.X;
+
+		if (this.Height.IsShrink)
+			this.layoutSize.Y = finalSize.Y;
+
+		if (this.HorizontalAlignment == HorizontalAlignments.Center)
+		{
+			this.layoutPosition.X += delta.X / 2;
+		}
+		else if (this.HorizontalAlignment == HorizontalAlignments.Right)
+		{
+			this.layoutPosition.X += delta.X;
+		}
+
+		if (this.VerticalAlignment == VerticalAlignments.Center)
+		{
+			this.layoutPosition.Y += delta.Y / 2;
+		}
+		else if (this.VerticalAlignment == VerticalAlignments.Bottom)
+		{
+			this.layoutPosition.Y += delta.Y;
+		}
 	}
 
 	public virtual void Draw(DrawContext context)
@@ -73,6 +127,14 @@ public abstract class UiElement : ElementBase
 				this.LayoutPosition,
 				this.LayoutPosition + this.LayoutSize,
 				uint.MaxValue);
+		}
+
+		if (!this.IsInitialized)
+		{
+			context.DrawList.AddRect(
+				this.LayoutPosition,
+				this.LayoutPosition + this.LayoutSize,
+				0xFF0000FF);
 		}
 	}
 }

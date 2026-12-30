@@ -23,7 +23,10 @@ public class TextBlock : UiElement
 {
 	public TextBlock()
 	{
+		this.Width = Size.Shrink;
+		this.HorizontalAlignment = HorizontalAlignments.Left;
 		this.Height = Size.Shrink;
+		this.VerticalAlignment = VerticalAlignments.Center;
 	}
 
 	public enum FontWeights
@@ -37,25 +40,12 @@ public class TextBlock : UiElement
 	public float FontSize { get; set; } = 16;
 	public FontWeights FontWeight { get; set; } = FontWeights.Normal;
 
-	public override void Layout(Vector2 position, Vector2 maxSize)
+	public override Vector2 GetDesiredSize(Vector2 layoutSize)
 	{
-		base.Layout(position, maxSize);
-
 		if (this.Text == null)
-			return;
+			return layoutSize;
 
-		Vector2 textSize = ImGui.CalcTextSize(this.Text, false, maxSize.X);
-
-		if (this.Height.IsShrink)
-		{
-			this.layoutSize.Y = textSize.Y;
-		}
-
-		////float horizPadding = (this.LayoutSize.X - textSize.X) / 2;
-		////float vertPadding = (this.LayoutSize.Y - textSize.Y) / 2;
-
-		////this.layoutPosition.X += horizPadding;
-		////this.layoutPosition.Y += vertPadding;
+		return ImGui.CalcTextSize(this.Text, false, layoutSize.X);
 	}
 
 	public override void Draw(DrawContext context)
@@ -77,6 +67,7 @@ public class TextBlock : UiElement
 			this.FontSize,
 			this.LayoutPosition,
 			this.Foreground.ToImGuiColor(),
-			this.Text);
+			this.Text,
+			this.LayoutSize.X);
 	}
 }

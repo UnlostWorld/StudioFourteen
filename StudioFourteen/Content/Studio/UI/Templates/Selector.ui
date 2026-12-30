@@ -17,7 +17,7 @@
 
 			<ContentPresenter
 				Padding="4,3"
-				Margin="6"/>
+				Margin="0"/>
 		</Stack>
 	</Template>
 </Resources>
