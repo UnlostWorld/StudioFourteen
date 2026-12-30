@@ -17,8 +17,9 @@ namespace StudioFourteen.Services.Markup;
 
 using System;
 using System.Numerics;
+using CommunityToolkit.Mvvm.ComponentModel;
 
-public abstract class UiElement : ElementBase
+public abstract partial class UiElement : ElementBase
 {
 	protected Vector2 layoutPosition;
 	protected Vector2 layoutSize;
@@ -37,13 +38,21 @@ public abstract class UiElement : ElementBase
 		Bottom,
 	}
 
-	public Margin Margin { get; set; }
-	public float MinWidth { get; set; } = 0;
-	public Size Width { get; set; } = Size.Expand;
-	public float MinHeight { get; set; } = 0;
-	public Size Height { get; set; } = Size.Expand;
-	public HorizontalAlignments HorizontalAlignment { get; set; } = HorizontalAlignments.Center;
-	public VerticalAlignments VerticalAlignment { get; set; } = VerticalAlignments.Center;
+	public enum Visibilities
+	{
+		Visible,
+		Hidden,
+		Collapsed,
+	}
+
+	[ObservableProperty] public partial Margin Margin { get; set; }
+	[ObservableProperty] public partial float MinWidth { get; set; } = 0;
+	[ObservableProperty] public partial Size Width { get; set; } = Size.Expand;
+	[ObservableProperty] public partial float MinHeight { get; set; } = 0;
+	[ObservableProperty] public partial Size Height { get; set; } = Size.Expand;
+	[ObservableProperty] public partial HorizontalAlignments HorizontalAlignment { get; set; } = HorizontalAlignments.Center;
+	[ObservableProperty] public partial VerticalAlignments VerticalAlignment { get; set; } = VerticalAlignments.Center;
+	[ObservableProperty] public partial Visibilities Visibility { get; set; } = Visibilities.Visible;
 
 	public Vector2 LayoutPosition => this.layoutPosition;
 	public Vector2 LayoutSize => this.layoutSize;
@@ -54,6 +63,12 @@ public abstract class UiElement : ElementBase
 	public virtual void Layout(Vector2 position, Vector2 maxSize)
 	{
 		this.layoutPosition = position;
+
+		if (this.Visibility == Visibilities.Collapsed)
+		{
+			this.layoutSize = Vector2.Zero;
+			return;
+		}
 
 		this.layoutSize = maxSize;
 		this.layoutSize.X -= this.Margin.Left + this.Margin.Right;

@@ -66,6 +66,9 @@ public abstract class ContentElement : UiElement
 	{
 		base.Layout(position, maxSize);
 
+		if (this.Visibility == Visibilities.Collapsed)
+			return;
+
 		if (this.Content != null)
 		{
 			Vector2 childPosition = new(
@@ -84,6 +87,9 @@ public abstract class ContentElement : UiElement
 	public override void Draw(DrawContext context)
 	{
 		base.Draw(context);
+
+		if (this.Visibility == Visibilities.Hidden)
+			return;
 
 		if (this.Content != null)
 		{

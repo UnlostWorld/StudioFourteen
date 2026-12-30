@@ -29,6 +29,9 @@ public partial class Grid : UiElement
 	{
 		base.Layout(position, maxSize);
 
+		if (this.Visibility == Visibilities.Collapsed)
+			return;
+
 		float[] columns = GetSizes(this.Columns, this.LayoutSize.X);
 		float[] rows = GetSizes(this.Rows, this.LayoutSize.Y);
 
@@ -89,6 +92,9 @@ public partial class Grid : UiElement
 	public override void Draw(DrawContext context)
 	{
 		base.Draw(context);
+
+		if (this.Visibility != Visibilities.Visible)
+			return;
 
 		foreach(ElementBase element in this.Children)
 		{

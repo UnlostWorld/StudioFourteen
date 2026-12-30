@@ -24,6 +24,9 @@ public class Circle : ShapeBase
 	{
 		base.Draw(context);
 
+		if (this.Visibility != Visibilities.Visible)
+			return;
+
 		Vector2 pos = this.LayoutPosition + (this.LayoutSize / 2);
 		float radius = MathF.Min(this.layoutSize.X, this.LayoutSize.Y) / 2;
 

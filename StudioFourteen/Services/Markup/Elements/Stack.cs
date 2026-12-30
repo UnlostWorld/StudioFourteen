@@ -35,6 +35,9 @@ public class Stack : UiElement
 	{
 		base.Layout(position, maxSize);
 
+		if (this.Visibility == Visibilities.Collapsed)
+			return;
+
 		Vector2 childPosition = new(
 			this.LayoutPosition.X + this.Padding.Left,
 			this.LayoutPosition.Y + this.Padding.Top);
@@ -108,6 +111,9 @@ public class Stack : UiElement
 	public override void Draw(DrawContext context)
 	{
 		base.Draw(context);
+
+		if (this.Visibility != Visibilities.Visible)
+			return;
 
 		foreach(ElementBase element in this.Children)
 		{

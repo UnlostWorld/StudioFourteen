@@ -25,6 +25,9 @@ public class Rectangle : ShapeBase
 	{
 		base.Draw(context);
 
+		if (this.Visibility != Visibilities.Visible)
+			return;
+
 		ImDrawFlags flags = ImDrawFlags.RoundCornersAll;
 
 		if (this.Fill.A > 0)

@@ -34,6 +34,8 @@ public class MarkupService : IService
 		typeof(Controls.QuaternionControl),
 		typeof(Controls.Selector),
 		typeof(Controls.SelectorItem),
+		typeof(Controls.SelectorThumb),
+		typeof(Controls.SelectorTrack),
 		typeof(Controls.TextBox),
 		typeof(Controls.ToggleButton),
 		typeof(Controls.TransformControl),

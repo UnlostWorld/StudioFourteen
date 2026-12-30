@@ -15,6 +15,15 @@
 				Stroke="#555555FF"
 				CornerRadius="16"/>
 
+			<SelectorThumb>
+				<Rectangle
+					Name="Thumb"
+					Margin="1"
+					Fill="#222222FF"
+					Stroke="#00000000"
+					CornerRadius="16"/>
+			</SelectorThumb>
+
 			<ContentPresenter
 				Padding="4,3"
 				Margin="0"/>

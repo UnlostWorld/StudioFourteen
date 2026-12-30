@@ -151,6 +151,11 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		return null;
 	}
 
+	/// <summary>
+	/// Gets the first child of a given type.
+	/// </summary>
+	/// <typeparam name="T">the type of child to get.</typeparam>
+	/// <returns>the child if found, or null.</returns>
 	public T? GetChild<T>()
 		where T : ElementBase
 	{
@@ -178,6 +183,27 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		}
 
 		return results;
+	}
+
+	/// <summary>
+	/// Recursively searches the hierarchy for an element of the specified type.
+	/// </summary>
+	/// <typeparam name="T">the type of child to search for.</typeparam>
+	/// <returns>the child, if found, or null.</returns>
+	public T? FindChild<T>()
+		where T : ElementBase
+	{
+		if (this is T tSelf)
+			return tSelf;
+
+		foreach(ElementBase element in this.Children)
+		{
+			T? tChild = element.FindChild<T>();
+			if (tChild != null)
+				return tChild;
+		}
+
+		return null;
 	}
 
 	public T? GetResource<T>(string name)

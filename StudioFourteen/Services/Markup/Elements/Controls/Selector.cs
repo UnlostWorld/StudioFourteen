@@ -21,6 +21,8 @@ using System.Xml;
 
 public class Selector : ControlBase
 {
+	private SelectorThumb? thumb;
+
 	public float Spacing { get; set; } = 0;
 
 	protected override string? DefaultTemplate => "Selector";
@@ -34,12 +36,54 @@ public class Selector : ControlBase
 		foreach(UiElement el in els)
 		{
 			this.RemoveChild(el);
-			SelectorItem item = new();
+			SelectorItem item = new(this);
 			item.Content = el;
 			track.AddChild(item);
 		}
 
 		this.Content = track;
+	}
+
+	public void Select(SelectorItem el)
+	{
+		if (this.thumb != null)
+		{
+			this.thumb.Highlight(el);
+			this.thumb.Visibility = Visibilities.Visible;
+		}
+	}
+
+	protected override void OnApplyTemplate(Template template)
+	{
+		base.OnApplyTemplate(template);
+
+		this.thumb = this.FindChild<SelectorThumb>();
+
+		if (this.thumb != null)
+		{
+			this.thumb.Visibility = Visibilities.Collapsed;
+		}
+	}
+}
+
+public class SelectorThumb : ContentElement
+{
+	private SelectorItem? highlightingItem;
+
+	public void Highlight(SelectorItem item)
+	{
+		this.highlightingItem = item;
+	}
+
+	public override void Layout(Vector2 position, Vector2 maxSize)
+	{
+		if (this.highlightingItem != null)
+		{
+			position = this.highlightingItem.LayoutPosition;
+			maxSize = this.highlightingItem.LayoutSize;
+		}
+
+		base.Layout(position, maxSize);
 	}
 }
 
@@ -78,7 +122,12 @@ public class SelectorTrack : UiElement
 	}
 }
 
-public class SelectorItem : ToggleButton
+public class SelectorItem(Selector selector) : Button
 {
 	protected override string? DefaultTemplate => "SelectorItem";
+
+	protected override void OnClicked()
+	{
+		selector.Select(this);
+	}
 }
