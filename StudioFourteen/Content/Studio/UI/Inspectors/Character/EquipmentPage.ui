@@ -1,3 +1,7 @@
-<Stack>
-	<TextBlock Text="Hi"/>
+<Stack Direction="Vertical">
+	<TextBlock Text="..."/>
+	<LibraryInspector Value="$Item"/>
+
+	<!--<NumberBox Value="$Id"/>
+	<NumberBox Value="$Variant"/>-->
 </Stack>

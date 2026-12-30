@@ -51,18 +51,29 @@ public partial class List : Stack
 
 	private void Populate()
 	{
-		// TODO: Virtualization.
 		if (this.Items == null)
 			return;
 
+		if (this.Children.Count > 0)
+		{
+			for (int i = this.Children.Count - 1; i >= 0; i--)
+			{
+				this.RemoveChild(this.Children[i]);
+			}
+		}
+
 		foreach(object obj in this.Items)
 		{
-			ListItem item = new ListItem();
-			item.Height = this.ItemHeight;
-			item.Width = this.ItemWidth;
-			item.Template = this.ItemTemplate;
-			item.DataContext = obj;
-			this.AddChild(item);
+			// TODO: Virtualization.
+			if (this.Children.Count < 20)
+			{
+				ListItem item = new ListItem();
+				item.Height = this.ItemHeight;
+				item.Width = this.ItemWidth;
+				item.Template = this.ItemTemplate;
+				item.DataContext = obj;
+				this.AddChild(item);
+			}
 		}
 	}
 }

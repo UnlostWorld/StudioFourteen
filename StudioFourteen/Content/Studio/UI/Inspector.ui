@@ -10,6 +10,7 @@
 
 	<Resources>
 		<Resources Source="UI/Templates/Button.ui"/>
+		<Resources Source="UI/Templates/LibraryInspector.ui"/>
 		<Resources Source="UI/Templates/NumberBox.ui"/>
 		<Resources Source="UI/Templates/QuaternionControl.ui"/>
 		<Resources Source="UI/Templates/Selector.ui"/>

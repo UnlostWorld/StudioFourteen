@@ -19,6 +19,7 @@ using System;
 using System.Collections.Generic;
 using System.Xml;
 using StudioFourteen.Interface;
+using StudioFourteen.Interface.Library;
 using StudioFourteen.Services.Markup.ValueParsers;
 
 public class MarkupService : IService
@@ -58,6 +59,7 @@ public class MarkupService : IService
 		typeof(Outliner),
 		typeof(Inspector),
 		typeof(InspectorLink),
+		typeof(LibraryInspector),
 	};
 
 	private readonly List<ParserBase> valueParsers = new()
