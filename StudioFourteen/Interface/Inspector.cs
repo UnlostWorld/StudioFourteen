@@ -33,7 +33,6 @@ public partial class Inspector : Window
 		Studio.Scene.ObjectDeselected += this.OnObjectDeselected;
 	}
 
-	[ObservableProperty] public partial string Text { get; set; } = "Hi";
 	[ObservableProperty] public partial SceneObjectBase? Target { get; set; }
 	[ObservableProperty] public partial int TabIndex { get; set; } = 0;
 	[ObservableProperty] public partial string? InspectorPath { get; private set; }

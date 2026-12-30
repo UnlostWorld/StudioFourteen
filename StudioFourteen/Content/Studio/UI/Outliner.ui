@@ -21,7 +21,6 @@
 					Height="70"/>
 			</ToggleButton>
 		</Template>
-
 	</Resources>
 
 	<Stack Direction="Vertical">

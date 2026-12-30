@@ -55,6 +55,14 @@ public class IconBlock : UiElement
 	public Icons Icon { get; set; } = Icons.Search;
 	public Color Foreground { get; set; } = Color.White;
 
+	public override void Layout(Vector2 position, Vector2 maxSize)
+	{
+		base.Layout(position, maxSize);
+
+		this.layoutSize.X = MathF.Min(this.LayoutSize.X, this.LayoutSize.Y);
+		this.layoutSize.Y = MathF.Min(this.LayoutSize.X, this.LayoutSize.Y);
+	}
+
 	public override void Draw(DrawContext context)
 	{
 		base.Draw(context);

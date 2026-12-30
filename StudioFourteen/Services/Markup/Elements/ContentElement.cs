@@ -27,8 +27,30 @@ public abstract class ContentElement : UiElement
 	private readonly Dictionary<string, bool> states = new();
 	private readonly Dictionary<string, List<Setter>> stateSetters = new();
 
+	private UiElement? content;
+
 	public Margin Padding { get; set; }
-	public UiElement? Content { get; set; }
+
+	public UiElement? Content
+	{
+		get => this.content;
+		set
+		{
+			if (this.content != null)
+			{
+				this.RemoveChild(this.content);
+				this.content.Dispose();
+				this.content = null;
+			}
+
+			this.content = value;
+
+			if (this.content != null)
+			{
+				this.AddChild(this.content);
+			}
+		}
+	}
 
 	public override void Parse(XmlElement element)
 	{
@@ -36,7 +58,7 @@ public abstract class ContentElement : UiElement
 
 		if (this.Content == null)
 		{
-			this.Content = this.GetChild<UiElement>();
+			this.content = this.GetChild<UiElement>();
 		}
 	}
 
@@ -96,19 +118,35 @@ public abstract class ContentElement : UiElement
 	{
 		base.OnApplyTemplate(template);
 
+		UiElement? oldContent;
+		if (this.innerPresenter != null)
+		{
+			oldContent = this.innerPresenter.Content;
+			this.content = oldContent;
+			this.innerPresenter.content = null;
+
+			foreach(ElementBase el in this.Children)
+			{
+				el.Parent = null;
+				el.Dispose();
+			}
+
+			this.Children.Clear();
+		}
+
 		UiElement? uiTemplate = template.GetChild<UiElement>();
 		UiElement? uiTemplateInstance = uiTemplate?.Duplicate() as UiElement;
 
 		if (uiTemplateInstance == null)
 			throw new Exception("Failed to apply template to content element");
 
-		UiElement? oldContent = this.Content;
+		oldContent = this.content;
+		this.content = null;
 
-		uiTemplateInstance.Parent = this;
-		uiTemplateInstance.Initialize();
+		if (oldContent != null)
+			this.Children.Remove(oldContent);
 
 		this.Content = uiTemplateInstance;
-		this.Content.Parent = this;
 
 		this.innerPresenter = this.Content.GetDescendant<ContentPresenter>();
 		if (this.innerPresenter != null && oldContent != null)

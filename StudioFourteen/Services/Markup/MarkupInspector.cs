@@ -88,13 +88,13 @@ public class MarkupInspector : DalamudImGuiWindow
 			| ImGuiTreeNodeFlags.OpenOnDoubleClick
 			| ImGuiTreeNodeFlags.SpanFullWidth;
 
-		if (element.Children.Count <= 0 && element is not ContentElement)
+		if (element.Children.Count <= 0)
 			flags |= ImGuiTreeNodeFlags.Leaf;
 
 		if (element == this.Selected)
 			flags |= ImGuiTreeNodeFlags.Selected;
 
-		string name = $"[{element.GetType().Name}] {element.Name}###{controlIndex++}";
+		string name = $"[{element.GetType().Name}] {element.Name}###{++controlIndex}";
 		bool expanded = ImGui.TreeNodeEx(name, flags);
 
 		if (ImGui.IsItemClicked())
@@ -104,16 +104,9 @@ public class MarkupInspector : DalamudImGuiWindow
 
 		if (expanded)
 		{
-			if (element is ContentElement contentElement && contentElement.Content != null)
+			foreach(ElementBase child in element.Children)
 			{
-				this.DrawTreeNode(contentElement.Content, ref controlIndex);
-			}
-			else
-			{
-				foreach(ElementBase child in element.Children)
-				{
-					this.DrawTreeNode(child, ref controlIndex);
-				}
+				this.DrawTreeNode(child, ref controlIndex);
 			}
 
 			ImGui.TreePop();

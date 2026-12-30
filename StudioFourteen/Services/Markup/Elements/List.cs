@@ -62,9 +62,7 @@ public partial class List : Stack
 			item.Width = this.ItemWidth;
 			item.Template = this.ItemTemplate;
 			item.DataContext = obj;
-			item.Parent = this;
-			this.Children.Add(item);
-			item.Initialize();
+			this.AddChild(item);
 		}
 	}
 }

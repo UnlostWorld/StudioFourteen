@@ -4,7 +4,8 @@
 	ResizeMode="NoResize"
 	Padding="6"
 	Width="350"
-	Height="512">
+	Height="512"
+	Name="Inspector">
 
 	<Resources>
 		<Resources Source="UI/Templates/Button.ui"/>
@@ -18,7 +19,7 @@
 		<Resources Source="UI/Templates/Window.ui"/>
 	</Resources>
 
-	<Stack Direction="Vertical" Name="ContentArea">
+	<Stack Direction="Vertical"  Name="Content Area">
 		<Stack Direction="Horizontal" Name="TopBar" Height="32" Margin="0,0,0,10" Spacing="5">
 			<Button Name="CloseButton" Width="32">
 				<IconBlock Icon="Close"/>

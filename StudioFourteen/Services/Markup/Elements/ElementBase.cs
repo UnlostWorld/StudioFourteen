@@ -86,6 +86,23 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		}
 	}
 
+	public void AddChild(ElementBase element)
+	{
+		if (element.Parent == this)
+			return;
+
+		element.Parent = this;
+		this.Children.Add(element);
+
+		element.Initialize();
+	}
+
+	public void RemoveChild(ElementBase element)
+	{
+		element.Parent = null;
+		this.Children.Remove(element);
+	}
+
 	public virtual void Initialize()
 	{
 		foreach(ElementBase element in this.Children)

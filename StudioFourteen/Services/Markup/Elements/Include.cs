@@ -31,18 +31,15 @@ public partial class Include : ContentElement
 		if (this.contentReference == null)
 			return;
 
-		this.Content?.Dispose();
-
 		XmlDocument? doc = this.contentReference.Get();
 		if (doc == null)
 			throw new Exception($"Invalid resource source: {this.Source}");
 
 		this.Content = Studio.Markup.Get<UiElement>(doc);
 		if (this.Content == null)
+		{
 			throw new Exception($"Invalid resource source: {this.Source}");
-
-		this.Content.Parent = this;
-		this.Content.Initialize();
+		}
 	}
 
 	partial void OnSourceChanged(string? value)

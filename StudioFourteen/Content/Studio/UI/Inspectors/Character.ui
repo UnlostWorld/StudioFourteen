@@ -2,9 +2,9 @@
 	<TransformControl Value="$WorldTransform"/>
 
 	<Selector>
-		<TextBlock Text="Eq"/>
-		<TextBlock Text="Cz"/>
-		<TextBlock Text="Sk"/>
-		<TextBlock Text="An"/>
+		<IconBlock Icon="CharacterEquipment"/>
+		<IconBlock Icon="CharacterCustomize"/>
+		<IconBlock Icon="Skeleton"/>
+		<IconBlock Icon="Animator"/>
 	</Selector>
 </Stack>

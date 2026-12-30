@@ -33,13 +33,13 @@ public class Selector : ControlBase
 		List<UiElement> els = this.GetChildren<UiElement>();
 		foreach(UiElement el in els)
 		{
-			this.Children.Remove(el);
+			this.RemoveChild(el);
 
 			SelectorItem item = new();
 			item.Content = el;
 			el.Parent = item;
-			item.Parent = this;
-			this.Children.Add(item);
+
+			this.AddChild(item);
 		}
 	}
 

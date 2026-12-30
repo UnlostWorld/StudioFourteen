@@ -32,6 +32,9 @@ public class Resources : ElementBase
 
 		if (!string.IsNullOrEmpty(this.Source))
 		{
+			if (string.IsNullOrEmpty(this.Name))
+				this.Name = this.Source;
+
 			this.contentReference?.Dispose();
 			this.contentReference?.Reloaded -= this.OnSourceLoaded;
 
@@ -78,7 +81,12 @@ public class Resources : ElementBase
 			return;
 
 		bool isReload = this.contentResources != null;
-		this.contentResources?.Dispose();
+
+		if (this.contentResources != null)
+		{
+			this.RemoveChild(this.contentResources);
+			this.contentResources.Dispose();
+		}
 
 		XmlDocument? doc = this.contentReference.Get();
 		if (doc == null)
@@ -87,6 +95,12 @@ public class Resources : ElementBase
 		this.contentResources = Studio.Markup.Get<Resources>(doc);
 		if (this.contentResources == null)
 			throw new Exception($"Invalid resource source: {this.Source}");
+
+		if (this.contentResources != null)
+		{
+			this.contentResources.Name = this.Source;
+			this.AddChild(this.contentResources);
+		}
 
 		if (isReload)
 		{
