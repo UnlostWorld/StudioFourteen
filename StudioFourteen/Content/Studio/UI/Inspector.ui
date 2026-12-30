@@ -5,7 +5,8 @@
 	Padding="6"
 	Width="350"
 	Height="512"
-	Name="Inspector">
+	Name="Inspector"
+	IsOverlayWindow="False">
 
 	<Resources>
 		<Resources Source="UI/Templates/Button.ui"/>
@@ -19,10 +20,11 @@
 		<Resources Source="UI/Templates/Window.ui"/>
 	</Resources>
 
-	<Stack Direction="Vertical"  Name="Content Area">
-		<Stack Direction="Horizontal" Name="TopBar" Height="32" Margin="0,0,0,10" Spacing="5">
-			<Button Name="CloseButton" Width="32">
-				<IconBlock Icon="Close"/>
+	<Stack Direction="Vertical" Name="Content Area">
+		<Grid Columns="35,*,35" Margin="5" Height="32">
+
+			<Button Name="BackButton" Clicked="ClosePage">
+				<IconBlock Icon="$BackIcon"/>
 			</Button>
 
 			<TextBlock
@@ -30,7 +32,7 @@
 				DataContext="$Target"
 				Text="$Name"
 				Margin="5"
-				Width="242"
+				Width="*"
 				FontSize="18"
 				FontWeight="Bold"
 				HorizontalAlignment="Left"/>
@@ -38,17 +40,14 @@
 			<Image
 				Name="TargetPortrait"
 				DataContext="$Target"
-				Source="$Portrait"
-				Width="32"
-				Height="32"/>
+				Source="$Portrait"/>
 
-		</Stack>
+		</Grid>
 
-		<Stack
-			Direction="Vertical"
-			Margin="0,0,0,0">
+		<Pages PageIndex="$PageIndex">
 			<Include Source="$InspectorPath" DataContext="$Target"/>
-		</Stack>
+			<Include Source="$Page" DataContext="$PageDataContext"/>
+		</Pages>
 
 	</Stack>
 

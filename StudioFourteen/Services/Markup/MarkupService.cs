@@ -57,6 +57,7 @@ public class MarkupService : IService
 
 		typeof(Outliner),
 		typeof(Inspector),
+		typeof(InspectorLink),
 	};
 
 	private readonly List<ParserBase> valueParsers = new()

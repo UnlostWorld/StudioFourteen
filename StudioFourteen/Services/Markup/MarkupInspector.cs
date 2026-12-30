@@ -94,7 +94,7 @@ public class MarkupInspector : DalamudImGuiWindow
 		if (element == this.Selected)
 			flags |= ImGuiTreeNodeFlags.Selected;
 
-		string name = $"[{element.GetType().Name}] {element.Name}###{++controlIndex}";
+		string name = $"[{element.GetType().Name}] {element.Name} ({element.Children.Count})###{++controlIndex}";
 		bool expanded = ImGui.TreeNodeEx(name, flags);
 
 		if (ImGui.IsItemClicked())

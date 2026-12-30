@@ -25,6 +25,7 @@
 				CornerRadius="16"/>
 
 			<ContentPresenter
+				Name="ButtonContent"
 				Padding="5,5"/>
 		</Stack>
 	</Template>
@@ -50,6 +51,7 @@
 				Stroke="#555555FF"/>
 
 			<ContentPresenter
+				Name="CircleButtonContent"
 				Padding="4,3"
 				Margin="6"/>
 		</Stack>

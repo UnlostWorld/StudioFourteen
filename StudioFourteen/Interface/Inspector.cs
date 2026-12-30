@@ -37,7 +37,9 @@ public partial class Inspector : Window
 	[ObservableProperty] public partial string? InspectorPath { get; private set; }
 	[ObservableProperty] public partial string? Page { get; set; } = "UI/Inspectors/EmptyPage.ui";
 	[ObservableProperty] public partial object? PageDataContext { get; set; }
-	[ObservableProperty] public partial bool IsPageOpen { get; set; }
+	[ObservableProperty] public partial int PageIndex { get; set; }
+
+	[ObservableProperty] public partial IconBlock.Icons BackIcon { get; set; } = IconBlock.Icons.Close;
 
 	public override void Dispose()
 	{
@@ -54,18 +56,17 @@ public partial class Inspector : Window
 
 		this.Page = path;
 		this.PageDataContext = dataContext;
-		this.IsPageOpen = true;
-
-		this.OnPropertyChanged(nameof(Inspector.Page));
+		this.PageIndex++;
+		this.BackIcon = IconBlock.Icons.Back;
 	}
 
-	[RelayCommand]
 	public void ClosePage()
 	{
-		if (this.IsPageOpen)
+		if (this.PageIndex > 0)
 		{
-			this.IsPageOpen = false;
+			this.PageIndex--;
 			this.Page = null;
+			this.BackIcon = IconBlock.Icons.Close;
 		}
 		else
 		{

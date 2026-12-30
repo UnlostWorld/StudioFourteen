@@ -56,7 +56,7 @@ public class InterfaceService : IService
 		{
 			this.outlinerWindow = this.OpenWindow("UI/Outliner.ui");
 			this.inspectorWindow = this.OpenWindow("UI/Inspector.ui");
-			this.inspectorWindow.Hide();
+			this.inspectorWindow?.Hide();
 		}
 		catch (Exception ex)
 		{
@@ -90,13 +90,9 @@ public class InterfaceService : IService
 		this.boldFont?.Dispose();
 	}
 
-	public Window OpenWindow(string path)
+	public Window? OpenWindow(string path)
 	{
 		MarkupWindowHost host = new(path);
-
-		if (host.Window == null)
-			throw new Exception("Failed to create window");
-
 		this.Windows.Add(host);
 		this.windowSystem.AddWindow(host);
 		return host.Window;

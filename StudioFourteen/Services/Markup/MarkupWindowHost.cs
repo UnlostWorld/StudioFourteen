@@ -27,6 +27,7 @@ using DalamudImGuiWindow = global::Dalamud.Interface.Windowing.Window;
 public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 {
 	private readonly XmlContentReference contentReference;
+	private Exception? markupException;
 
 	public MarkupWindowHost(string path)
 		: base(path)
@@ -46,40 +47,46 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 
 	public override void Draw()
 	{
-		if (this.Window == null)
-			return;
+		if (this.Window != null)
+		{
+			Vector2 position = ImGui.GetWindowPos();
+			Vector2 maxSize = ImGui.GetWindowSize();
+			this.Window.Layout(position, maxSize);
 
-		Vector2 position = ImGui.GetWindowPos();
-		Vector2 maxSize = ImGui.GetWindowSize();
-		this.Window.Layout(position, maxSize);
-
-		DrawContext context = default;
-		context.Host = this;
-		context.DrawList = ImGui.GetWindowDrawList();
-		context.Root = this.Window;
-		this.Window.Draw(context);
+			DrawContext context = default;
+			context.Host = this;
+			context.DrawList = ImGui.GetWindowDrawList();
+			context.Root = this.Window;
+			this.Window.Draw(context);
+		}
+		else if (this.markupException != null)
+		{
+			ImGui.Text(this.markupException.Message);
+		}
 	}
 
 	public void ReloadMarkup()
 	{
-		XmlDocument doc = this.contentReference.Get();
+		this.WindowName = this.contentReference.Path;
+		this.markupException = null;
+		this.Flags = ImGuiWindowFlags.None;
 
 		try
 		{
+			XmlDocument doc = this.contentReference.Get();
 			this.Window = Studio.Markup.Get<Window>(doc);
+
+			if (this.Window == null)
+				throw new Exception($"Could not find window element in window ui file: {this.contentReference.Path}");
 		}
 		catch(Exception ex)
 		{
 			Studio.Log.Error(ex, "Failed to load window");
+			this.markupException = ex;
+			this.IsOpen = true;
 			return;
 		}
 
-		if (this.Window == null)
-			throw new Exception($"Could not find window element in window ui file: {this.contentReference.Path}");
-
-		this.WindowName = this.Window.Title ?? this.contentReference.Path;
-
-		this.Flags = ImGuiWindowFlags.None;
 		this.Flags |= ImGuiWindowFlags.NoCollapse;
 		this.Flags |= ImGuiWindowFlags.NoTitleBar;
 		this.Flags |= ImGuiWindowFlags.NoBackground;

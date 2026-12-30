@@ -67,7 +67,7 @@ public partial class Selector : ControlBase
 	{
 		base.OnApplyTemplate(template);
 
-		this.thumb = this.FindChild<SelectorThumb>();
+		this.thumb = this.GetDescendant<SelectorThumb>();
 
 		if (this.thumb != null)
 		{

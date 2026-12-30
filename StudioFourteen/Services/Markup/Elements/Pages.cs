@@ -31,9 +31,9 @@ public partial class Pages : UiElement
 	public Pages()
 	{
 		this.oldPageAnimation = this.CreateAnimation<FloatAnimation>(nameof(Pages.OldPageXOffset));
-		this.oldPageAnimation.Easing = new SineEaseOut();
+		this.oldPageAnimation.Easing = new SineEaseInOut();
 		this.newPageAnimation = this.CreateAnimation<FloatAnimation>(nameof(Pages.NewPageXOffset));
-		this.newPageAnimation.Easing = new SineEaseIn();
+		this.newPageAnimation.Easing = new SineEaseInOut();
 	}
 
 	[ObservableProperty] public partial int PageIndex { get; set; } = 0;
