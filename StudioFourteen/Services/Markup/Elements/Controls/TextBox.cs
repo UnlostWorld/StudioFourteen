@@ -21,6 +21,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using global::Dalamud.Bindings.ImGui;
 using global::Dalamud.Interface;
 using StudioFourteen.Services.Markup;
+using StudioFourteen.Services.Markup.Input;
 using StudioFourteen.Services.Rendering;
 
 using ImGui = global::Dalamud.Bindings.ImGui.ImGui;
@@ -39,12 +40,6 @@ public partial class TextBox : ControlBase
 	public override void Draw(DrawContext context)
 	{
 		base.Draw(context);
-
-		if (!this.IsEnabled)
-			return;
-
-		Vector2 mousePos = ImGui.GetMousePos();
-		this.IsMouseDown = this.IsMouseOver && ImGui.IsMouseDown(0);
 
 		string text = this.Text;
 
@@ -84,6 +79,19 @@ public partial class TextBox : ControlBase
 		}
 
 		this.Text = text;
+	}
+
+	protected override void ProcessInput(InputContext context)
+	{
+		base.ProcessInput(context);
+
+		if (!this.IsEnabled)
+			return;
+
+		if (this.IsMouseOver)
+		{
+			this.IsMouseDown = context.MouseLeft;
+		}
 	}
 
 	protected override void OnApplyTemplate(Template template)

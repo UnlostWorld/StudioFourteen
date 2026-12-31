@@ -25,6 +25,13 @@ public partial class TextureImage : UiElement
 
 	[ObservableProperty] public partial Texture? Texture { get; set; }
 
+	public override void Dispose()
+	{
+		base.Dispose();
+		this.dalamudTexture?.Dispose();
+		this.dalamudTexture = null;
+	}
+
 	public override void Draw(DrawContext context)
 	{
 		base.Draw(context);
@@ -36,13 +43,6 @@ public partial class TextureImage : UiElement
 			this.dalamudTexture.Handle,
 			this.LayoutPosition,
 			this.LayoutPosition + this.LayoutSize);
-	}
-
-	public override void Dispose()
-	{
-		base.Dispose();
-		this.dalamudTexture?.Dispose();
-		this.dalamudTexture = null;
 	}
 
 	partial void OnTextureChanged(Texture? value)

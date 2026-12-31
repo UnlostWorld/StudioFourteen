@@ -23,6 +23,7 @@ using System.Numerics;
 using System.Xml;
 using CommunityToolkit.Mvvm.ComponentModel;
 using global::Dalamud.Bindings.ImGui;
+using StudioFourteen.Services.Markup.Input;
 using StudioFourteen.Services.Tick;
 
 public partial class List : Stack
@@ -103,27 +104,16 @@ public partial class List : Stack
 		}
 	}
 
-	public override void Draw(DrawContext context)
+	protected override void ProcessInput(InputContext context)
 	{
-		base.Draw(context);
+		base.ProcessInput(context);
 
-		Vector2 mousePos = ImGui.GetMousePos();
-		if (mousePos.X > this.LayoutPosition.X
-			&& mousePos.X < this.LayoutPosition.X + this.LayoutSize.X
-			&& mousePos.Y > this.LayoutPosition.Y
-			&& mousePos.Y < this.LayoutPosition.Y + this.LayoutSize.Y)
+		if (context.MousePosition.X > this.LayoutPosition.X
+			&& context.MousePosition.X < this.LayoutPosition.X + this.LayoutSize.X
+			&& context.MousePosition.Y > this.LayoutPosition.Y
+			&& context.MousePosition.Y < this.LayoutPosition.Y + this.LayoutSize.Y)
 		{
-			int step = 0;
-			if (ImGui.GetIO().MouseWheel > 0)
-			{
-				step = 1;
-			}
-			else if (ImGui.GetIO().MouseWheel < 0)
-			{
-				step = -1;
-			}
-
-			this.desiredScrollPosition += step * this.scrollStepHeight;
+			this.desiredScrollPosition += context.MouseWheel * this.scrollStepHeight;
 			this.desiredScrollPosition = MathF.Min(this.desiredScrollPosition, 0);
 			////this.desiredScrollPosition = MathF.Max(this.desiredScrollPosition, -(this.InternalHeight - this.ExternalHeight));
 		}

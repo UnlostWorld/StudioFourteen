@@ -104,19 +104,6 @@ public abstract class ContentElement : UiElement
 		}
 	}
 
-	public override void Draw(DrawContext context)
-	{
-		base.Draw(context);
-
-		if (this.Visibility == Visibilities.Hidden)
-			return;
-
-		if (this.Content != null)
-		{
-			this.Content.Draw(context);
-		}
-	}
-
 	protected void SetState(string state, bool enabled)
 	{
 		this.states[state] = enabled;

@@ -18,6 +18,7 @@ namespace StudioFourteen.Services.Markup.Controls;
 using System;
 using System.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
+using StudioFourteen.Services.Markup.Input;
 using StudioFourteen.Services.Rendering;
 
 public partial class NumberBox : TextBox

@@ -15,9 +15,8 @@
 
 namespace StudioFourteen.Services.Markup.Controls;
 
-using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
-using ImGui = global::Dalamud.Bindings.ImGui.ImGui;
+using StudioFourteen.Services.Markup.Input;
 
 public partial class Button : ControlBase
 {
@@ -27,15 +26,14 @@ public partial class Button : ControlBase
 
 	protected override string? DefaultTemplate => "Button";
 
-	public override void Draw(DrawContext context)
+	protected override void ProcessInput(InputContext context)
 	{
-		base.Draw(context);
+		base.ProcessInput(context);
 
-		if (!this.IsEnabled)
-			return;
-
-		Vector2 mousePos = ImGui.GetMousePos();
-		this.IsMouseDown = this.IsMouseOver && ImGui.IsMouseDown(0);
+		if (this.IsMouseOver)
+		{
+			this.IsMouseDown = context.MouseLeft;
+		}
 	}
 
 	protected virtual void OnClicked()

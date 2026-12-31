@@ -172,19 +172,6 @@ public class SelectorTrack : UiElement
 			}
 		}
 	}
-
-	public override void Draw(DrawContext context)
-	{
-		base.Draw(context);
-
-		foreach(ElementBase element in this.Children)
-		{
-			if (element is UiElement uiElement)
-			{
-				uiElement.Draw(context);
-			}
-		}
-	}
 }
 
 public class SelectorItem(Selector selector, int index) : Button

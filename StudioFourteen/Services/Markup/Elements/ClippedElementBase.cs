@@ -18,23 +18,31 @@ namespace StudioFourteen.Services.Markup;
 using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-public abstract partial class ClippedElementBase : LayoutElementBase
+public abstract partial class ClippedElementBase : DrawnElementBase
 {
 	[ObservableProperty] public partial bool ClipToBounds { get; set; } = false;
 
-	public void DrawClipped(DrawContext context)
+	public override void Draw(DrawContext context)
 	{
 		if (this.ClipToBounds)
 		{
 			context.ClipMin = Vector2.Max(context.ClipMin, this.LayoutPosition);
 			context.ClipMax = Vector2.Min(context.ClipMax, this.LayoutPosition + this.LayoutSize);
 
+			if (this.Debug)
+			{
+				context.DrawList.AddRect(
+					context.ClipMin,
+					context.ClipMax,
+					0xFFFFCC00);
+			}
+
 			context.DrawList.PushClipRect(
 				context.ClipMin,
 				context.ClipMax);
 		}
 
-		this.Draw(context);
+		base.Draw(context);
 
 		if (this.ClipToBounds)
 		{

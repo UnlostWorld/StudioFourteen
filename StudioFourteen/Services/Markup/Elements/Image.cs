@@ -25,6 +25,12 @@ public partial class Image : UiElement
 
 	[ObservableProperty] public partial string? Source { get; set; }
 
+	public override void Dispose()
+	{
+		base.Dispose();
+		this.texture = null;
+	}
+
 	public override void Draw(DrawContext context)
 	{
 		base.Draw(context);
@@ -36,12 +42,6 @@ public partial class Image : UiElement
 			this.texture.GetWrapOrEmpty().Handle,
 			this.LayoutPosition,
 			this.LayoutPosition + this.LayoutSize);
-	}
-
-	public override void Dispose()
-	{
-		base.Dispose();
-		this.texture = null;
 	}
 
 	partial void OnSourceChanged(string? value)

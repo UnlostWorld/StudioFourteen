@@ -119,20 +119,4 @@ public class Stack : UiElement
 			}
 		}
 	}
-
-	public override void Draw(DrawContext context)
-	{
-		base.Draw(context);
-
-		if (this.Visibility != Visibilities.Visible)
-			return;
-
-		foreach(ElementBase element in this.Children)
-		{
-			if (element is UiElement uiElement)
-			{
-				uiElement.Draw(context);
-			}
-		}
-	}
 }

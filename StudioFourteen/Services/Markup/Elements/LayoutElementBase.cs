@@ -57,9 +57,6 @@ public abstract partial class LayoutElementBase : AnimatedElementBase
 	public Vector2 LayoutPosition => this.layoutPosition;
 	public Vector2 LayoutSize => this.layoutSize;
 
-	public Window? Root { get; private set; }
-	public MarkupWindowHost? Host { get; private set; }
-
 	public virtual void Layout(Vector2 position, Vector2 maxSize)
 	{
 		this.layoutPosition = position;
@@ -128,28 +125,6 @@ public abstract partial class LayoutElementBase : AnimatedElementBase
 		else if (this.VerticalAlignment == VerticalAlignments.Bottom)
 		{
 			this.layoutPosition.Y += delta.Y;
-		}
-	}
-
-	public virtual void Draw(DrawContext context)
-	{
-		this.Host = context.Host;
-		this.Root = context.Root;
-
-		if (this.Debug)
-		{
-			context.DrawList.AddRect(
-				this.LayoutPosition,
-				this.LayoutPosition + this.LayoutSize,
-				uint.MaxValue);
-		}
-
-		if (!this.IsInitialized)
-		{
-			context.DrawList.AddRect(
-				this.LayoutPosition,
-				this.LayoutPosition + this.LayoutSize,
-				0xFF0000FF);
 		}
 	}
 }

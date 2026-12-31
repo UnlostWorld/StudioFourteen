@@ -89,22 +89,6 @@ public partial class Grid : UiElement
 		this.layoutSize.Y = rowY;
 	}
 
-	public override void Draw(DrawContext context)
-	{
-		base.Draw(context);
-
-		if (this.Visibility != Visibilities.Visible)
-			return;
-
-		foreach(ElementBase element in this.Children)
-		{
-			if (element is UiElement uiElement)
-			{
-				uiElement.Draw(context);
-			}
-		}
-	}
-
 	private static float[] GetSizes(List<Size> sizes, float maxTotal)
 	{
 		float[] values = new float[sizes.Count];

@@ -18,25 +18,24 @@ namespace StudioFourteen.Services.Markup.Controls;
 using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using global::Dalamud.Bindings.ImGui;
+using StudioFourteen.Services.Markup.Input;
 
 public abstract partial class ControlBase : ContentElement
 {
 	[ObservableProperty] public partial bool IsMouseOver { get; private set; }
 	[ObservableProperty] public partial bool IsEnabled { get; set; } = true;
 
-	public override void Draw(DrawContext context)
+	protected override void ProcessInput(InputContext context)
 	{
-		base.Draw(context);
+		base.ProcessInput(context);
 
 		if (!this.IsEnabled)
 			return;
 
-		Vector2 mousePos = ImGui.GetMousePos();
-
-		this.IsMouseOver = mousePos.X > this.LayoutPosition.X
-			&& mousePos.X < this.LayoutPosition.X + this.LayoutSize.X
-			&& mousePos.Y > this.LayoutPosition.Y
-			&& mousePos.Y < this.LayoutPosition.Y + this.LayoutSize.Y;
+		this.IsMouseOver = context.MousePosition.X > this.LayoutPosition.X
+			&& context.MousePosition.X < this.LayoutPosition.X + this.LayoutSize.X
+			&& context.MousePosition.Y > this.LayoutPosition.Y
+			&& context.MousePosition.Y < this.LayoutPosition.Y + this.LayoutSize.Y;
 	}
 
 	partial void OnIsMouseOverChanged(bool value)
