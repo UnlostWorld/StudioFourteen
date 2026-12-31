@@ -16,6 +16,7 @@
 namespace StudioFourteen.Services.Library.GameData.Library;
 
 using Lumina.Excel.Sheets;
+using StudioFourteen.Interface;
 
 public class StatusLibraryEntry : ExcelLibraryEntry
 {
@@ -35,7 +36,7 @@ public class StatusLibraryEntry : ExcelLibraryEntry
 	// Unknown7: True for skill #3673
 	// Unknown_70_1: Appears unused
 	// Unknown_70_2: True for 3 skills
-	public override string? Name => this.Status.Name.ToString();
-	public override object? Icon => new TextureIconReference(this.Status.Icon);
+	public override string? DisplayName => this.Status.Name.ToString();
+	public override Texture? Icon => new TextureIconReference(this.Status.Icon);
 	public object? Description => $"{this.Status.Description}";
 }

@@ -43,7 +43,7 @@ public class ExcelSheetLibrarySource<TExcel, TEntry> : ExcelSheetLibrarySource<T
 		this.Sheet = Studio.DataManager.GetExcelSheet<TExcel>();
 	}
 
-	public override string Name => this.RowType.Name;
+	public override string DisplayName => this.RowType.Name;
 
 	public override TEntry? GetRow(uint rowId)
 	{

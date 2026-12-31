@@ -55,7 +55,7 @@ public class MarkupInspector : DalamudImGuiWindow
 		}*/
 
 		int controlIndex = 0;
-		if (ImGui.BeginChild("L", new Vector2(350, -1)))
+		if (ImGui.BeginChild("L", new Vector2(450, -1)))
 		{
 			foreach(MarkupWindowHost host in Studio.Interface.Windows)
 			{

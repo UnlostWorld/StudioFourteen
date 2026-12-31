@@ -39,7 +39,7 @@ public class TerritoryTypeLibraryEntry : ExcelLibraryEntry
 	public string? Region => this.Territory.PlaceNameRegion.Value.Name.GetString();
 	public string? Zone => this.Territory.PlaceNameZone.Value.Name.GetString();
 
-	public override string? Name
+	public override string? DisplayName
 	{
 		get
 		{

@@ -17,12 +17,12 @@ namespace StudioFourteen.Services.Library.GameData.Library;
 
 using System;
 using System.Threading.Tasks;
-using global::Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
+using global::Dalamud.Plugin.Services;
 using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
+using StudioFourteen.Interface;
 using StudioFourteen.Services.Library.GameData.Extensions;
-
 using StudioFourteen.Services.Library.GameData.Sheets;
 
 using static FFXIVClientStructs.FFXIV.Client.Game.Character.DrawDataContainer;
@@ -38,9 +38,9 @@ public class ItemLibraryEntry : ExcelLibraryEntry
 
 	public Item Item { get; init; }
 
-	public override string? Name => this.Item.Name.GetString();
+	public override string? DisplayName => this.Item.Name.GetString();
 	public string? Description => this.Item.Description.GetString();
-	public override object? Icon => new TextureIconReference(this.Item.Icon);
+	public override Texture? Icon => new TextureIconReference(this.Item.Icon);
 
 	public int EquipLevel => this.Item.LevelEquip;
 

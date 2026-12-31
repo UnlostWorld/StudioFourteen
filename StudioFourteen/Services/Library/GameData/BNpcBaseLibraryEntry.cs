@@ -53,7 +53,7 @@ public class BNpcBaseLibraryEntry : ExcelLibraryEntry
 		}
 	}
 
-	public override string? Name => string.IsNullOrEmpty(this.name) ? null : this.name;
+	public override string? DisplayName => string.IsNullOrEmpty(this.name) ? null : this.name;
 	public override string? SubTitle => $"#{this.bNpcBase.RowId}";
 
 	public CustomizeData? Customize

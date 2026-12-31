@@ -54,6 +54,7 @@ public class MarkupService : IService
 		typeof(Stack),
 		typeof(Template),
 		typeof(TextBlock),
+		typeof(TextureImage),
 		typeof(Window),
 
 		typeof(Outliner),

@@ -220,7 +220,7 @@ public class LibraryService : IService
 		}
 		catch (Exception ex)
 		{
-			Studio.Log.Error(ex, $"Error in library source: {source.Name}");
+			Studio.Log.Error(ex, $"Error in library source: {source.DisplayName}");
 		}
 	}
 }

@@ -17,6 +17,7 @@ namespace StudioFourteen.Services.Library.GameData.Library;
 
 using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
+using StudioFourteen.Interface;
 using System;
 
 public class StainLibraryEntry : ExcelLibraryEntry
@@ -29,9 +30,9 @@ public class StainLibraryEntry : ExcelLibraryEntry
 		this.Stain = stain;
 	}
 
-	public override string? Name => this.Stain.Name.GetString();
+	public override string? DisplayName => this.Stain.Name.GetString();
 	public string? Description => null;
-	public override object? Icon => this.Item?.Icon;
+	public override Texture? Icon => this.Item?.Icon;
 	public ItemLibraryEntry? Item => Studio.Library.GameData.GetLibraryEntry<ItemLibraryEntry>(StainToItemRow(this.RowId));
 
 	/*public MediaColor? Color
@@ -46,7 +47,7 @@ public class StainLibraryEntry : ExcelLibraryEntry
 	public override bool Search(string[] query)
 	{
 		bool result = base.Search(query);
-		result |= SearchUtility.Matches(this.Name, query);
+		result |= SearchUtility.Matches(this.DisplayName, query);
 		result |= SearchUtility.Matches(this.Stain.Shade, query);
 		return result;
 	}

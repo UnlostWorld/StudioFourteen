@@ -17,6 +17,7 @@ namespace StudioFourteen.Services.Library.GameData.Library;
 
 using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
+using StudioFourteen.Interface;
 
 public class EmoteLibraryEntry : ExcelLibraryEntry
 {
@@ -39,8 +40,8 @@ public class EmoteLibraryEntry : ExcelLibraryEntry
 		ShortTarget,
 	}
 
-	public override string? Name => this.Emote.Name.GetString();
-	public override object? Icon => new TextureIconReference(this.Emote.Icon);
+	public override string? DisplayName => this.Emote.Name.GetString();
+	public override Texture? Icon => new TextureIconReference(this.Emote.Icon);
 
 	public override bool IsValid
 	{

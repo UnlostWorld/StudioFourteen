@@ -19,6 +19,7 @@ using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using StudioFourteen.Interface;
 
 public delegate void EntryEvent();
 
@@ -37,10 +38,10 @@ public abstract class LibraryEntryBase : INotifyPropertyChanged
 	public event PropertyChangedEventHandler? PropertyChanged;
 	public event EntryEvent? ExecuteRequested;
 
-	public virtual IComparable DefaultSortValue => this.Name ?? this.Identifier;
-	public abstract string? Name { get; }
+	public virtual IComparable DefaultSortValue => this.DisplayName ?? this.Identifier;
+	public abstract string? DisplayName { get; }
 	public abstract string? SubTitle { get; }
-	public virtual object? Icon => null; ////XamlResources.Find("ICON_Library_Entry");
+	public virtual Texture? Icon => null;
 
 	public virtual bool IsVisible { get; set; }
 	public SourceBase? Source => this.source;
@@ -60,7 +61,7 @@ public abstract class LibraryEntryBase : INotifyPropertyChanged
 	}
 
 	public virtual bool IsType(Type type) => this.GetType().IsAssignableTo(type);
-	public virtual bool Search(string[] query) => SearchUtility.Matches(this.Name, query);
+	public virtual bool Search(string[] query) => SearchUtility.Matches(this.DisplayName, query);
 
 	public virtual void Dispose()
 	{

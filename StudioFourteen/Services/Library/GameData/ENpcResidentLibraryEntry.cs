@@ -22,7 +22,7 @@ using global::Dalamud.Plugin.Services;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
-
+using StudioFourteen.Interface;
 using ENpcBase = StudioFourteen.Services.Library.GameData.Sheets.ENpcBase;
 
 public class ENpcResidentLibraryEntry : ExcelLibraryEntry
@@ -35,9 +35,9 @@ public class ENpcResidentLibraryEntry : ExcelLibraryEntry
 		this.Npc = npc;
 	}
 
-	public override string? Name => this.Npc.Singular.GetString();
+	public override string? DisplayName => this.Npc.Singular.GetString();
 
-	public override object? Icon
+	public override Texture? Icon
 	{
 		get
 		{

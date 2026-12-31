@@ -13,9 +13,14 @@
 
 	<Template Name="LibraryInspectorItem">
 		<Button Height="64">
-			<Stack>
-				<TextBlock Text="$Identifier"/>
-			</Stack>
+			<Grid Columns="64,*">
+				<TextureImage Texture="$Icon" Width="48" Height="48" Margin="3"/>
+
+				<Grid Rows="*,*">
+					<TextBlock Text="$DisplayName"/>
+					<TextBlock Text="$SubTitle"/>
+				</Grid>
+			</Grid>
 		</Button>
 	</Template>
 

@@ -17,10 +17,11 @@ namespace StudioFourteen.Services.Library.GameData.Library;
 
 using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
+using StudioFourteen.Interface;
 
 public class OrnamentLibraryEntry(SourceBase source, Ornament ornament)
 	: ExcelLibraryEntry(source, ornament.RowId)
 {
-	public override string? Name => ornament.Singular.GetString();
-	public override object? Icon => new TextureIconReference(ornament.Icon);
+	public override string? DisplayName => ornament.Singular.GetString();
+	public override Texture? Icon => new TextureIconReference(ornament.Icon);
 }

@@ -52,7 +52,7 @@ public class RaceLibraryEntry : ExcelLibraryEntry
 		}
 	}
 
-	public override string? Name => this.Race.Feminine.GetString() ?? this.Race.Masculine.GetString();
+	public override string? DisplayName => this.Race.Feminine.GetString() ?? this.Race.Masculine.GetString();
 
 	public List<TribeLibraryEntry> Tribes { get; init; }
 	public List<Genders> Genders { get; init; }

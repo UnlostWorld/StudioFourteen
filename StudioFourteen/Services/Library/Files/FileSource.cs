@@ -47,7 +47,7 @@ public class FileSource : SourceBase
 		this.Directory = new(path);
 	}
 
-	public override string Name => this.name;
+	public override string DisplayName => this.name;
 
 	public override void Dispose()
 	{
@@ -111,7 +111,7 @@ public class FileEntry : LibraryEntryBase
 
 	public FileTypeInfoBase TypeInfo { get; init; }
 
-	public override string Name => Path.GetFileNameWithoutExtension(this.fileInfo.Name);
+	public override string DisplayName => Path.GetFileNameWithoutExtension(this.fileInfo.Name);
 	public override string? SubTitle => this.fileInfo.DirectoryName;
 
 	/*public override object? Icon
@@ -169,6 +169,6 @@ public class DirectoryEntry : GroupEntryBase
 		this.directory = directory;
 	}
 
-	public override string Name => this.directory.Name;
+	public override string DisplayName => this.directory.Name;
 	protected override string GetInternalId() => this.directory.FullName;
 }

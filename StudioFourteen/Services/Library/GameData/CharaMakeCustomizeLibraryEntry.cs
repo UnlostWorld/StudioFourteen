@@ -19,6 +19,7 @@ using global::Dalamud.Game.ClientState.Objects.Enums;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
+using StudioFourteen.Interface;
 using System;
 using System.Threading.Tasks;
 
@@ -49,10 +50,10 @@ public class CharaMakeCustomizeLibraryEntry : LibraryEntryBase
 	}
 
 	public override string? SubTitle => $"#{this.MakeCustomize.Value.FeatureID}";
-	public override object? Icon => new TextureIconReference(this.MakeCustomize.Value.Icon);
+	public override Texture? Icon => new TextureIconReference(this.MakeCustomize.Value.Icon);
 	public override IComparable DefaultSortValue => this.MakeCustomize.Value.FeatureID;
 
-	public override string? Name
+	public override string? DisplayName
 	{
 		get
 		{
@@ -89,7 +90,7 @@ public abstract class CharaMakeCustomizeLibrarySource : SourceBase
 
 public class HairLibrarySource : CharaMakeCustomizeLibrarySource
 {
-	public override string? Name => "Hair";
+	public override string? DisplayName => "Hair";
 
 	protected override string GetInternalId() => $"Hair";
 
@@ -119,7 +120,7 @@ public class HairLibrarySource : CharaMakeCustomizeLibrarySource
 
 public class FacePaintLibrarySource : CharaMakeCustomizeLibrarySource
 {
-	public override string? Name => "Face Paint";
+	public override string? DisplayName => "Face Paint";
 
 	protected override string GetInternalId() => $"FacePaint";
 

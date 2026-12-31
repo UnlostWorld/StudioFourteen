@@ -18,6 +18,7 @@ namespace StudioFourteen.Services.Library.GameData.Library;
 using System.Threading.Tasks;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using Lumina.Excel.Sheets;
+using StudioFourteen.Interface;
 
 public class MountLibraryEntry : ExcelLibraryEntry
 {
@@ -29,8 +30,8 @@ public class MountLibraryEntry : ExcelLibraryEntry
 		this.Mount = mount;
 	}
 
-	public override string? Name => this.Mount.Singular.ToString();
-	public override object? Icon => new TextureIconReference(this.Mount.Icon);
+	public override string? DisplayName => this.Mount.Singular.ToString();
+	public override Texture? Icon => new TextureIconReference(this.Mount.Icon);
 	public override bool IsValid => base.IsValid && this.Mount.ModelChara.RowId != 0;
 
 	/*public async Task Apply(Character character, UpdateSource source)

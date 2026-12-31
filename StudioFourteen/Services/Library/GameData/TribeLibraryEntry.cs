@@ -39,7 +39,7 @@ public class TribeLibraryEntry : ExcelLibraryEntry
 		}
 	}
 
-	public override string? Name => this.Tribe.Feminine.GetString() ?? this.Tribe.Masculine.GetString();
+	public override string? DisplayName => this.Tribe.Feminine.GetString() ?? this.Tribe.Masculine.GetString();
 
 	public List<ModelTypes> ModelTypes { get; init; }
 }

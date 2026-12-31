@@ -17,13 +17,14 @@ namespace StudioFourteen.Services.Library.GameData.Library;
 
 using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
+using StudioFourteen.Interface;
 
 public class WeatherLibraryEntry(SourceBase source, Weather weather)
 	: ExcelLibraryEntry(source, weather.RowId)
 {
 	public Weather Excel => weather;
 
-	public override string? Name => weather.Name.GetString();
+	public override string? DisplayName => weather.Name.GetString();
 	public string? Description => null;
-	public override object? Icon => new TextureIconReference(weather.Icon);
+	public override Texture? Icon => new TextureIconReference(weather.Icon);
 }

@@ -19,6 +19,6 @@ internal class LibraryRoot()
 	: GroupEntryBase(null)
 {
 	////public override object? Icon => XamlResources.Find("ICON_Library_Root");
-	public override string Name => "Library";
+	public override string DisplayName => "Library";
 	protected override string GetInternalId() => "Root";
 }
