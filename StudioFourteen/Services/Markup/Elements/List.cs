@@ -104,7 +104,7 @@ public partial class List : Stack
 		}
 	}
 
-	protected override void ProcessInput(InputContext context)
+	public override void ProcessInput(InputContext context)
 	{
 		base.ProcessInput(context);
 

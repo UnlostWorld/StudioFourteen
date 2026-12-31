@@ -15,35 +15,20 @@
 
 namespace StudioFourteen.Services.Markup.Controls;
 
-using CommunityToolkit.Mvvm.ComponentModel;
-using StudioFourteen.Services.Markup.Input;
-
 public partial class Button : ControlBase
 {
 	public Callback? Clicked { get; set; }
 
-	[ObservableProperty] public partial bool IsMouseDown { get; private set; }
-
 	protected override string? DefaultTemplate => "Button";
-
-	protected override void ProcessInput(InputContext context)
-	{
-		base.ProcessInput(context);
-		this.IsMouseDown = this.IsMouseOver && context.MouseLeft;
-	}
 
 	protected virtual void OnClicked()
 	{
 		this.Clicked?.Invoke(this);
 	}
 
-	partial void OnIsMouseDownChanged(bool value)
+	protected override void OnMouseClick()
 	{
-		this.SetState("MouseDown", value);
-
-		if (value)
-		{
-			this.OnClicked();
-		}
+		base.OnMouseClick();
+		this.OnClicked();
 	}
 }

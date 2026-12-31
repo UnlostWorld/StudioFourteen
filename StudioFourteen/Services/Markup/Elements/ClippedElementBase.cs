@@ -18,7 +18,7 @@ namespace StudioFourteen.Services.Markup;
 using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-public abstract partial class ClippedElementBase : DrawnElementBase
+public abstract partial class ClippedElementBase : InputElementBase
 {
 	[ObservableProperty] public partial bool ClipToBounds { get; set; } = false;
 

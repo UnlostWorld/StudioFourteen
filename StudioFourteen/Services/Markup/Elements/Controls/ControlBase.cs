@@ -15,43 +15,59 @@
 
 namespace StudioFourteen.Services.Markup.Controls;
 
-using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
-using global::Dalamud.Bindings.ImGui;
 using StudioFourteen.Services.Markup.Input;
 
 public abstract partial class ControlBase : ContentElement
 {
-	[ObservableProperty] public partial bool IsMouseOver { get; private set; }
+	[ObservableProperty] public partial bool IsMouseDown { get; private set; }
 	[ObservableProperty] public partial bool IsEnabled { get; set; } = true;
 
-	protected override void ProcessInput(InputContext context)
+	public override void ProcessInput(InputContext context)
 	{
-		base.ProcessInput(context);
-
 		if (!this.IsEnabled)
 			return;
 
-		this.IsMouseOver = context.MousePosition.X > this.LayoutPosition.X
-			&& context.MousePosition.X < this.LayoutPosition.X + this.LayoutSize.X
-			&& context.MousePosition.Y > this.LayoutPosition.Y
-			&& context.MousePosition.Y < this.LayoutPosition.Y + this.LayoutSize.Y;
+		base.ProcessInput(context);
+
+		if (this.IsMouseOver)
+		{
+			this.IsMouseDown = context.MouseLeft;
+		}
 	}
 
-	partial void OnIsMouseOverChanged(bool value)
+	protected override void OnMouseOver(bool isMouseOver)
 	{
-		this.SetState("MouseOver", value);
+		base.OnMouseOver(isMouseOver);
+		this.SetState("MouseOver", isMouseOver);
 
-		// Flip the Click Through flag when the mouse enters interactive elements
-		// on overlay windows.
-		if (this.Host != null && this.Root?.IsOverlayWindow == true)
+		if (!isMouseOver && this.IsMouseDown)
 		{
-			this.Host.IsClickthrough = !value;
+			this.IsMouseDown = false;
 		}
+	}
+
+	protected virtual void OnMouseDown(bool isMouseDown)
+	{
+		this.SetState("MouseDown", isMouseDown);
+
+		if (this.IsMouseOver && !isMouseDown)
+		{
+			this.OnMouseClick();
+		}
+	}
+
+	protected virtual void OnMouseClick()
+	{
 	}
 
 	partial void OnIsEnabledChanged(bool value)
 	{
 		this.SetState("Disabled", !value);
+	}
+
+	partial void OnIsMouseDownChanged(bool value)
+	{
+		this.OnMouseDown(value);
 	}
 }

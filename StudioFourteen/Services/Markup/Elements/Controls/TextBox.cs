@@ -28,7 +28,6 @@ using ImGui = global::Dalamud.Bindings.ImGui.ImGui;
 
 public partial class TextBox : ControlBase
 {
-	[ObservableProperty] public partial bool IsMouseDown { get; private set; }
 	[ObservableProperty] public partial bool IsFocused { get; private set; }
 	[ObservableProperty] public partial string Text { get; set; }
 	[ObservableProperty] public partial string Hint { get; set; }
@@ -76,19 +75,6 @@ public partial class TextBox : ControlBase
 		}
 
 		this.Text = text;
-	}
-
-	protected override void ProcessInput(InputContext context)
-	{
-		base.ProcessInput(context);
-
-		if (!this.IsEnabled)
-			return;
-
-		if (this.IsMouseOver)
-		{
-			this.IsMouseDown = context.MouseLeft;
-		}
 	}
 
 	protected override void OnApplyTemplate(Template template)

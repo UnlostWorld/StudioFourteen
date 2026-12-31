@@ -21,7 +21,7 @@ using System.Xml;
 using global::Dalamud.Bindings.ImGui;
 using global::Dalamud.Interface.Windowing;
 using StudioFourteen.Services.Content;
-
+using StudioFourteen.Services.Markup.Input;
 using DalamudImGuiWindow = global::Dalamud.Interface.Windowing.Window;
 
 public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
@@ -52,6 +52,16 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 			Vector2 position = ImGui.GetWindowPos();
 			Vector2 maxSize = ImGui.GetWindowSize();
 			this.Window.Layout(position, maxSize);
+
+			// Hack: lets just read the ImGui mouse data.
+			ImGuiIOPtr ptr = ImGui.GetIO();
+			InputContext inputContext = default;
+			inputContext.MouseLeft = ImGui.IsMouseDown(ImGuiMouseButton.Left);
+			inputContext.MouseMiddle = ImGui.IsMouseDown(ImGuiMouseButton.Middle);
+			inputContext.MouseRight = ImGui.IsMouseDown(ImGuiMouseButton.Right);
+			inputContext.MousePosition = ImGui.GetMousePos();
+			inputContext.MouseWheel = ptr.MouseWheel > 0 ? 1 : (ptr.MouseWheel < 0 ? -1 : 0);
+			this.Window.ProcessInput(inputContext);
 
 			DrawContext context = default;
 			context.Host = this;

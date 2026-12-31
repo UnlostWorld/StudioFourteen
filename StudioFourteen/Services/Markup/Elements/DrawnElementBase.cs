@@ -15,7 +15,6 @@
 
 namespace StudioFourteen.Services.Markup;
 
-using global::Dalamud.Bindings.ImGui;
 using StudioFourteen.Services.Markup.Input;
 
 public class DrawnElementBase : LayoutElementBase
@@ -27,16 +26,6 @@ public class DrawnElementBase : LayoutElementBase
 	{
 		this.Host = context.Host;
 		this.Root = context.Root;
-
-		// Hack: lets just read the ImGui mouse data.
-		ImGuiIOPtr ptr = ImGui.GetIO();
-		InputContext inputContext = default;
-		inputContext.MouseLeft = ImGui.IsMouseDown(ImGuiMouseButton.Left);
-		inputContext.MouseMiddle = ImGui.IsMouseDown(ImGuiMouseButton.Middle);
-		inputContext.MouseRight = ImGui.IsMouseDown(ImGuiMouseButton.Right);
-		inputContext.MousePosition = ImGui.GetMousePos();
-		inputContext.MouseWheel = ptr.MouseWheel > 0 ? 1 : (ptr.MouseWheel < 0 ? -1 : 0);
-		this.ProcessInput(inputContext);
 
 		if (this.Visibility != Visibilities.Visible)
 			return;
@@ -64,9 +53,5 @@ public class DrawnElementBase : LayoutElementBase
 				drawnChild.Draw(context);
 			}
 		}
-	}
-
-	protected virtual void ProcessInput(InputContext context)
-	{
 	}
 }
