@@ -6,9 +6,7 @@
 			<List
 				Items="$Entries"
 				ItemTemplate="LibraryInspectorItem"
-				Direction="Vertical"
-				ItemHeight="64"
-				Margin="0, 10"
+				Margin="0, 10,"
 				Spacing="6"/>
 		</Stack>
 	</Template>

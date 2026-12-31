@@ -15,7 +15,6 @@
 
 namespace StudioFourteen.Services.Markup;
 
-using System;
 using System.Numerics;
 
 public class Stack : UiElement
@@ -30,6 +29,13 @@ public class Stack : UiElement
 	public Directions Direction { get; set; } = Directions.Z;
 	public Margin Padding { get; set; }
 	public float Spacing { get; set; } = 0;
+	public bool ClipToBounds { get; set; } = false;
+
+	/// <summary>
+	/// Gets the size of the largest child in the latest layout pass.
+	/// </summary>
+	protected Vector2 LayoutChildMaxSize { get; private set; } = Vector2.Zero;
+	protected Vector2 ChildOffset { get; set; } = Vector2.Zero;
 
 	public override void Layout(Vector2 position, Vector2 maxSize)
 	{
@@ -42,9 +48,13 @@ public class Stack : UiElement
 			this.LayoutPosition.X + this.Padding.Left,
 			this.LayoutPosition.Y + this.Padding.Top);
 
+		childPosition += this.ChildOffset;
+
 		Vector2 childMaxSize = new(
 			this.LayoutSize.X - (this.Padding.Left + this.Padding.Right),
 			this.LayoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
+
+		this.LayoutChildMaxSize = Vector2.Zero;
 
 		if (this.Direction == Directions.Z)
 		{
@@ -53,6 +63,7 @@ public class Stack : UiElement
 				if (element is UiElement uiElement)
 				{
 					uiElement.Layout(childPosition, childMaxSize);
+					this.LayoutChildMaxSize = Vector2.Max(this.LayoutChildMaxSize, uiElement.LayoutSize);
 				}
 			}
 		}
@@ -66,6 +77,7 @@ public class Stack : UiElement
 				{
 					uiElement.VerticalAlignment = VerticalAlignments.Top;
 					uiElement.Layout(childPosition, childMaxSize);
+					this.LayoutChildMaxSize = Vector2.Max(this.LayoutChildMaxSize, uiElement.LayoutSize);
 
 					float offset = uiElement.Margin.Top + uiElement.LayoutSize.Y + uiElement.Margin.Bottom + this.Spacing;
 
@@ -91,6 +103,7 @@ public class Stack : UiElement
 				{
 					uiElement.HorizontalAlignment = HorizontalAlignments.Left;
 					uiElement.Layout(childPosition, childMaxSize);
+					this.LayoutChildMaxSize = Vector2.Max(this.LayoutChildMaxSize, uiElement.LayoutSize);
 
 					float offset = uiElement.Margin.Left + uiElement.LayoutSize.X + uiElement.Margin.Right + this.Spacing;
 
@@ -115,12 +128,24 @@ public class Stack : UiElement
 		if (this.Visibility != Visibilities.Visible)
 			return;
 
+		if (this.ClipToBounds)
+		{
+			context.DrawList.PushClipRect(
+				this.LayoutPosition,
+				this.LayoutPosition + this.LayoutSize);
+		}
+
 		foreach(ElementBase element in this.Children)
 		{
 			if (element is UiElement uiElement)
 			{
 				uiElement.Draw(context);
 			}
+		}
+
+		if (this.ClipToBounds)
+		{
+			context.DrawList.PopClipRect();
 		}
 	}
 }

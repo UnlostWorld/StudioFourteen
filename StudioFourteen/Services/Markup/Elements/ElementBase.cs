@@ -183,7 +183,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 	}
 
 	public T? GetAncestor<T>()
-		where T : ElementBase
+		where T : notnull
 	{
 		if (this is T tParent)
 			return tParent;
@@ -193,7 +193,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 			return this.Parent.GetAncestor<T>();
 		}
 
-		return null;
+		return default;
 	}
 
 	public T? GetResource<T>(string name)
@@ -286,6 +286,11 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		{
 			binding.Dispose();
 			binding.Attach();
+		}
+
+		foreach(ElementBase child in this.Children)
+		{
+			child.OnDataContextChanged(child.DataContext);
 		}
 	}
 }

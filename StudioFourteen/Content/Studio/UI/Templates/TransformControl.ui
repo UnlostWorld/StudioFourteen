@@ -1,5 +1,6 @@
 <Resources>
 	<Template Name="TransformControl">
+		<Setter Property="Height" Value="Shrink"/>
 		<Grid Columns="28,*">
 			<IconBlock Icon="Translate" Width="18" Height="18" Margin="3,6"/>
 			<Vector3Control Value="$Translation"/>

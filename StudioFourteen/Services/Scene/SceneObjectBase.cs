@@ -122,6 +122,8 @@ public abstract partial class SceneObjectBase : ObservableObject, IDisposable
 
 	partial void OnIsSelectedChanged(bool value)
 	{
+		Studio.Log.Information("???");
+
 		if (value)
 		{
 			Studio.Scene.Select(this);

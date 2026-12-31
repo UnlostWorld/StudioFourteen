@@ -80,7 +80,27 @@ public abstract class ContentElement : UiElement
 				this.LayoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
 
 			this.Content.Layout(childPosition, childMaxSize);
-			this.layoutSize = this.Content.LayoutSize;
+
+			if (this.Height.IsShrink)
+				this.layoutSize.Y = this.Content.LayoutSize.Y;
+
+			if (this.Width.IsShrink)
+				this.layoutSize.X = this.Content.LayoutSize.X;
+
+			// If we shrunk, re-layout children so that any alignments can update
+			// to the new boundaries.
+			if (this.Height.IsShrink || this.Width.IsShrink)
+			{
+				childPosition = new(
+					this.LayoutPosition.X + this.Padding.Left,
+					this.LayoutPosition.Y + this.Padding.Top);
+
+				childMaxSize = new(
+					this.LayoutSize.X - (this.Padding.Left + this.Padding.Right),
+					this.LayoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
+
+				this.Content.Layout(childPosition, childMaxSize);
+			}
 		}
 	}
 

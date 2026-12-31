@@ -21,33 +21,39 @@ using System.Reflection;
 
 public class ValueBinding : IDisposable
 {
-	private readonly string modelPropertyName;
 	private readonly ElementBase view;
 
 	public ValueBinding(Type type, string name, PropertyInfo targetProperty, ElementBase element)
 	{
-		this.modelPropertyName = name;
+		this.ModelPropertyName = name;
 		this.view = element;
 		this.ViewProperty = targetProperty;
-
-		this.view.PropertyChanged += this.OnViewPropertyChanged;
 	}
+
+	public bool IsAttached { get; private set; }
 
 	public PropertyInfo ViewProperty { get; init; }
 	public object? Model { get; private set; }
+	public string ModelPropertyName { get; init; }
 	public PropertyInfo? ModelProperty { get; private set; }
 
 	public void Attach()
 	{
+		if (this.IsAttached)
+			return;
+
+		this.view.PropertyChanged += this.OnViewPropertyChanged;
+
 		object? model = null;
 		PropertyInfo? property;
-		if (!this.FindModelProperty(this.view, this.modelPropertyName, out model, out property))
+		if (!this.FindModelProperty(this.view, this.ModelPropertyName, out model, out property))
 		{
-			Studio.Log.Warning($"Unable to locate model property: {this.modelPropertyName} on object: {model?.GetType()}");
+			return;
 		}
 
 		this.Model = model;
 		this.ModelProperty = property;
+		this.IsAttached = true;
 
 		if (this.Model is INotifyPropertyChanged notifyObject)
 			notifyObject.PropertyChanged += this.OnModelPropertyChanged;
@@ -57,6 +63,8 @@ public class ValueBinding : IDisposable
 
 	public void Dispose()
 	{
+		this.IsAttached = false;
+
 		if (this.Model is INotifyPropertyChanged notifyObject)
 			notifyObject.PropertyChanged -= this.OnModelPropertyChanged;
 
@@ -99,7 +107,7 @@ public class ValueBinding : IDisposable
 
 	private void OnModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
 	{
-		if (e.PropertyName != this.modelPropertyName)
+		if (e.PropertyName != this.ModelPropertyName)
 			return;
 
 		if (sender != this.Model)
@@ -120,7 +128,7 @@ public class ValueBinding : IDisposable
 		}
 		catch(Exception ex)
 		{
-			Studio.Log.Error(ex, $"Error pushing model value to view for binding: ${this.modelPropertyName} on object: {this.view}");
+			Studio.Log.Error(ex, $"Error pushing model value to view for binding: ${this.ModelPropertyName} on object: {this.view}");
 		}
 	}
 
@@ -141,7 +149,7 @@ public class ValueBinding : IDisposable
 		}
 		catch(Exception ex)
 		{
-			Studio.Log.Error(ex, $"Error pushing view value to model for binding: ${this.modelPropertyName} on object: {this.view}");
+			Studio.Log.Error(ex, $"Error pushing view value to model for binding: ${this.ModelPropertyName} on object: {this.view}");
 		}
 	}
 }

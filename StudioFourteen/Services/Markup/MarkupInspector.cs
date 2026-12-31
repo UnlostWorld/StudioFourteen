@@ -117,7 +117,12 @@ public class MarkupInspector : DalamudImGuiWindow
 	{
 		ImGui.Text($"{type.Name}");
 
-		PropertyInfo[] props = type.GetProperties(BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.Instance);
+		PropertyInfo[] props = type.GetProperties(
+			BindingFlags.DeclaredOnly
+			| BindingFlags.Public
+			| BindingFlags.NonPublic
+			| BindingFlags.Instance);
+
 		ImGui.BeginDisabled();
 		foreach(PropertyInfo prop in props)
 		{
@@ -133,7 +138,14 @@ public class MarkupInspector : DalamudImGuiWindow
 			ValueBinding? binding = element.GetBinding(prop);
 			if (binding != null)
 			{
-				ImGui.Text($"> {binding.Model?.GetType().Name}.{binding.ModelProperty?.Name}");
+				if (!binding.IsAttached)
+				{
+					ImGui.TextColored(0xFF0099FF, $"> {binding.ModelPropertyName}");
+				}
+				else
+				{
+					ImGui.Text($"> {binding.Model?.GetType().Name}.{binding.ModelProperty?.Name}");
+				}
 			}
 		}
 
