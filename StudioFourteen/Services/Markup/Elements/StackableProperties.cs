@@ -25,22 +25,31 @@ public class StackableProperties : ObservableObject
 {
 	private readonly Dictionary<string, PropertyStack> propertyStacks = new();
 
-	public void PushProperty(object owner, string property, string value)
+	public void PushProperty(object owner, string property, string value, bool defaultsOnly)
 	{
 		PropertyInfo? propertyInfo = this.GetType().GetProperty(property);
 		if (propertyInfo == null)
 			throw new Exception($"Unable to locate property: {property}");
 
-		if (!this.propertyStacks.ContainsKey(property))
+		this.PushProperty(owner, propertyInfo, value, defaultsOnly);
+	}
+
+	public void PushProperty(object owner, PropertyInfo property, string value, bool defaultsOnly)
+	{
+		if (!this.propertyStacks.ContainsKey(property.Name))
 		{
 			PropertyStack stack = new();
-			stack.DefaultValue = propertyInfo.GetValue(this);
-			this.propertyStacks.Add(property, stack);
+			stack.DefaultValue = property.GetValue(this);
+			this.propertyStacks.Add(property.Name, stack);
+		}
+		else if (defaultsOnly)
+		{
+			return;
 		}
 
-		object? targetValue = Studio.Markup.Parse(value, propertyInfo.PropertyType);
-		this.propertyStacks[property].Push(owner, targetValue);
-		propertyInfo.SetValue(this, targetValue);
+		object? targetValue = Studio.Markup.Parse(value, property.PropertyType);
+		this.propertyStacks[property.Name].Push(owner, targetValue);
+		property.SetValue(this, targetValue);
 	}
 
 	public void PopProperty(object owner, string property)

@@ -24,7 +24,7 @@ public class Setter : ElementBase
 	public string? Property { get; set; }
 	public string? Value { get; set; }
 
-	public void Apply(ElementBase element)
+	public void Apply(ElementBase element, bool defaultsOnly = false)
 	{
 		if (this.Value == null)
 			throw new Exception("Setter missing a value");
@@ -39,7 +39,7 @@ public class Setter : ElementBase
 		if (target == null)
 			throw new Exception("Failed to find target for setter");
 
-		target.PushProperty(this, this.Property, this.Value);
+		target.PushProperty(this, this.Property, this.Value, defaultsOnly);
 	}
 
 	public void Revert(ElementBase element)

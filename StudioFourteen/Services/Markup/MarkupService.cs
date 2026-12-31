@@ -73,6 +73,7 @@ public class MarkupService : IService
 		new MarginParser(),
 		new SizeListParser(),
 		new SizeParser(),
+		new StringParser(),
 		new UiElementParser(),
 	};
 

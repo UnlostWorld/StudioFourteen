@@ -60,15 +60,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 			}
 			else
 			{
-				if (targetType.IsAssignableTo(typeof(string)))
-				{
-					property.SetValue(this, stringValue);
-				}
-				else
-				{
-					object? value = Studio.Markup.Parse(stringValue, targetType);
-					property.SetValue(this, value);
-				}
+				this.PushProperty(this, property, stringValue, false);
 			}
 		}
 
@@ -275,7 +267,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		{
 			if (string.IsNullOrEmpty(setter.Condition))
 			{
-				setter.Apply(this);
+				setter.Apply(this, true);
 			}
 		}
 	}
