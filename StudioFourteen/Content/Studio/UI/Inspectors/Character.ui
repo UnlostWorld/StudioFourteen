@@ -1,7 +1,7 @@
 <Stack Direction="Vertical">
 	<TransformControl Value="$WorldTransform"/>
 
-	<Selector SelectedIndex="$InspectorTab">
+	<Selector SelectedIndex="$InspectorTab" Margin="0,12,0,12">
 		<IconBlock Icon="CharacterEquipment"/>
 		<IconBlock Icon="CharacterCustomize"/>
 		<IconBlock Icon="Skeleton"/>

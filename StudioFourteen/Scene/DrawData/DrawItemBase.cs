@@ -37,6 +37,9 @@ public abstract partial class DrawItemBase<TLibraryType> : ObservableObject
 		get => this.item;
 		set
 		{
+			if (this.item == value)
+				return;
+
 			this.item = value;
 			this.OnPropertyChanged(nameof(this.Item));
 			this.OnPropertyChanged(nameof(this.IsNone));

@@ -1,10 +1,133 @@
-<Stack Direction="Vertical">
+<Grid Columns="*,*" Rows="66,66,66,66,66">
+	<Resources>
+		<Template Name="EquipmentLink">
+			<Grid DataContext="$Item" Columns="54,*">
+				<TextureImage
+					Texture="$Icon"
+					Width="42"
+					Height="42"
+					Margin="6"/>
 
-	<TextBlock Text="Equipment"/>
-	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Head" PageTitle="Head Equipment"/>
-	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Body" PageTitle="Body Equipment"/>
-	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Hands" PageTitle="Hands Equipment"/>
-	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Legs" PageTitle="Legs Equipment"/>
-	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Feet" PageTitle="Feet Equipment"/>
+				<TextBlock
+					Text="$DisplayName"
+					Margin="0,0,6,0"
+					FontSize="14"/>
+			</Grid>
+		</Template>
 
-</Stack>
+		<Template Name="AccessoryLink">
+			<Grid DataContext="$Item" Columns="*,54">
+				<TextBlock
+					Text="$DisplayName"
+					Margin="6,0,0,0"
+					FontSize="14"/>
+				<TextureImage
+					Texture="$Icon"
+					Width="42"
+					Height="42"
+					Margin="6"/>
+			</Grid>
+		</Template>
+	</Resources>
+
+	<!-- Head -->
+	<InspectorLink
+		PagePath="UI/Inspectors/Character/EquipmentPage.ui"
+		DestinationDataContext="$Head"
+		PageTitle="Head Equipment"
+		Margin="0,0,1,1"
+		Height="64">
+		<ContentPresenter DataContext="$Head" Template="EquipmentLink"/>
+	</InspectorLink>
+
+	<!-- Ears -->
+	<InspectorLink
+		PagePath="UI/Inspectors/Character/EquipmentPage.ui"
+		DestinationDataContext="$Ears"
+		PageTitle="Ear Accessories"
+		Height="64"
+		Margin="1,0,0,1">
+		<ContentPresenter DataContext="$Ears" Template="AccessoryLink"/>
+	</InspectorLink>
+
+	<!-- Body -->
+	<InspectorLink
+		PagePath="UI/Inspectors/Character/EquipmentPage.ui"
+		DestinationDataContext="$Body"
+		PageTitle="Body Equipment"
+		Height="64"
+		Margin="0,1,1,1">
+		<ContentPresenter DataContext="$Body" Template="EquipmentLink"/>
+	</InspectorLink>
+
+	<!-- Neck -->
+	<InspectorLink
+		PagePath="UI/Inspectors/Character/EquipmentPage.ui"
+		DestinationDataContext="$Neck"
+		PageTitle="Neck Accessories"
+		Height="64"
+		Margin="1,1,0,1">
+		<ContentPresenter DataContext="$Neck" Template="AccessoryLink"/>
+	</InspectorLink>
+
+	<!-- Hands -->
+	<InspectorLink
+		PagePath="UI/Inspectors/Character/EquipmentPage.ui"
+		DestinationDataContext="$Hands"
+		PageTitle="Hands Equipment"
+		Height="64"
+		Margin="0,1,1,1">
+		<ContentPresenter DataContext="$Hands" Template="EquipmentLink"/>
+	</InspectorLink>
+
+	<!-- Wrists -->
+	<InspectorLink
+		PagePath="UI/Inspectors/Character/EquipmentPage.ui"
+		DestinationDataContext="$Wrists"
+		PageTitle="Hands Accessories"
+		Height="64"
+		Margin="1,1,0,1">
+		<ContentPresenter DataContext="$Wrists" Template="AccessoryLink"/>
+	</InspectorLink>
+
+	<!-- Legs -->
+	<InspectorLink
+		PagePath="UI/Inspectors/Character/EquipmentPage.ui"
+		DestinationDataContext="$Legs"
+		PageTitle="Legs Equipment"
+		Height="64"
+		Margin="0,1,1,1">
+		<ContentPresenter DataContext="$Legs" Template="EquipmentLink"/>
+	</InspectorLink>
+
+	<!-- RFinger -->
+	<InspectorLink
+		PagePath="UI/Inspectors/Character/EquipmentPage.ui"
+		DestinationDataContext="$RFinger"
+		PageTitle="Legs Accessories"
+		Height="64"
+		Margin="1,1,0,1">
+		<ContentPresenter DataContext="$RFinger" Template="AccessoryLink"/>
+	</InspectorLink>
+
+	<!-- Feet -->
+	<InspectorLink
+		PagePath="UI/Inspectors/Character/EquipmentPage.ui"
+		DestinationDataContext="$Feet"
+		PageTitle="Feet Equipment"
+		Height="64"
+		Margin="0,1,1,1">
+		<ContentPresenter DataContext="$Feet" Template="EquipmentLink"/>
+	</InspectorLink>
+
+	<!-- LFinger -->
+	<InspectorLink
+		PagePath="UI/Inspectors/Character/EquipmentPage.ui"
+		DestinationDataContext="$LFinger"
+		PageTitle="Feet Accessories"
+		Height="64"
+		Margin="1,1,0,1">
+		<ContentPresenter DataContext="$LFinger" Template="AccessoryLink"/>
+	</InspectorLink>
+
+</Grid>

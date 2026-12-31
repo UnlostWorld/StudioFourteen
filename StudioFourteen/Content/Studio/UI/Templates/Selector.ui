@@ -1,7 +1,7 @@
 <Resources>
 	<Template Name="Selector">
 		<Setter Property="Height" Value="32"/>
-		<Setter Property="Margin" Value="3"/>
+		<Setter Property="Margin" Value="0"/>
 		<Stack>
 			<Rectangle
 				Name="Shadow"

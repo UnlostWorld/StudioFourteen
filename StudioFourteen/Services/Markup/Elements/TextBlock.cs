@@ -17,6 +17,7 @@ namespace StudioFourteen.Services.Markup;
 
 using System.Numerics;
 using global::Dalamud.Bindings.ImGui;
+using SharpDX.Direct3D9;
 using StudioFourteen.Services.Rendering;
 
 public class TextBlock : UiElement
@@ -40,12 +41,24 @@ public class TextBlock : UiElement
 	public float FontSize { get; set; } = 16;
 	public FontWeights FontWeight { get; set; } = FontWeights.Normal;
 
+	protected ImFontPtr? Font
+	{
+		get
+		{
+			ImFontPtr? font = Studio.Interface.DefaultFont?.ImFont;
+			if (this.FontWeight == FontWeights.Bold)
+				font = Studio.Interface.BoldFont?.ImFont;
+
+			return font;
+		}
+	}
+
 	public override Vector2 GetDesiredSize(Vector2 layoutSize)
 	{
-		if (this.Text == null)
+		if (this.Text == null || this.Font == null)
 			return layoutSize;
 
-		return ImGui.CalcTextSize(this.Text, false, layoutSize.X) + new Vector2(6, 0);
+		return ImGui.CalcTextSizeA(this.Font.Value, this.FontSize, layoutSize.X, layoutSize.X, this.Text, out int remaining) + new Vector2(6, 0);
 	}
 
 	public override void Draw(DrawContext context)
@@ -55,15 +68,11 @@ public class TextBlock : UiElement
 		if (string.IsNullOrEmpty(this.Text))
 			return;
 
-		ImFontPtr? font = Studio.Interface.DefaultFont?.ImFont;
-		if (this.FontWeight == FontWeights.Bold)
-			font = Studio.Interface.BoldFont?.ImFont;
-
-		if (font == null)
+		if (this.Font == null)
 			return;
 
 		context.DrawList.AddText(
-			font.Value,
+			this.Font.Value,
 			this.FontSize,
 			this.LayoutPosition,
 			this.Foreground.ToImGuiColor(),

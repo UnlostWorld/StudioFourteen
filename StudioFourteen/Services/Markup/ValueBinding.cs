@@ -22,6 +22,7 @@ using System.Reflection;
 public class ValueBinding : IDisposable
 {
 	private readonly ElementBase view;
+	private bool blockReentry = false;
 
 	public ValueBinding(Type type, string name, PropertyInfo targetProperty, ElementBase element)
 	{
@@ -121,13 +122,15 @@ public class ValueBinding : IDisposable
 
 	private void PushModelToView()
 	{
-		if(this.ModelProperty == null || this.ViewProperty == null)
+		if(this.ModelProperty == null || this.ViewProperty == null || this.blockReentry)
 			return;
 
 		try
 		{
+			this.blockReentry = true;
 			object? value = this.ModelProperty.GetValue(this.Model);
 			this.ViewProperty.SetValue(this.view, value);
+			this.blockReentry = false;
 		}
 		catch(Exception ex)
 		{
@@ -137,7 +140,7 @@ public class ValueBinding : IDisposable
 
 	private void PushViewToModel()
 	{
-		if(this.ModelProperty == null || this.ViewProperty == null)
+		if(this.ModelProperty == null || this.ViewProperty == null || this.blockReentry)
 			return;
 
 		try
@@ -148,7 +151,9 @@ public class ValueBinding : IDisposable
 			if (oldValue == newValue)
 				return;
 
+			this.blockReentry = true;
 			this.ModelProperty.SetValue(this.Model, newValue);
+			this.blockReentry = false;
 		}
 		catch(Exception ex)
 		{

@@ -15,11 +15,6 @@
 
 namespace StudioFourteen.Services.Markup;
 
-using System;
-
-public class Template : ElementBase
+public partial class Template : ElementBase
 {
-	public override void Initialize()
-	{
-	}
 }

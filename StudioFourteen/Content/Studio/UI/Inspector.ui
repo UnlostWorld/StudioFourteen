@@ -4,7 +4,7 @@
 	ResizeMode="NoResize"
 	Padding="6"
 	Width="350"
-	Height="512"
+	Height="550"
 	Name="Inspector"
 	IsOverlayWindow="False">
 
