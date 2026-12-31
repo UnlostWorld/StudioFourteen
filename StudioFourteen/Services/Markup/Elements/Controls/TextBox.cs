@@ -46,18 +46,15 @@ public partial class TextBox : ControlBase
 		if (text == null)
 			text = string.Empty;
 
-		if (this.Root == null)
+		if (this.Root == null || this.innerPresenter == null)
 			return;
 
 		string hint = this.Hint;
 		int maxLength = 1024;
 
-		Margin padding = this.Padding;
-		if (this.innerPresenter != null)
-			padding = this.innerPresenter.Padding;
-
-		Vector2 pos = this.LayoutPosition - this.Root.LayoutPosition + padding.TL;
-		Vector2 size = this.layoutSize - padding.HV;
+		Margin padding = this.innerPresenter.Padding;
+		Vector2 pos = this.innerPresenter.LayoutPosition - this.Root.LayoutPosition + padding.TL;
+		Vector2 size = this.innerPresenter.LayoutSize - padding.HV;
 
 		ImGui.PushStyleColor(ImGuiCol.FrameBg, 0);
 

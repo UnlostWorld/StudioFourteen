@@ -37,6 +37,7 @@ public class MarkupService : IService
 		typeof(Controls.SelectorItem),
 		typeof(Controls.SelectorThumb),
 		typeof(Controls.SelectorTrack),
+		typeof(Controls.Stepper),
 		typeof(Controls.TextBox),
 		typeof(Controls.ToggleButton),
 		typeof(Controls.TransformControl),

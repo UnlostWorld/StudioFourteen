@@ -1,0 +1,69 @@
+<Resources>
+	<Template Name="StepperButton">
+		<Setter Condition="MouseOver" Target="Background" Property="Fill" Value="#333333FF"/>
+		<Setter Condition="MouseOver" Target="Background" Property="Stroke" Value="#888888FF"/>
+		<Setter Condition="MouseDown" Target="Background" Property="Fill" Value="#111111FF"/>
+
+		<Stack>
+			<Circle
+				Name="Background"
+				Margin="0,4"
+				Fill="#222222FF"
+				Stroke="#00000000"/>
+
+			<ContentPresenter
+				Name="CircleButtonContent"
+				Padding="4,3"
+				Margin="2"/>
+		</Stack>
+	</Template>
+
+	<Template Name="Stepper">
+		<Setter Property="MinWidth" Value="32"/>
+		<Setter Property="MinHeight" Value="32"/>
+		<Setter Property="Height" Value="32"/>
+
+		<Setter Condition="MouseOver" Target="Background" Property="Fill" Value="#151515FF"/>
+		<Setter Condition="MouseOver" Target="Background" Property="Stroke" Value="#888888FF"/>
+
+		<Setter Condition="MouseDown" Target="Background" Property="Fill" Value="#111111FF"/>
+
+		<Setter Condition="Focused" Target="Background" Property="Fill" Value="#111111FF"/>
+		<Setter Condition="Focused" Target="Background" Property="Stroke" Value="#888888FF"/>
+
+		<Setter Condition="Disabled" Target="Background" Property="Fill" Value="#222222FF"/>
+		<Setter Condition="Disabled" Target="Background" Property="Stroke" Value="#111111FF"/>
+		<Setter Condition="Disabled" Target="Shadow" Property="Stroke" Value="#00000000"/>
+
+		<Setter Condition="HasMarker" Target="Content" Property="Padding" Value="25, 4, 10, 4"/>
+
+		<Stack>
+			<Rectangle
+				Name="Shadow"
+				Stroke="#000000FF"
+				CornerRadius="16"/>
+
+			<Rectangle
+				Name="Background"
+				Margin="1"
+				Fill="#111111FF"
+				Stroke="#555555FF"
+				CornerRadius="16"/>
+
+			<Grid Columns="*,22,32">
+				<ContentPresenter
+					Name="Content"
+					Padding="10, 4, 10, 4"/>
+
+				<Button Template="StepperButton">
+					<IconBlock Icon="Decrease"/>
+				</Button>
+
+				<Button Template="StepperButton">
+					<IconBlock Icon="Increase"/>
+				</Button>
+			</Grid>
+
+		</Stack>
+	</Template>
+</Resources>

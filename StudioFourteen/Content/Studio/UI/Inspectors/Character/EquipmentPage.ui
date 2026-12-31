@@ -1,6 +1,8 @@
-<Stack Direction="Vertical">
-	<LibraryInspector Value="$Item"/>
+<Grid Rows="*, 32">
+	<LibraryInspector Value="$Item" Margin="0,0,0,6"/>
 
-	<!--<NumberBox Value="$Id"/>
-	<NumberBox Value="$Variant"/>-->
-</Stack>
+	<Grid Columns="*,*">
+		<Stepper Value="$Id" Name="IdInput"/>
+		<Stepper Value="$Variant" Name="VariantInput"/>
+	</Grid>
+</Grid>
