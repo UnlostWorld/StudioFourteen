@@ -23,16 +23,15 @@ using System.Numerics;
 using System.Xml;
 using CommunityToolkit.Mvvm.ComponentModel;
 using global::Dalamud.Bindings.ImGui;
+using StudioFourteen.Services.Tick;
 
 public partial class List : Stack
 {
 	private readonly List<ListItem> listItems = new();
 
-	private readonly float scrollDrag = 1.25f;
-	private readonly float scrollIntensity = 128;
-	private readonly float scrollMaxInertia = 128;
-	private readonly float scrollMaxPerFrame = 16;
-	private float scrollInertia = 0.0f;
+	private readonly float scrollStepHeight = 128;
+	private readonly float scrollCurve = 10;
+	private float desiredScrollPosition = 0;
 
 	public List()
 	{
@@ -79,6 +78,19 @@ public partial class List : Stack
 
 	public override void Layout(Vector2 position, Vector2 maxSize)
 	{
+		float delta = this.desiredScrollPosition - this.Scroll;
+		delta *= this.scrollCurve;
+		delta *= TickService.DeltaTime;
+
+		if (MathF.Abs(delta) > 0.001f)
+		{
+			this.Scroll += delta;
+		}
+		else
+		{
+			this.Scroll = this.desiredScrollPosition;
+		}
+
 		base.Layout(position, maxSize);
 
 		if (this.Items != null)
@@ -101,29 +113,19 @@ public partial class List : Stack
 			&& mousePos.Y > this.LayoutPosition.Y
 			&& mousePos.Y < this.LayoutPosition.Y + this.LayoutSize.Y)
 		{
-			// mouse is over
-			this.scrollInertia += ImGui.GetIO().MouseWheel * this.scrollIntensity;
-			this.scrollInertia = MathF.Min(this.scrollInertia, this.scrollMaxInertia);
-		}
-
-		if (MathF.Abs(this.scrollInertia) > 0)
-		{
-			this.scrollInertia = this.scrollInertia / this.scrollDrag;
-			float step = 0;
-
-			if (this.scrollInertia > 0)
+			int step = 0;
+			if (ImGui.GetIO().MouseWheel > 0)
 			{
-				step = MathF.Min(this.scrollInertia, this.scrollMaxPerFrame);
+				step = 1;
 			}
-			else
+			else if (ImGui.GetIO().MouseWheel < 0)
 			{
-				step = MathF.Max(this.scrollInertia, -this.scrollMaxPerFrame);
+				step = -1;
 			}
 
-			float newScroll = this.Scroll + step;
-			newScroll = MathF.Min(newScroll, 0);
-			newScroll = MathF.Max(newScroll, -(this.InternalHeight - this.ExternalHeight));
-			this.Scroll = newScroll;
+			this.desiredScrollPosition += step * this.scrollStepHeight;
+			this.desiredScrollPosition = MathF.Min(this.desiredScrollPosition, 0);
+			////this.desiredScrollPosition = MathF.Max(this.desiredScrollPosition, -(this.InternalHeight - this.ExternalHeight));
 		}
 	}
 

@@ -12,7 +12,10 @@
 	</Template>
 
 	<Template Name="LibraryInspectorItem">
-		<TextBlock Text="$Identifier"/>
+		<Stack Height="64">
+			<Rectangle />
+			<TextBlock Text="$Identifier"/>
+		</Stack>
 	</Template>
 
 </Resources>
