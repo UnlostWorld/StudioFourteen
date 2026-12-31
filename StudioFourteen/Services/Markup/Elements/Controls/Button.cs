@@ -29,11 +29,7 @@ public partial class Button : ControlBase
 	protected override void ProcessInput(InputContext context)
 	{
 		base.ProcessInput(context);
-
-		if (this.IsMouseOver)
-		{
-			this.IsMouseDown = context.MouseLeft;
-		}
+		this.IsMouseDown = this.IsMouseOver && context.MouseLeft;
 	}
 
 	protected virtual void OnClicked()
