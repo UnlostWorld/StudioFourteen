@@ -15,6 +15,7 @@
 
 namespace StudioFourteen.Services.Markup;
 
+using System;
 using System.Numerics;
 using System.Xml;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -32,8 +33,10 @@ public partial class Pages : UiElement
 	{
 		this.oldPageAnimation = this.CreateAnimation<FloatAnimation>(nameof(Pages.OldPageXOffset));
 		this.oldPageAnimation.Easing = new SineEaseInOut();
+		this.oldPageAnimation.AnimationComplete += this.OnAnimationComplete;
 		this.newPageAnimation = this.CreateAnimation<FloatAnimation>(nameof(Pages.NewPageXOffset));
 		this.newPageAnimation.Easing = new SineEaseInOut();
+		this.newPageAnimation.AnimationComplete += this.OnAnimationComplete;
 	}
 
 	[ObservableProperty] public partial int PageIndex { get; set; } = 0;
@@ -132,6 +135,7 @@ public partial class Pages : UiElement
 			this.oldPageAnimation.To = oldValue < newValue ? -width : width;
 					this.oldPageAnimation.Duration = this.AnimationDuration;
 			this.oldPageAnimation.Begin();
+			this.ClipToBounds = true;
 		}
 
 		if (this.newPage != null)
@@ -140,8 +144,14 @@ public partial class Pages : UiElement
 			this.newPageAnimation.To = 0;
 			this.newPageAnimation.Duration = this.AnimationDuration;
 			this.newPageAnimation.Begin();
+			this.ClipToBounds = true;
 
 			this.newPage.Visibility = Visibilities.Visible;
 		}
+	}
+
+	private void OnAnimationComplete(AnimationBase sender)
+	{
+		this.ClipToBounds = false;
 	}
 }

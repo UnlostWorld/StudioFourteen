@@ -39,7 +39,6 @@ public partial class LibraryInspector : ControlBase
 
 	[ObservableProperty] public partial LibraryEntryBase? Value { get; set; }
 	[ObservableProperty] public partial FastObservableCollection<LibraryEntryBase> Entries { get; set; } = new();
-	[ObservableProperty] public partial object? Header { get; set; }
 
 	protected override string? DefaultTemplate => "LibraryInspector";
 

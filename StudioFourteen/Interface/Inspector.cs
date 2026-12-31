@@ -16,9 +16,7 @@
 namespace StudioFourteen.Interface;
 
 using System.Reflection;
-using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using StudioFourteen.Services.Markup;
 using StudioFourteen.Services.Scene;
 using StudioFourteen.Services.Tick;
@@ -36,6 +34,7 @@ public partial class Inspector : Window
 	[ObservableProperty] public partial SceneObjectBase? Target { get; set; }
 	[ObservableProperty] public partial string? InspectorPath { get; private set; }
 	[ObservableProperty] public partial string? Page { get; set; } = "UI/Inspectors/EmptyPage.ui";
+	[ObservableProperty] public partial string? PageTitle { get; set; }
 	[ObservableProperty] public partial object? PageDataContext { get; set; }
 	[ObservableProperty] public partial int PageIndex { get; set; }
 
@@ -49,7 +48,7 @@ public partial class Inspector : Window
 		Studio.Scene.ObjectDeselected -= this.OnObjectDeselected;
 	}
 
-	public void OpenPage(string path, object? dataContext)
+	public void OpenPage(string path, object? dataContext, string? title)
 	{
 		if (this.Target == null)
 			return;
@@ -57,6 +56,7 @@ public partial class Inspector : Window
 		this.Page = path;
 		this.PageDataContext = dataContext;
 		this.PageIndex++;
+		this.PageTitle = title;
 		this.BackIcon = IconBlock.Icons.Back;
 	}
 
@@ -66,6 +66,7 @@ public partial class Inspector : Window
 		{
 			this.PageIndex--;
 			this.Page = null;
+			this.PageTitle = null;
 			this.BackIcon = IconBlock.Icons.Close;
 		}
 		else

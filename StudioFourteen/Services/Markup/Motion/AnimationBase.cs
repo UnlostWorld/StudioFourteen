@@ -20,6 +20,10 @@ using StudioFourteen.Services.Markup.Motion.Easing;
 
 public abstract class AnimationBase
 {
+	public delegate void AnimationEvent(AnimationBase sender);
+
+	public event AnimationEvent? AnimationComplete;
+
 	public PropertyInfo? TargetProperty { get; set; }
 	public ElementBase? TargetElement { get; set; }
 
@@ -57,6 +61,7 @@ public abstract class AnimationBase
 		{
 			this.IsComplete = true;
 			this.Time = this.Duration;
+			this.AnimationComplete?.Invoke(this);
 		}
 
 		float p = this.Progress;

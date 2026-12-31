@@ -22,21 +22,29 @@
 	</Resources>
 
 	<Stack Direction="Vertical" Name="Content Area">
-		<Grid Columns="35,*,35" Margin="5" Height="32">
+		<Grid Columns="32,*,35" Height="32">
 
 			<Button Name="BackButton" Clicked="ClosePage">
 				<IconBlock Icon="$BackIcon"/>
 			</Button>
 
-			<TextBlock
-				Name="TargetName"
-				DataContext="$Target"
-				Text="$Name"
-				Margin="5"
-				Width="*"
-				FontSize="18"
-				FontWeight="Bold"
-				HorizontalAlignment="Left"/>
+			<Stack Direction="Vertical">
+				<TextBlock
+					DataContext="$Target"
+					Text="$Name"
+					Margin="5,0,5,2"
+					Width="*"
+					FontSize="16"
+					FontWeight="Bold"
+					HorizontalAlignment="Left"/>
+
+				<TextBlock
+					Text="$PageTitle"
+					Margin="5,0,5,2"
+					Width="*"
+					FontSize="14"
+					HorizontalAlignment="Left"/>
+			</Stack>
 
 			<Image
 				Name="TargetPortrait"
@@ -45,7 +53,7 @@
 
 		</Grid>
 
-		<Pages PageIndex="$PageIndex">
+		<Pages PageIndex="$PageIndex" Margin="0,6,0,0">
 			<Include Source="$InspectorPath" DataContext="$Target"/>
 			<Include Source="$Page" DataContext="$PageDataContext"/>
 		</Pages>

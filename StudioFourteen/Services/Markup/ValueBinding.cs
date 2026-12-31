@@ -102,7 +102,10 @@ public class ValueBinding : IDisposable
 		if (e.PropertyName != this.ViewProperty.Name)
 			return;
 
-		this.PushViewToModel();
+		if (this.ModelProperty?.CanWrite == true)
+		{
+			this.PushViewToModel();
+		}
 	}
 
 	private void OnModelPropertyChanged(object? sender, PropertyChangedEventArgs e)

@@ -15,6 +15,6 @@
 
 namespace StudioFourteen.Services.Markup;
 
-public abstract partial class UiElement : LayoutElementBase
+public abstract partial class UiElement : ClippedElementBase
 {
 }

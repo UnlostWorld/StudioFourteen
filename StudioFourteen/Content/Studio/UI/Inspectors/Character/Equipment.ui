@@ -1,10 +1,10 @@
 <Stack Direction="Vertical">
 
 	<TextBlock Text="Equipment"/>
-	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Head"/>
-	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Body"/>
-	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Hands"/>
-	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Legs"/>
-	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Feet"/>
+	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Head" PageTitle="Head Equipment"/>
+	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Body" PageTitle="Body Equipment"/>
+	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Hands" PageTitle="Hands Equipment"/>
+	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Legs" PageTitle="Legs Equipment"/>
+	<InspectorLink PagePath="UI/Inspectors/Character/EquipmentPage.ui" DestinationDataContext="$Feet" PageTitle="Feet Equipment"/>
 
 </Stack>

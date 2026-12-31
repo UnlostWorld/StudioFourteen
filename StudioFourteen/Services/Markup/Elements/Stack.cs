@@ -29,7 +29,6 @@ public class Stack : UiElement
 	public Directions Direction { get; set; } = Directions.Z;
 	public Margin Padding { get; set; }
 	public float Spacing { get; set; } = 0;
-	public bool ClipToBounds { get; set; } = false;
 
 	/// <summary>
 	/// Gets the size of the largest child in the latest layout pass.
@@ -128,24 +127,12 @@ public class Stack : UiElement
 		if (this.Visibility != Visibilities.Visible)
 			return;
 
-		if (this.ClipToBounds)
-		{
-			context.DrawList.PushClipRect(
-				this.LayoutPosition,
-				this.LayoutPosition + this.LayoutSize);
-		}
-
 		foreach(ElementBase element in this.Children)
 		{
 			if (element is UiElement uiElement)
 			{
 				uiElement.Draw(context);
 			}
-		}
-
-		if (this.ClipToBounds)
-		{
-			context.DrawList.PopClipRect();
 		}
 	}
 }

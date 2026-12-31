@@ -1,14 +1,10 @@
 <Resources>
 	<Template Name="LibraryInspector">
-		<Stack Direction="Vertical">
-			<TextBlock Text="$Header" Height="32"/>
-
-			<List
-				Items="$Entries"
-				ItemTemplate="LibraryInspectorItem"
-				Margin="0, 10,"
-				Spacing="6"/>
-		</Stack>
+		<List
+			Items="$Entries"
+			ItemTemplate="LibraryInspectorItem"
+			Margin="0"
+			Spacing="6"/>
 	</Template>
 
 	<Template Name="LibraryInspectorItem">

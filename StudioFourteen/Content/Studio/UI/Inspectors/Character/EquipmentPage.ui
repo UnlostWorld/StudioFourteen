@@ -1,5 +1,4 @@
 <Stack Direction="Vertical">
-	<TextBlock Text="..."/>
 	<LibraryInspector Value="$Item"/>
 
 	<!--<NumberBox Value="$Id"/>

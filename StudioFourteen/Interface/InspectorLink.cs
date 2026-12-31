@@ -22,12 +22,13 @@ public partial class InspectorLink : Button
 {
 	[ObservableProperty] public partial string PagePath { get; set; }
 	[ObservableProperty] public partial object DestinationDataContext { get; set; }
+	[ObservableProperty] public partial string? PageTitle { get; set; }
 
 	protected override void OnClicked()
 	{
 		base.OnClicked();
 
 		Inspector? inspector = this.GetAncestor<Inspector>();
-		inspector?.OpenPage(this.PagePath, this.DestinationDataContext);
+		inspector?.OpenPage(this.PagePath, this.DestinationDataContext, this.PageTitle);
 	}
 }

@@ -23,4 +23,7 @@ public struct DrawContext
 	public ImDrawListPtr DrawList;
 	public MarkupWindowHost Host;
 	public Window Root;
+
+	public Vector2 ClipMin;
+	public Vector2 ClipMax;
 }
