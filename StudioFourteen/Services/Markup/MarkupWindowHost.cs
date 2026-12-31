@@ -57,7 +57,7 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 			context.Host = this;
 			context.DrawList = ImGui.GetWindowDrawList();
 			context.Root = this.Window;
-			this.Window.Draw(context);
+			this.Window.DrawClipped(context);
 		}
 		else if (this.markupException != null)
 		{
