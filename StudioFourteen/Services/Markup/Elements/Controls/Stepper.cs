@@ -40,7 +40,7 @@ public partial class Stepper : TextBox
 		{
 			string textValue = this.Text;
 			object val = new DataTable().Compute(textValue, null);
-			this.Value = Convert.ToInt32(this.Value);
+			this.Value = Convert.ToInt32(val);
 			this.ParseError = false;
 		}
 		catch(Exception)

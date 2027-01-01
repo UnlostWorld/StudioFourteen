@@ -2,7 +2,7 @@
 	<LibraryInspector Value="$Item" Margin="0,0,0,6"/>
 
 	<Grid Columns="*,*">
-		<Stepper Value="$Id" Name="IdInput"/>
-		<Stepper Value="$Variant" Name="VariantInput"/>
+		<Stepper Value="$Id" Name="IdInput" Margin="0,0,2,0"/>
+		<Stepper Value="$Variant" Name="VariantInput" Margin=" 2,0,0,0"/>
 	</Grid>
 </Grid>
