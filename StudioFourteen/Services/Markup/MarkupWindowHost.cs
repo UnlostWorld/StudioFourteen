@@ -38,6 +38,7 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 	}
 
 	public Window? Window { get; private set; }
+	public InputElementBase? ElementUnderMouse { get; private set; }
 
 	public void Dispose()
 	{
@@ -49,10 +50,12 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 	{
 		if (this.Window != null)
 		{
+			// Layout Pass
 			Vector2 position = ImGui.GetWindowPos();
 			Vector2 maxSize = ImGui.GetWindowSize();
 			this.Window.Layout(position, maxSize);
 
+			// Input Pass
 			// Hack: lets just read the ImGui mouse data.
 			ImGuiIOPtr ptr = ImGui.GetIO();
 			InputContext inputContext = default;
@@ -61,8 +64,21 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 			inputContext.MouseRight = ImGui.IsMouseDown(ImGuiMouseButton.Right);
 			inputContext.MousePosition = ImGui.GetMousePos();
 			inputContext.MouseWheel = ptr.MouseWheel > 0 ? 1 : (ptr.MouseWheel < 0 ? -1 : 0);
-			this.Window.ProcessInput(inputContext);
 
+			InputElementBase? hitElement = null;
+			this.Window.RayCast(inputContext.MousePosition, ref hitElement);
+			this.IsClickthrough = this.Window.IsOverlayWindow && hitElement == null;
+
+			if (hitElement != this.ElementUnderMouse)
+			{
+				this.ElementUnderMouse?.OnMouseExit();
+				this.ElementUnderMouse = hitElement;
+				this.ElementUnderMouse?.OnMouseEnter();
+			}
+
+			hitElement?.ProcessInput(inputContext);
+
+			// Draw Pass
 			DrawContext context = default;
 			context.Host = this;
 			context.DrawList = ImGui.GetWindowDrawList();

@@ -23,10 +23,10 @@ public abstract partial class ControlBase : ContentElement
 	[ObservableProperty] public partial bool IsMouseDown { get; private set; }
 	[ObservableProperty] public partial bool IsEnabled { get; set; } = true;
 
-	public override void ProcessInput(InputContext context)
+	public override bool ProcessInput(InputContext context)
 	{
 		if (!this.IsEnabled)
-			return;
+			return false;
 
 		base.ProcessInput(context);
 
@@ -34,14 +34,22 @@ public abstract partial class ControlBase : ContentElement
 		{
 			this.IsMouseDown = context.MouseLeft;
 		}
+
+		return true;
 	}
 
-	protected override void OnMouseOver(bool isMouseOver)
+	public override void OnMouseEnter()
 	{
-		base.OnMouseOver(isMouseOver);
-		this.SetState("MouseOver", isMouseOver);
+		base.OnMouseEnter();
+		this.SetState("MouseOver", true);
+	}
 
-		if (!isMouseOver && this.IsMouseDown)
+	public override void OnMouseExit()
+	{
+		base.OnMouseEnter();
+		this.SetState("MouseOver", false);
+
+		if (this.IsMouseDown)
 		{
 			this.IsMouseDown = false;
 		}

@@ -15,6 +15,7 @@
 
 namespace StudioFourteen.Services.Markup;
 
+using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using StudioFourteen.Services.Markup.Input;
 
@@ -22,43 +23,60 @@ public partial class InputElementBase : DrawnElementBase
 {
 	[ObservableProperty] public virtual partial bool IsMouseOver { get; private set; }
 
-	public virtual void ProcessInput(InputContext context)
+	public virtual void RayCast(Vector2 position, ref InputElementBase? hitElement)
 	{
-		// Check if the parent element also thinks the mouse is within its bounds
-		// we do this for the cases where elements are being clipped and exist outside of their bounds
-		bool isOverParent = true;
-		if (this.Parent is InputElementBase parentInput)
-		{
-			isOverParent = parentInput.IsMouseOver;
-		}
+		if (this.Visibility != Visibilities.Visible)
+			return;
 
-		this.IsMouseOver = isOverParent
-			&& context.MousePosition.X > this.LayoutPosition.X
-			&& context.MousePosition.X < this.LayoutPosition.X + this.LayoutSize.X
-			&& context.MousePosition.Y > this.LayoutPosition.Y
-			&& context.MousePosition.Y < this.LayoutPosition.Y + this.LayoutSize.Y;
+		bool hit = position.X > this.LayoutPosition.X
+			&& position.X < this.LayoutPosition.X + this.LayoutSize.X
+			&& position.Y > this.LayoutPosition.Y
+			&& position.Y < this.LayoutPosition.Y + this.LayoutSize.Y;
+
+		if (!hit)
+			return;
+
+		hitElement = this;
 
 		foreach(ElementBase child in this.Children)
 		{
 			if (child is InputElementBase inputChild)
 			{
-				inputChild.ProcessInput(context);
+				inputChild.RayCast(position, ref hitElement);
 			}
 		}
 	}
 
-	protected virtual void OnMouseOver(bool isMouseOver)
+	public virtual bool ProcessInput(InputContext context)
 	{
-		// Flip the Click Through flag when the mouse enters interactive elements
-		// on overlay windows.
-		if (this.Host != null && this.Root?.IsOverlayWindow == true)
+		if (this.Parent is InputElementBase parentInput)
 		{
-			this.Host.IsClickthrough = !isMouseOver;
+			if (parentInput.ProcessInput(context))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	public virtual void OnMouseEnter()
+	{
+		this.IsMouseOver = true;
+
+		if (this.Parent is InputElementBase parentInput)
+		{
+			parentInput.OnMouseEnter();
 		}
 	}
 
-	partial void OnIsMouseOverChanged(bool value)
+	public virtual void OnMouseExit()
 	{
-		this.OnMouseOver(value);
+		this.IsMouseOver = false;
+
+		if (this.Parent is InputElementBase parentInput)
+		{
+			parentInput.OnMouseExit();
+		}
 	}
 }

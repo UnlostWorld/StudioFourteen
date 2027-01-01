@@ -104,19 +104,15 @@ public partial class List : Stack
 		}
 	}
 
-	public override void ProcessInput(InputContext context)
+	public override bool ProcessInput(InputContext context)
 	{
 		base.ProcessInput(context);
 
-		if (context.MousePosition.X > this.LayoutPosition.X
-			&& context.MousePosition.X < this.LayoutPosition.X + this.LayoutSize.X
-			&& context.MousePosition.Y > this.LayoutPosition.Y
-			&& context.MousePosition.Y < this.LayoutPosition.Y + this.LayoutSize.Y)
-		{
-			this.desiredScrollPosition += context.MouseWheel * this.scrollStepHeight;
-			this.desiredScrollPosition = MathF.Min(this.desiredScrollPosition, 0);
-			////this.desiredScrollPosition = MathF.Max(this.desiredScrollPosition, -(this.InternalHeight - this.ExternalHeight));
-		}
+		this.desiredScrollPosition += context.MouseWheel * this.scrollStepHeight;
+		this.desiredScrollPosition = MathF.Min(this.desiredScrollPosition, 0);
+		////this.desiredScrollPosition = MathF.Max(this.desiredScrollPosition, -(this.InternalHeight - this.ExternalHeight));
+
+		return true;
 	}
 
 	partial void OnItemsChanged(IList? oldValue, IList? newValue)
