@@ -55,11 +55,11 @@
 					Name="Content"
 					Padding="10, 4, 10, 4"/>
 
-				<Button Template="StepperButton">
+				<Button Template="StepperButton" Clicked="Decrease">
 					<IconBlock Icon="Decrease"/>
 				</Button>
 
-				<Button Template="StepperButton">
+				<Button Template="StepperButton" Clicked="Increase">
 					<IconBlock Icon="Increase"/>
 				</Button>
 			</Grid>

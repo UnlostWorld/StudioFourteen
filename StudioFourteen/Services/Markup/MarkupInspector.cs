@@ -146,6 +146,30 @@ public class MarkupInspector : DalamudImGuiWindow
 				{
 					ImGui.Text($"> {binding.Model?.GetType().Name}.{binding.ModelProperty?.Name}");
 				}
+
+				if (binding.ModelProperty != null)
+				{
+					Type modelPropertyType = binding.ModelProperty.PropertyType;
+					Type viewPropertyType = binding.ViewProperty.PropertyType;
+
+					if (modelPropertyType != viewPropertyType)
+					{
+						if (!modelPropertyType.IsAssignableTo(viewPropertyType)
+							|| !viewPropertyType.IsAssignableTo(modelPropertyType))
+						{
+							ImGui.SameLine();
+
+							if (binding.Converter != null)
+							{
+								ImGui.Text($"    [{binding.Converter}]");
+							}
+							else
+							{
+								ImGui.TextColored(0xFF0099FF, $"    [{modelPropertyType.Name} -> {viewPropertyType.Name}]");
+							}
+						}
+					}
+				}
 			}
 		}
 

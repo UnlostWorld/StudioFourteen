@@ -18,6 +18,7 @@ namespace StudioFourteen.Services.Markup;
 using System;
 using System.ComponentModel;
 using System.Reflection;
+using StudioFourteen.Services.Markup.ValueConverters;
 
 public class ValueBinding : IDisposable
 {
@@ -37,6 +38,7 @@ public class ValueBinding : IDisposable
 	public object? Model { get; private set; }
 	public string ModelPropertyName { get; init; }
 	public PropertyInfo? ModelProperty { get; private set; }
+	public ValueConverter? Converter { get; private set; }
 
 	public void Attach()
 	{
@@ -58,6 +60,24 @@ public class ValueBinding : IDisposable
 
 		if (this.Model is INotifyPropertyChanged notifyObject)
 			notifyObject.PropertyChanged += this.OnModelPropertyChanged;
+
+		if (this.ModelProperty == null)
+			return;
+
+		Type modelPropertyType = this.ModelProperty.PropertyType;
+		Type viewPropertyType = this.ViewProperty.PropertyType;
+
+		if (modelPropertyType != viewPropertyType
+
+			// Early out for object type bindings, which obviously cannot convert both ways.
+			&& modelPropertyType != typeof(object))
+		{
+			if (!modelPropertyType.IsAssignableTo(viewPropertyType)
+				|| !viewPropertyType.IsAssignableTo(modelPropertyType))
+			{
+				this.Converter = Studio.Markup.GetConverter(modelPropertyType, viewPropertyType);
+			}
+		}
 
 		this.PushModelToView();
 	}
@@ -129,6 +149,10 @@ public class ValueBinding : IDisposable
 		{
 			this.blockReentry = true;
 			object? value = this.ModelProperty.GetValue(this.Model);
+
+			if (this.Converter != null)
+				value = this.Converter.Convert(value, this.ViewProperty.PropertyType);
+
 			this.ViewProperty.SetValue(this.view, value);
 			this.blockReentry = false;
 		}
@@ -152,6 +176,10 @@ public class ValueBinding : IDisposable
 				return;
 
 			this.blockReentry = true;
+
+			if (this.Converter != null)
+				newValue = this.Converter.Convert(newValue, this.ModelProperty.PropertyType);
+
 			this.ModelProperty.SetValue(this.Model, newValue);
 			this.blockReentry = false;
 		}

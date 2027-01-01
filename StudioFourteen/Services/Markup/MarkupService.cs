@@ -20,6 +20,7 @@ using System.Collections.Generic;
 using System.Xml;
 using StudioFourteen.Interface;
 using StudioFourteen.Interface.Library;
+using StudioFourteen.Services.Markup.ValueConverters;
 using StudioFourteen.Services.Markup.ValueParsers;
 
 public class MarkupService : IService
@@ -77,6 +78,13 @@ public class MarkupService : IService
 		new SizeParser(),
 		new StringParser(),
 		new UiElementParser(),
+	};
+
+	private readonly List<ValueConverter> valueConverters = new()
+	{
+		new IntToByteConverter(),
+		new IntToShortConverter(),
+		new IntToUShortConverter(),
 	};
 
 	private readonly Dictionary<Type, ParserBase?> parserLookup = new();
@@ -140,6 +148,19 @@ public class MarkupService : IService
 	public void Dispose()
 	{
 		Studio.Tick.Add(Tick.TickChannels.Ui, this.OnUiTick);
+	}
+
+	public ValueConverter? GetConverter(Type from, Type to)
+	{
+		foreach(ValueConverter converter in this.valueConverters)
+		{
+			if (converter.CanConvert(from, to))
+			{
+				return converter;
+			}
+		}
+
+		return null;
 	}
 
 	private void OnUiTick()

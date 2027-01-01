@@ -28,13 +28,7 @@ public abstract partial class ControlBase : ContentElement
 		if (!this.IsEnabled)
 			return false;
 
-		base.ProcessInput(context);
-
-		if (this.IsMouseOver)
-		{
-			this.IsMouseDown = context.MouseLeft;
-		}
-
+		this.IsMouseDown = context.MouseLeft;
 		return true;
 	}
 
@@ -46,7 +40,7 @@ public abstract partial class ControlBase : ContentElement
 
 	public override void OnMouseExit()
 	{
-		base.OnMouseEnter();
+		base.OnMouseExit();
 		this.SetState("MouseOver", false);
 
 		if (this.IsMouseDown)

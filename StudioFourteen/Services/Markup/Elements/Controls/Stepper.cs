@@ -49,6 +49,16 @@ public partial class Stepper : TextBox
 		}
 	}
 
+	public void Increase()
+	{
+		this.Value++;
+	}
+
+	public void Decrease()
+	{
+		this.Value--;
+	}
+
 	partial void OnMarkerChanged(Color value)
 	{
 		this.SetState("HasMarker", value.A > 0);
