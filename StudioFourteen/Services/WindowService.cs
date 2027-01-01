@@ -109,7 +109,7 @@ public partial class WindowService : IService
 		{
 			switch (message)
 			{
-				case WindowMessages.WM_MOUSEMOVE: return mouseDevice.ShouldConsumeMouse();
+				case WindowMessages.WM_MOUSEMOVE: return false;
 				case WindowMessages.WM_LBUTTONDOWN: return mouseDevice.HandleMouseButton(MouseButtons.Left, true);
 				case WindowMessages.WM_LBUTTONUP: return mouseDevice.HandleMouseButton(MouseButtons.Left, false);
 				case WindowMessages.WM_RBUTTONDOWN: return mouseDevice.HandleMouseButton(MouseButtons.Right, true);

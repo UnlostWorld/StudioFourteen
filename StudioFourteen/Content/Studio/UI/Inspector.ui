@@ -1,12 +1,9 @@
 <Inspector
-	Title="Inspector"
-	CanClose="false"
 	ResizeMode="NoResize"
 	Padding="6"
 	Width="350"
 	Height="550"
-	Name="Inspector"
-	IsOverlayWindow="False">
+	Name="Inspector">
 
 	<Resources>
 		<Resources Source="UI/Templates/Button.ui"/>

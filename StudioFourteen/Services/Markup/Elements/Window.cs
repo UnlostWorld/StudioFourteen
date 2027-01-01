@@ -15,7 +15,9 @@
 
 namespace StudioFourteen.Services.Markup;
 
-public class Window : ContentElement
+using CommunityToolkit.Mvvm.ComponentModel;
+
+public partial class Window : ContentElement
 {
 	public enum ResizeModes
 	{
@@ -24,11 +26,9 @@ public class Window : ContentElement
 		FitToContent,
 	}
 
-	public string? Title { get; set; }
-	public bool CanClose { get; set; } = true;
-	public ResizeModes ResizeMode { get; set; } = ResizeModes.Default;
-
-	public bool IsOverlayWindow { get; set; }
+	[ObservableProperty] public partial ResizeModes ResizeMode { get; set; } = ResizeModes.Default;
+	[ObservableProperty] public partial bool IsOverlayWindow { get; set; }
+	[ObservableProperty] public partial bool IsForeground { get; set; }
 
 	protected override string? DefaultTemplate => this.IsOverlayWindow ? null : "Window";
 
@@ -40,5 +40,11 @@ public class Window : ContentElement
 	public void Hide()
 	{
 		this.Host?.IsOpen = false;
+	}
+
+	partial void OnIsForegroundChanged(bool value)
+	{
+		this.SetState("Foreground", value);
+		this.SetState("Background", !value);
 	}
 }

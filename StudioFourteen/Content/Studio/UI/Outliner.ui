@@ -1,6 +1,4 @@
 <Outliner
-	Title="Outliner"
-	CanClose="false"
 	ResizeMode="NoResize"
 	Padding="6"
 	Width="350"

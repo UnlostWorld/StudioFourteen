@@ -19,6 +19,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Numerics;
+using global::Dalamud.Bindings.ImGui;
 using FFXIVClientStructs.FFXIV.Client.System.Input;
 using global::Dalamud.Game.Addon.Events;
 using Windows.Win32;
@@ -302,11 +303,13 @@ public class MouseDevice : InputDeviceBase
 		if (Studio.IsDisposed || !Studio.IsInitialized)
 			return false;
 
-		// If the mouse is over an element of the Studio UI
+		// If ImGui wants the mouse, it can have it.
+		if (ImGui.GetIO().WantCaptureMouse)
+			return false;
+
+		// If studio UI wants the mouse, we can have it.
 		if (Studio.Interface.WindowUnderMouse != null)
-		{
 			return true;
-		}
 
 		// If the user has disabled the overlay system globally,
 		// never capture mouse inputs.

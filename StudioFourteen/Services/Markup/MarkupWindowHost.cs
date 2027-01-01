@@ -62,6 +62,8 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 	{
 		if (this.Window != null)
 		{
+			this.Window.IsForeground = ImGui.IsWindowFocused();
+
 			this.DoLayout();
 			this.DoInput();
 			this.DoDraw();
@@ -100,8 +102,8 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		this.Flags |= ImGuiWindowFlags.NoMove;
 		this.Flags |= ImGuiWindowFlags.NoScrollbar;
 		this.Flags |= ImGuiWindowFlags.NoScrollWithMouse;
-		this.AllowClickthrough = this.Window.IsOverlayWindow;
-		this.IsClickthrough = this.Window.IsOverlayWindow;
+		this.AllowClickthrough = true;
+		this.IsClickthrough = true;
 		this.AllowBackgroundBlur = false;
 
 		if (this.Window.ResizeMode != Window.ResizeModes.Default)
@@ -167,33 +169,38 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 	{
 		InputElementBase? hitElement = null;
 
-		if (Studio.Input.Mouse != null)
+		if (!ImGui.GetIO().WantCaptureMouse && Studio.Input.Mouse != null)
 		{
 			Vector2 imViewport = ImGui.GetMainViewport().Size;
 			Vector2 mousePos = Studio.Input.Mouse.GetPosition();
 			mousePos *= imViewport;
 
 			this.Window?.RayCast(mousePos, ref hitElement);
-			this.IsClickthrough = this.Window?.IsOverlayWindow == true && hitElement == null;
-
-			if (hitElement != this.ElementUnderMouse)
-			{
-				this.ElementUnderMouse?.OnMouseExit();
-				this.ElementUnderMouse = hitElement;
-				this.ElementUnderMouse?.OnMouseEnter();
-			}
 		}
 
-		if (this.primaryClickListener.Changed)
-			this.ElementUnderMouse?.ProcessInput(new InputActionEvent(this.primaryClickListener));
+		if (hitElement != this.ElementUnderMouse)
+		{
+			this.ElementUnderMouse?.OnMouseExit();
+			this.ElementUnderMouse = hitElement;
+			this.ElementUnderMouse?.OnMouseEnter();
+		}
 
-		if (this.secondaryClickListener.Changed)
-			this.ElementUnderMouse?.ProcessInput(new InputActionEvent(this.secondaryClickListener));
+		if (this.ElementUnderMouse != null)
+		{
+			if (this.primaryClickListener.Changed)
+			{
+				this.ElementUnderMouse.ProcessInput(new InputActionEvent(this.primaryClickListener));
+				ImGui.SetWindowFocus();
+			}
 
-		if (this.tertiaryClickListener.Changed)
-			this.ElementUnderMouse?.ProcessInput(new InputActionEvent(this.tertiaryClickListener));
+			if (this.secondaryClickListener.Changed)
+				this.ElementUnderMouse.ProcessInput(new InputActionEvent(this.secondaryClickListener));
 
-		if (this.scrollListener.Changed)
-			this.ElementUnderMouse?.ProcessInput(new ScrollEvent(this.scrollListener.Value));
+			if (this.tertiaryClickListener.Changed)
+				this.ElementUnderMouse.ProcessInput(new InputActionEvent(this.tertiaryClickListener));
+
+			if (this.scrollListener.Changed)
+				this.ElementUnderMouse.ProcessInput(new ScrollEvent(this.scrollListener.Value));
+		}
 	}
 }

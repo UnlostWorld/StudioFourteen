@@ -1,9 +1,26 @@
 <Resources>
 	<Template Name="Window">
+
+		<Setter Condition="Background" Target="Shadow" Property="Color" Value="#00000033"/>
+
 		<Stack Name="WindowContent">
-			<Rectangle Template="WindowShadowShape" />
-			<Rectangle Template="WindowBackgroundShape" />
-			<ContentPresenter Margin="10"/>
+			<Image
+				Name="Shadow"
+				Source="UI/WindowShadow.png"
+				NineSliceBorder="64"
+				Margin="-48, -32, -48, -64"
+				NoClipping="True"
+				Color="#00000066"/>
+
+			<Rectangle
+				Template="WindowShadowShape" />
+
+			<Rectangle
+				Name="BackgroundShape"
+				Template="WindowBackgroundShape" />
+
+			<ContentPresenter
+				Margin="10"/>
 		</Stack>
 	</Template>
 
@@ -16,6 +33,7 @@
 
 	<Template Name="WindowShadowShape">
 		<Setter Property="Stroke" Value="#000000FF"/>
-		<Setter Property="CornerRadius" Value="24"/>
+		<Setter Property="CornerRadius" Value="25"/>
 	</Template>
+
 </Resources>
