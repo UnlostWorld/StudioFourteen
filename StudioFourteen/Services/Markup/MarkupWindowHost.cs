@@ -64,6 +64,12 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		{
 			this.Window.IsForeground = ImGui.IsWindowFocused();
 
+			if (this.Window.IsOverlayWindow)
+			{
+				this.Position = Vector2.Zero;
+				this.Size = ImGui.GetMainViewport().Size;
+			}
+
 			this.DoLayout();
 			this.DoInput();
 			this.DoDraw();
