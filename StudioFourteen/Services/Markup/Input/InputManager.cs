@@ -44,9 +44,10 @@ public class InputManager
 	public void Process()
 	{
 		InputElementBase? hitElement = null;
+		MarkupWindowHost? hitHost = null;
 		Vector2 cursorPos = Vector2.Zero;
 
-		if (!ImGui.GetIO().WantCaptureMouse && Studio.Input.Mouse != null)
+		if (Studio.Input.Mouse != null)
 		{
 			Vector2 imViewport = ImGui.GetMainViewport().Size;
 			cursorPos = Studio.Input.Mouse.GetPosition();
@@ -56,11 +57,19 @@ public class InputManager
 			foreach(MarkupWindowHost host in Studio.Interface.Windows)
 			{
 				host.Window?.RayCast(cursorPos, ref hitElement);
+			}
 
-				if(hitElement != null)
-				{
-					this.WindowHostUnderCursor = host;
-				}
+			hitHost = hitElement?.Host;
+		}
+
+		// A bit of a hack, if the window we hit with our raycast does not have the
+		// ImGui hover flag, then some other ImGui window is probably in front of it.
+		if (hitHost != null)
+		{
+			if (!hitHost.IsClickthrough && !hitHost.IsHovered)
+			{
+				hitHost = null;
+				hitElement = null;
 			}
 		}
 
@@ -74,6 +83,11 @@ public class InputManager
 			this.ElementUnderCursor?.OnCursorEnter();
 		}
 
+		if (hitHost != this.WindowHostUnderCursor)
+		{
+			this.WindowHostUnderCursor = hitHost;
+		}
+
 		if (this.ElementUnderCursor != null)
 		{
 			if (this.lastMousePos != Vector2.Zero && cursorPos != Vector2.Zero)
@@ -81,14 +95,14 @@ public class InputManager
 				Vector2 delta = cursorPos - this.lastMousePos;
 				if (delta.Length() > 0.1f)
 				{
-					this.ProcessInputEvent(new MouseMoveEvent(delta));
+					this.ProcessInputEvent(new CursorMoveEvent(delta));
 				}
 			}
 
 			if (this.primaryClickListener.Changed)
 			{
 				this.ProcessInputEvent(new InputActionEvent(this.primaryClickListener));
-				ImGui.SetWindowFocus();
+				this.WindowHostUnderCursor?.TakeForeground();
 			}
 
 			if (this.secondaryClickListener.Changed)

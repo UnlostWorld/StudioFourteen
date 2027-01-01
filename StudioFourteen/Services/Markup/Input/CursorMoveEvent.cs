@@ -17,7 +17,7 @@ namespace StudioFourteen.Services.Markup.Input;
 
 using System.Numerics;
 
-public class MouseMoveEvent(Vector2 delta) : InputEvent
+public class CursorMoveEvent(Vector2 delta) : InputEvent
 {
 	public Vector2 Delta => delta;
 }

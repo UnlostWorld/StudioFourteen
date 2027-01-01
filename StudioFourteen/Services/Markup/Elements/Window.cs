@@ -19,6 +19,7 @@ using System;
 using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using StudioFourteen.Services.Markup.Controls;
+using StudioFourteen.Services.Markup.Input;
 
 public partial class Window : ContentElement
 {
@@ -32,7 +33,7 @@ public partial class Window : ContentElement
 	}
 
 	[ObservableProperty] public partial ResizeModes ResizeMode { get; set; } = ResizeModes.Default;
-	[ObservableProperty] public partial bool IsOverlayWindow { get; set; }
+	[ObservableProperty] public partial bool IsOverlayWindow { get; set; } = false;
 	[ObservableProperty] public partial bool IsForeground { get; set; }
 
 	protected override string? DefaultTemplate => this.IsOverlayWindow ? null : "Window";

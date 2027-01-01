@@ -26,7 +26,7 @@ public class Thumb : ControlBase
 
 	public override bool ProcessInput(InputEvent evt)
 	{
-		if (this.IsPressed && evt is MouseMoveEvent mouseMoveEvent)
+		if (this.IsPressed && evt is CursorMoveEvent mouseMoveEvent)
 		{
 			this.Drag?.Invoke(mouseMoveEvent.Delta);
 			return true;

@@ -18,12 +18,9 @@ namespace StudioFourteen.Services.Markup;
 using System;
 using System.Numerics;
 using System.Xml;
-using global::Dalamud.Interface.Utility;
 using global::Dalamud.Bindings.ImGui;
 using global::Dalamud.Interface.Windowing;
 using StudioFourteen.Services.Content;
-using StudioFourteen.Services.Input;
-using StudioFourteen.Services.Markup.Input;
 
 using DalamudImGuiWindow = global::Dalamud.Interface.Windowing.Window;
 
@@ -101,8 +98,8 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		this.Flags |= ImGuiWindowFlags.NoMove;
 		this.Flags |= ImGuiWindowFlags.NoScrollbar;
 		this.Flags |= ImGuiWindowFlags.NoScrollWithMouse;
-		this.AllowClickthrough = true;
-		this.IsClickthrough = true;
+		this.AllowClickthrough = this.Window.IsOverlayWindow;
+		this.IsClickthrough = this.Window.IsOverlayWindow;
 		this.AllowBackgroundBlur = false;
 
 		if (this.Window.ResizeMode != Window.ResizeModes.Default)
@@ -141,6 +138,12 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		}
 
 		this.IsOpen = true;
+	}
+
+	public void TakeForeground()
+	{
+		this.BringToFront();
+		this.RequestFocus = true;
 	}
 
 	private void DoLayout()

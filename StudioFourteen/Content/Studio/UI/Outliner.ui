@@ -3,6 +3,7 @@
 	Padding="6"
 	Width="350"
 	Height="1024"
+	Name="Outliner"
 	IsOverlayWindow="True">
 
 	<Resources>
