@@ -16,20 +16,37 @@
 namespace StudioFourteen.Services.Markup.Controls;
 
 using CommunityToolkit.Mvvm.ComponentModel;
+using StudioFourteen.Services.Input;
 using StudioFourteen.Services.Markup.Input;
 
 public abstract partial class ControlBase : ContentElement
 {
-	[ObservableProperty] public partial bool IsMouseDown { get; private set; }
+	[ObservableProperty] public partial bool IsPressed { get; private set; }
 	[ObservableProperty] public partial bool IsEnabled { get; set; } = true;
 
-	public override bool ProcessInput(InputContext context)
+	public override bool ProcessInput(InputEvent evt)
 	{
-		if (!this.IsEnabled)
-			return false;
+		if (evt is InputActionEvent buttonEvent)
+		{
+			if (buttonEvent.Action == InputActions.UI_PrimaryClick)
+			{
+				if (buttonEvent.State == InputStates.Activated)
+				{
+					this.IsPressed = true;
+				}
+				else if (buttonEvent.State == InputStates.Deactivated)
+				{
+					if (this.IsPressed)
+						this.OnPrimaryClick();
 
-		this.IsMouseDown = context.MouseLeft;
-		return true;
+					this.IsPressed = false;
+				}
+			}
+
+			return true;
+		}
+
+		return base.ProcessInput(evt);
 	}
 
 	public override void OnMouseEnter()
@@ -43,23 +60,13 @@ public abstract partial class ControlBase : ContentElement
 		base.OnMouseExit();
 		this.SetState("MouseOver", false);
 
-		if (this.IsMouseDown)
+		if (this.IsPressed)
 		{
-			this.IsMouseDown = false;
+			this.IsPressed = false;
 		}
 	}
 
-	protected virtual void OnMouseDown(bool isMouseDown)
-	{
-		this.SetState("MouseDown", isMouseDown);
-
-		if (this.IsMouseOver && !isMouseDown)
-		{
-			this.OnMouseClick();
-		}
-	}
-
-	protected virtual void OnMouseClick()
+	protected virtual void OnPrimaryClick()
 	{
 	}
 
@@ -68,8 +75,8 @@ public abstract partial class ControlBase : ContentElement
 		this.SetState("Disabled", !value);
 	}
 
-	partial void OnIsMouseDownChanged(bool value)
+	partial void OnIsPressedChanged(bool value)
 	{
-		this.OnMouseDown(value);
+		this.SetState("Pressed", value);
 	}
 }

@@ -26,9 +26,9 @@ public partial class Button : ControlBase
 		this.Clicked?.Invoke(this);
 	}
 
-	protected override void OnMouseClick()
+	protected override void OnPrimaryClick()
 	{
-		base.OnMouseClick();
+		base.OnPrimaryClick();
 		this.OnClicked();
 	}
 }

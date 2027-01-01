@@ -21,11 +21,18 @@ using System.Xml;
 using global::Dalamud.Bindings.ImGui;
 using global::Dalamud.Interface.Windowing;
 using StudioFourteen.Services.Content;
+using StudioFourteen.Services.Input;
 using StudioFourteen.Services.Markup.Input;
+
 using DalamudImGuiWindow = global::Dalamud.Interface.Windowing.Window;
 
 public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 {
+	private readonly Input0DListener primaryClickListener = new(InputActions.UI_PrimaryClick);
+	private readonly Input0DListener secondaryClickListener = new(InputActions.UI_SecondaryClick);
+	private readonly Input0DListener tertiaryClickListener = new(InputActions.UI_TertiaryClick);
+	private readonly Input1DListener scrollListener = new(InputActions.UI_ScrollUp, InputActions.UI_ScrollDown);
+
 	private readonly XmlContentReference contentReference;
 	private Exception? markupException;
 
@@ -35,6 +42,11 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		this.contentReference = new(path);
 		this.contentReference.Reloaded += this.ReloadMarkup;
 		this.ReloadMarkup();
+
+		this.primaryClickListener.Enable();
+		this.secondaryClickListener.Enable();
+		this.tertiaryClickListener.Enable();
+		this.scrollListener.Enable();
 	}
 
 	public Window? Window { get; private set; }
@@ -50,42 +62,9 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 	{
 		if (this.Window != null)
 		{
-			// Layout Pass
-			Vector2 position = ImGui.GetWindowPos();
-			Vector2 maxSize = ImGui.GetWindowSize();
-			this.Window.Layout(position, maxSize);
-
-			// Input Pass
-			// Hack: lets just read the ImGui mouse data.
-			ImGuiIOPtr ptr = ImGui.GetIO();
-			InputContext inputContext = default;
-			inputContext.MouseLeft = ImGui.IsMouseDown(ImGuiMouseButton.Left);
-			inputContext.MouseMiddle = ImGui.IsMouseDown(ImGuiMouseButton.Middle);
-			inputContext.MouseRight = ImGui.IsMouseDown(ImGuiMouseButton.Right);
-			inputContext.MousePosition = ImGui.GetMousePos();
-			inputContext.MouseWheel = ptr.MouseWheel > 0 ? 1 : (ptr.MouseWheel < 0 ? -1 : 0);
-
-			InputElementBase? hitElement = null;
-			this.Window.RayCast(inputContext.MousePosition, ref hitElement);
-			this.IsClickthrough = this.Window.IsOverlayWindow && hitElement == null;
-
-			if (hitElement != this.ElementUnderMouse)
-			{
-				this.ElementUnderMouse?.OnMouseExit();
-				this.ElementUnderMouse = hitElement;
-				this.ElementUnderMouse?.OnMouseEnter();
-			}
-
-			hitElement?.ProcessInput(inputContext);
-
-			// Draw Pass
-			DrawContext context = default;
-			context.Host = this;
-			context.DrawList = ImGui.GetWindowDrawList();
-			context.Root = this.Window;
-			context.ClipMin = Vector2.Zero;
-			context.ClipMax = new(float.MaxValue, float.MaxValue);
-			this.Window.Draw(context);
+			this.DoLayout();
+			this.DoInput();
+			this.DoDraw();
 		}
 		else if (this.markupException != null)
 		{
@@ -161,5 +140,60 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		}
 
 		this.IsOpen = true;
+	}
+
+	private void DoLayout()
+	{
+		Vector2 position = ImGui.GetWindowPos();
+		Vector2 maxSize = ImGui.GetWindowSize();
+		this.Window?.Layout(position, maxSize);
+	}
+
+	private void DoDraw()
+	{
+		if (this.Window == null)
+			return;
+
+		DrawContext context = default;
+		context.Host = this;
+		context.DrawList = ImGui.GetWindowDrawList();
+		context.Root = this.Window;
+		context.ClipMin = Vector2.Zero;
+		context.ClipMax = new(float.MaxValue, float.MaxValue);
+		this.Window.Draw(context);
+	}
+
+	private void DoInput()
+	{
+		InputElementBase? hitElement = null;
+
+		if (Studio.Input.Mouse != null)
+		{
+			Vector2 imViewport = ImGui.GetMainViewport().Size;
+			Vector2 mousePos = Studio.Input.Mouse.GetPosition();
+			mousePos *= imViewport;
+
+			this.Window?.RayCast(mousePos, ref hitElement);
+			this.IsClickthrough = this.Window?.IsOverlayWindow == true && hitElement == null;
+
+			if (hitElement != this.ElementUnderMouse)
+			{
+				this.ElementUnderMouse?.OnMouseExit();
+				this.ElementUnderMouse = hitElement;
+				this.ElementUnderMouse?.OnMouseEnter();
+			}
+		}
+
+		if (this.primaryClickListener.Changed)
+			this.ElementUnderMouse?.ProcessInput(new InputActionEvent(this.primaryClickListener));
+
+		if (this.secondaryClickListener.Changed)
+			this.ElementUnderMouse?.ProcessInput(new InputActionEvent(this.secondaryClickListener));
+
+		if (this.tertiaryClickListener.Changed)
+			this.ElementUnderMouse?.ProcessInput(new InputActionEvent(this.tertiaryClickListener));
+
+		if (this.scrollListener.Changed)
+			this.ElementUnderMouse?.ProcessInput(new ScrollEvent(this.scrollListener.Value));
 	}
 }

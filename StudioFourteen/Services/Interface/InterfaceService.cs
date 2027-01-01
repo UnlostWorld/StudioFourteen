@@ -50,6 +50,22 @@ public class InterfaceService : IService
 	public ILockedImFont? DefaultFont => this.defaultFont?.Available == true ? this.defaultFont?.Lock() : null;
 	public ILockedImFont? BoldFont => this.boldFont?.Available == true ? this.boldFont?.Lock() : null;
 
+	public MarkupWindowHost? WindowUnderMouse
+	{
+		get
+		{
+			foreach(MarkupWindowHost host in this.Windows)
+			{
+				if (host.ElementUnderMouse != null)
+				{
+					return host;
+				}
+			}
+
+			return null;
+		}
+	}
+
 	public void Open()
 	{
 		try

@@ -27,7 +27,6 @@ public abstract class ValueConverterBase<TFrom, TTo> : ValueConverter
 {
 	public sealed override bool CanConvert(Type fromType, Type toType)
 	{
-		Studio.Log.Information($"Can convert? {fromType} {toType}");
 		return (fromType == typeof(TFrom) && toType == typeof(TTo))
 			|| (fromType == typeof(TTo) && toType == typeof(TFrom));
 	}

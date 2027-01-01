@@ -18,12 +18,12 @@ namespace StudioFourteen.Services.Input;
 using System.Numerics;
 
 public class Input3DListener(
-	InputAction xPos,
-	InputAction xNeg,
-	InputAction yPos,
-	InputAction yNeg,
-	InputAction zPos,
-	InputAction zNeg,
+	InputActions xPos,
+	InputActions xNeg,
+	InputActions yPos,
+	InputActions yNeg,
+	InputActions zPos,
+	InputActions zNeg,
 	string? name = null)
 	 : Input2DListener(xPos, xNeg, yPos, yNeg, name)
 {

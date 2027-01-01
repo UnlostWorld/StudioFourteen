@@ -61,7 +61,7 @@ public partial class TextBox : ControlBase
 		{
 			ImGuiInputTextFlags flags = ImGuiInputTextFlags.None;
 
-			if(this.IsMouseDown && !this.IsFocused)
+			if(this.IsPressed && !this.IsFocused)
 				ImGui.SetKeyboardFocusHere();
 
 			ImGui.SetCursorPos(pos);

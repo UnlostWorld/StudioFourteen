@@ -302,6 +302,12 @@ public class MouseDevice : InputDeviceBase
 		if (Studio.IsDisposed || !Studio.IsInitialized)
 			return false;
 
+		// If the mouse is over an element of the Studio UI
+		if (Studio.Interface.WindowUnderMouse != null)
+		{
+			return true;
+		}
+
 		// If the user has disabled the overlay system globally,
 		// never capture mouse inputs.
 		////if (!Studio.Settings.Current.AllowMouseCapture)

@@ -21,7 +21,7 @@ using System.Collections.Generic;
 
 public class Bind
 {
-	public InputAction Action { get; set; }
+	public InputActions Action { get; set; }
 	public string? PrimaryAxis { get; set; }
 	public List<string> ModifierAxes { get; set; } = new();
 

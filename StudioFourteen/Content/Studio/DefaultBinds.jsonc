@@ -6,7 +6,7 @@
 	"UI_SecondaryClick": [
 		"Mouse:Right"
 	],
-	"UI_MiddleClick": [
+	"UI_TertiaryClick": [
 		"Mouse:Middle"
 	],
 	"UI_ScrollUp": [

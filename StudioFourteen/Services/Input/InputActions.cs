@@ -17,12 +17,12 @@ namespace StudioFourteen.Services.Input;
 
 // NOTE: these are in priority order, with elements at the top
 // taking precedence over elements at the bottom.
-public enum InputAction
+public enum InputActions
 {
 	Focus_Game,
 	UI_PrimaryClick,
 	UI_SecondaryClick,
-	UI_MiddleClick,
+	UI_TertiaryClick,
 	UI_ScrollDown,
 	UI_ScrollUp,
 

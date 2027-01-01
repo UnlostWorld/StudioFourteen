@@ -47,11 +47,11 @@ public partial class InputElementBase : DrawnElementBase
 		}
 	}
 
-	public virtual bool ProcessInput(InputContext context)
+	public virtual bool ProcessInput(InputEvent evt)
 	{
 		if (this.Parent is InputElementBase parentInput)
 		{
-			if (parentInput.ProcessInput(context))
+			if (parentInput.ProcessInput(evt))
 			{
 				return true;
 			}

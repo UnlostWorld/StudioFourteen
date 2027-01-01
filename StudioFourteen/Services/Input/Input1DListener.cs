@@ -15,12 +15,13 @@
 
 namespace StudioFourteen.Services.Input;
 
-public class Input1DListener(InputAction pos, InputAction neg, string? name = null)
+public class Input1DListener(InputActions pos, InputActions neg, string? name = null)
 {
 	public Input0DListener Positive = new(pos, name);
 	public Input0DListener Negative = new(neg, name);
 
 	public float Value => this.Positive.Value - this.Negative.Value;
+	public bool Changed => this.Positive.Changed || this.Negative.Changed;
 
 	public void Enable()
 	{

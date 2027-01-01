@@ -15,17 +15,16 @@
 
 namespace StudioFourteen.Services.Input;
 
-using Serilog;
 using System;
 
 public class Input0DListener
 {
-	private readonly InputAction keyBindEvent;
+	public readonly InputActions Action;
 	private float lastValue = 0;
 
-	public Input0DListener(InputAction evt, string? name = null)
+	public Input0DListener(InputActions action, string? name = null)
 	{
-		this.keyBindEvent = evt;
+		this.Action = action;
 		this.Name = name;
 	}
 
@@ -34,9 +33,11 @@ public class Input0DListener
 	public Action? Deactivate { get; set; }
 	public string? Name { get; init; }
 
+	public bool Changed => this.lastValue != this.Value;
+
 	public void Enable()
 	{
-		Studio.Input.AddListener(this.keyBindEvent, this);
+		Studio.Input.AddListener(this.Action, this);
 	}
 
 	public void Disable()
@@ -44,7 +45,7 @@ public class Input0DListener
 		if (Studio.IsDisposed)
 			return;
 
-		Studio.Input.RemoveListener(this.keyBindEvent, this);
+		Studio.Input.RemoveListener(this.Action, this);
 	}
 
 	public void SetValue(float newValue)
@@ -65,7 +66,7 @@ public class Input0DListener
 		}
 		catch (Exception ex)
 		{
-			Studio.Log.Error(ex, $"Error invoking key bind callback for event {this.keyBindEvent}");
+			Studio.Log.Error(ex, $"Error invoking key bind callback for event {this.Action}");
 		}
 	}
 

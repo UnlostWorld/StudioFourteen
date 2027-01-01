@@ -15,14 +15,6 @@
 
 namespace StudioFourteen.Services.Markup.Input;
 
-using System.Numerics;
-
-// TODO: Integrate this with the studio input service MouseDevice via bindings.
-public struct InputContext
+public class InputEvent
 {
-	public Vector2 MousePosition;
-	public int MouseWheel;
-	public bool MouseLeft;
-	public bool MouseMiddle;
-	public bool MouseRight;
 }

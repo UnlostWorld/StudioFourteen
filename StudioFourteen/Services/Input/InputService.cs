@@ -34,9 +34,9 @@ public enum InputStates
 
 public class InputService : IService
 {
-	private readonly JsonContentReference<Dictionary<InputAction, List<Bind>>> defaultBinds = new("DefaultBinds.jsonc");
+	private readonly JsonContentReference<Dictionary<InputActions, List<Bind>>> defaultBinds = new("DefaultBinds.jsonc");
 
-	private readonly Dictionary<InputAction, List<Input0DListener>> listeners = new();
+	private readonly Dictionary<InputActions, List<Input0DListener>> listeners = new();
 	private readonly List<InputDeviceBase> inputDevices = new();
 	private readonly Dictionary<string, InputAxis> axisLookup = new();
 	private readonly List<Bind> binds = new();
@@ -51,8 +51,8 @@ public class InputService : IService
 		this.AddDevice(new MouseDevice());
 		this.AddDevice(new GamepadDevice());
 
-		Dictionary<InputAction, List<Bind>> defaultBinds = this.defaultBinds.Get();
-		foreach ((InputAction action, List<Bind> binds) in defaultBinds)
+		Dictionary<InputActions, List<Bind>> defaultBinds = this.defaultBinds.Get();
+		foreach ((InputActions action, List<Bind> binds) in defaultBinds)
 		{
 			foreach (Bind bind in binds)
 			{
@@ -145,7 +145,7 @@ public class InputService : IService
 		return null;
 	}
 
-	public bool HasListener(InputAction evt)
+	public bool HasListener(InputActions evt)
 	{
 		lock (this.listeners)
 		{
@@ -156,7 +156,7 @@ public class InputService : IService
 		}
 	}
 
-	public void AddListener(InputAction evt, Input0DListener listener)
+	public void AddListener(InputActions evt, Input0DListener listener)
 	{
 		lock (this.listeners)
 		{
@@ -167,7 +167,7 @@ public class InputService : IService
 		}
 	}
 
-	public void RemoveListener(InputAction evt, Input0DListener listener)
+	public void RemoveListener(InputActions evt, Input0DListener listener)
 	{
 		lock (this.listeners)
 		{
@@ -219,7 +219,7 @@ public class InputService : IService
 			if (this.IsXivTextInputActive || this.IsStudioTextInputActive)
 				return;
 
-			Dictionary<InputAction, float> combinedValues = new();
+			Dictionary<InputActions, float> combinedValues = new();
 
 			foreach (Bind bind in this.binds)
 			{
@@ -233,7 +233,7 @@ public class InputService : IService
 				combinedValues[bind.Action] += bind.GetValue();
 			}
 
-			foreach ((InputAction action, float value) in combinedValues)
+			foreach ((InputActions action, float value) in combinedValues)
 			{
 				this.listeners.TryGetValue(action, out List<Input0DListener>? listeners);
 
