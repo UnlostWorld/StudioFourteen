@@ -17,4 +17,13 @@ namespace StudioFourteen.Services.Markup.Input;
 
 public class InputEvent
 {
+	public InputElementBase? OriginElement;
+
+	public void Capture(bool capture)
+	{
+		if (this.OriginElement != null)
+		{
+			Studio.Interface.Input.CaptureInput(this.OriginElement, capture);
+		}
+	}
 }

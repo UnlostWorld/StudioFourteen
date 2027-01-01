@@ -18,10 +18,9 @@ namespace StudioFourteen.Services.Interface;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Threading.Tasks;
-using global::Dalamud.Bindings.ImGui;
 using global::Dalamud.Interface.ManagedFontAtlas;
 using StudioFourteen.Services.Markup;
+using StudioFourteen.Services.Markup.Input;
 
 public class InterfaceService : IService
 {
@@ -45,26 +44,13 @@ public class InterfaceService : IService
 	}
 
 	public List<MarkupWindowHost> Windows { get; init; } = new();
+	public InputManager Input { get; init; } = new();
 
 	public ILockedImFont? IconFont => this.iconFont?.Available == true ? this.iconFont?.Lock() : null;
 	public ILockedImFont? DefaultFont => this.defaultFont?.Available == true ? this.defaultFont?.Lock() : null;
 	public ILockedImFont? BoldFont => this.boldFont?.Available == true ? this.boldFont?.Lock() : null;
 
-	public MarkupWindowHost? WindowUnderMouse
-	{
-		get
-		{
-			foreach(MarkupWindowHost host in this.Windows)
-			{
-				if (host.ElementUnderMouse != null)
-				{
-					return host;
-				}
-			}
-
-			return null;
-		}
-	}
+	public MarkupWindowHost? WindowUnderMouse => this.Input.WindowHostUnderCursor;
 
 	public void Open()
 	{
@@ -143,6 +129,7 @@ public class InterfaceService : IService
 		try
 		{
 			this.windowSystem.Draw();
+			this.Input.Process();
 		}
 		catch(Exception ex)
 		{

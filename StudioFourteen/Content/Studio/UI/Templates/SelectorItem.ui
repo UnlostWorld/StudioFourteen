@@ -1,6 +1,6 @@
 <Resources>
 	<Template Name="SelectorItem">
-		<Setter Condition="MouseOver" Target="Background" Property="Fill" Value="#333333FF"/>
+		<Setter Condition="Highlighted" Target="Background" Property="Fill" Value="#333333FF"/>
 
 		<Stack>
 			<Rectangle

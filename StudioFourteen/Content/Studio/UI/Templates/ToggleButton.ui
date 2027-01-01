@@ -1,7 +1,7 @@
 <Resources Name="button resources">
 	<Template Name="CircleToggleButton">
-		<Setter Condition="MouseOver" Target="Background" Property="Fill" Value="#333333FF"/>
-		<Setter Condition="MouseOver" Target="Background" Property="Stroke" Value="#888888FF"/>
+		<Setter Condition="Highlighted" Target="Background" Property="Fill" Value="#333333FF"/>
+		<Setter Condition="Highlighted" Target="Background" Property="Stroke" Value="#888888FF"/>
 		<Setter Condition="Pressed" Target="Background" Property="Fill" Value="#111111FF"/>
 
 		<Setter Condition="Disabled" Target="Background" Property="Fill" Value="#222222FF"/>

@@ -18,6 +18,7 @@ namespace StudioFourteen.Services.Markup;
 using System;
 using System.Numerics;
 using System.Xml;
+using global::Dalamud.Interface.Utility;
 using global::Dalamud.Bindings.ImGui;
 using global::Dalamud.Interface.Windowing;
 using StudioFourteen.Services.Content;
@@ -28,11 +29,6 @@ using DalamudImGuiWindow = global::Dalamud.Interface.Windowing.Window;
 
 public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 {
-	private readonly Input0DListener primaryClickListener = new(InputActions.UI_PrimaryClick);
-	private readonly Input0DListener secondaryClickListener = new(InputActions.UI_SecondaryClick);
-	private readonly Input0DListener tertiaryClickListener = new(InputActions.UI_TertiaryClick);
-	private readonly Input1DListener scrollListener = new(InputActions.UI_ScrollUp, InputActions.UI_ScrollDown);
-
 	private readonly XmlContentReference contentReference;
 	private Exception? markupException;
 
@@ -42,15 +38,9 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		this.contentReference = new(path);
 		this.contentReference.Reloaded += this.ReloadMarkup;
 		this.ReloadMarkup();
-
-		this.primaryClickListener.Enable();
-		this.secondaryClickListener.Enable();
-		this.tertiaryClickListener.Enable();
-		this.scrollListener.Enable();
 	}
 
 	public Window? Window { get; private set; }
-	public InputElementBase? ElementUnderMouse { get; private set; }
 
 	public void Dispose()
 	{
@@ -69,9 +59,12 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 				this.Position = Vector2.Zero;
 				this.Size = ImGui.GetMainViewport().Size;
 			}
+			else if (this.Position == null)
+			{
+				this.Position = ImGui.GetWindowPos();
+			}
 
 			this.DoLayout();
-			this.DoInput();
 			this.DoDraw();
 		}
 		else if (this.markupException != null)
@@ -169,44 +162,5 @@ public class MarkupWindowHost : DalamudImGuiWindow, IDisposable
 		context.ClipMin = Vector2.Zero;
 		context.ClipMax = new(float.MaxValue, float.MaxValue);
 		this.Window.Draw(context);
-	}
-
-	private void DoInput()
-	{
-		InputElementBase? hitElement = null;
-
-		if (!ImGui.GetIO().WantCaptureMouse && Studio.Input.Mouse != null)
-		{
-			Vector2 imViewport = ImGui.GetMainViewport().Size;
-			Vector2 mousePos = Studio.Input.Mouse.GetPosition();
-			mousePos *= imViewport;
-
-			this.Window?.RayCast(mousePos, ref hitElement);
-		}
-
-		if (hitElement != this.ElementUnderMouse)
-		{
-			this.ElementUnderMouse?.OnMouseExit();
-			this.ElementUnderMouse = hitElement;
-			this.ElementUnderMouse?.OnMouseEnter();
-		}
-
-		if (this.ElementUnderMouse != null)
-		{
-			if (this.primaryClickListener.Changed)
-			{
-				this.ElementUnderMouse.ProcessInput(new InputActionEvent(this.primaryClickListener));
-				ImGui.SetWindowFocus();
-			}
-
-			if (this.secondaryClickListener.Changed)
-				this.ElementUnderMouse.ProcessInput(new InputActionEvent(this.secondaryClickListener));
-
-			if (this.tertiaryClickListener.Changed)
-				this.ElementUnderMouse.ProcessInput(new InputActionEvent(this.tertiaryClickListener));
-
-			if (this.scrollListener.Changed)
-				this.ElementUnderMouse.ProcessInput(new ScrollEvent(this.scrollListener.Value));
-		}
 	}
 }

@@ -11,7 +11,7 @@
 			<Rectangle
 				Name="Background"
 				Margin="1"
-				Fill="#111111FF"
+				Fill="#11111177"
 				Stroke="#555555FF"
 				CornerRadius="16"/>
 
@@ -19,7 +19,7 @@
 				<Rectangle
 					Name="Thumb"
 					Margin="1"
-					Fill="#222222FF"
+					Fill="#44444444"
 					Stroke="#00000000"
 					CornerRadius="16"/>
 			</SelectorThumb>

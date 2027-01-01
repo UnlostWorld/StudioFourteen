@@ -26,23 +26,25 @@
 				<IconBlock Icon="$BackIcon"/>
 			</Button>
 
-			<Stack Direction="Vertical">
-				<TextBlock
-					DataContext="$Target"
-					Text="$Name"
-					Margin="5,0,5,2"
-					Width="*"
-					FontSize="16"
-					FontWeight="Bold"
-					HorizontalAlignment="Left"/>
+			<Thumb Name="WindowTitleThumb">
+				<Stack Direction="Vertical">
+					<TextBlock
+						DataContext="$Target"
+						Text="$Name"
+						Margin="5,0,5,2"
+						Width="*"
+						FontSize="16"
+						FontWeight="Bold"
+						HorizontalAlignment="Left"/>
 
-				<TextBlock
-					Text="$PageTitle"
-					Margin="5,0,5,2"
-					Width="*"
-					FontSize="14"
-					HorizontalAlignment="Left"/>
-			</Stack>
+					<TextBlock
+						Text="$PageTitle"
+						Margin="5,0,5,2"
+						Width="*"
+						FontSize="14"
+						HorizontalAlignment="Left"/>
+				</Stack>
+			</Thumb>
 
 			<Image
 				Name="TargetPortrait"

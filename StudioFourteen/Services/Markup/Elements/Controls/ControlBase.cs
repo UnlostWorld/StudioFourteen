@@ -33,6 +33,7 @@ public abstract partial class ControlBase : ContentElement
 				if (buttonEvent.State == InputStates.Activated)
 				{
 					this.IsPressed = true;
+					evt.Capture(true);
 				}
 				else if (buttonEvent.State == InputStates.Deactivated)
 				{
@@ -40,6 +41,7 @@ public abstract partial class ControlBase : ContentElement
 						this.OnPrimaryClick();
 
 					this.IsPressed = false;
+					evt.Capture(false);
 				}
 			}
 
@@ -49,16 +51,16 @@ public abstract partial class ControlBase : ContentElement
 		return base.ProcessInput(evt);
 	}
 
-	public override void OnMouseEnter()
+	public override void OnCursorEnter()
 	{
-		base.OnMouseEnter();
-		this.SetState("MouseOver", true);
+		base.OnCursorEnter();
+		this.SetState("Highlighted", true);
 	}
 
-	public override void OnMouseExit()
+	public override void OnCursorExit()
 	{
-		base.OnMouseExit();
-		this.SetState("MouseOver", false);
+		base.OnCursorExit();
+		this.SetState("Highlighted", false);
 
 		if (this.IsPressed)
 		{

@@ -129,15 +129,20 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		return null;
 	}
 
-	public T? GetDescendant<T>()
+	public T? GetDescendant<T>(string? name = null)
 		where T : ElementBase
 	{
-		if (this is T tElement)
-			return tElement;
+		if (name == null || this.Name == name)
+		{
+			if (this is T tElement)
+			{
+				return tElement;
+			}
+		}
 
 		foreach(ElementBase childElement in this.Children)
 		{
-			T? childResult = childElement.GetDescendant<T>();
+			T? childResult = childElement.GetDescendant<T>(name);
 			if (childResult != null)
 				return childResult;
 		}

@@ -23,6 +23,7 @@
 
 	<Stack Direction="Vertical">
 		<Stack Height="42">
+			<Blur CornerRadius="25"/>
 			<Rectangle Template="WindowShadowShape" />
 			<Rectangle Template="WindowBackgroundShape" />
 

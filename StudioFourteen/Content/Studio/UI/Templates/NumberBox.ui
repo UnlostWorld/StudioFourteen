@@ -4,15 +4,15 @@
 		<Setter Property="MinHeight" Value="32"/>
 		<Setter Property="Height" Value="32"/>
 
-		<Setter Condition="MouseOver" Target="Background" Property="Fill" Value="#151515FF"/>
-		<Setter Condition="MouseOver" Target="Background" Property="Stroke" Value="#888888FF"/>
+		<Setter Condition="Highlighted" Target="Background" Property="Fill" Value="#15151577"/>
+		<Setter Condition="Highlighted" Target="Background" Property="Stroke" Value="#888888FF"/>
 
-		<Setter Condition="MouseDown" Target="Background" Property="Fill" Value="#111111FF"/>
+		<Setter Condition="MouseDown" Target="Background" Property="Fill" Value="#11111177"/>
 
-		<Setter Condition="Focused" Target="Background" Property="Fill" Value="#111111FF"/>
+		<Setter Condition="Focused" Target="Background" Property="Fill" Value="#11111177"/>
 		<Setter Condition="Focused" Target="Background" Property="Stroke" Value="#888888FF"/>
 
-		<Setter Condition="Disabled" Target="Background" Property="Fill" Value="#222222FF"/>
+		<Setter Condition="Disabled" Target="Background" Property="Fill" Value="#22222277"/>
 		<Setter Condition="Disabled" Target="Background" Property="Stroke" Value="#111111FF"/>
 		<Setter Condition="Disabled" Target="Shadow" Property="Stroke" Value="#00000000"/>
 
@@ -27,7 +27,7 @@
 			<Rectangle
 				Name="Background"
 				Margin="1"
-				Fill="#111111FF"
+				Fill="#11111177"
 				Stroke="#555555FF"
 				CornerRadius="16"/>
 

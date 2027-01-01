@@ -21,7 +21,7 @@ using StudioFourteen.Services.Markup.Input;
 
 public partial class InputElementBase : DrawnElementBase
 {
-	[ObservableProperty] public virtual partial bool IsMouseOver { get; private set; }
+	[ObservableProperty] public virtual partial bool IsCursorOver { get; private set; }
 
 	public virtual void RayCast(Vector2 position, ref InputElementBase? hitElement)
 	{
@@ -60,23 +60,23 @@ public partial class InputElementBase : DrawnElementBase
 		return false;
 	}
 
-	public virtual void OnMouseEnter()
+	public virtual void OnCursorEnter()
 	{
-		this.IsMouseOver = true;
+		this.IsCursorOver = true;
 
 		if (this.Parent is InputElementBase parentInput)
 		{
-			parentInput.OnMouseEnter();
+			parentInput.OnCursorEnter();
 		}
 	}
 
-	public virtual void OnMouseExit()
+	public virtual void OnCursorExit()
 	{
-		this.IsMouseOver = false;
+		this.IsCursorOver = false;
 
 		if (this.Parent is InputElementBase parentInput)
 		{
-			parentInput.OnMouseExit();
+			parentInput.OnCursorExit();
 		}
 	}
 }

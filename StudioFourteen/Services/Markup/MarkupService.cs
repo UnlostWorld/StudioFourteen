@@ -20,6 +20,7 @@ using System.Collections.Generic;
 using System.Xml;
 using StudioFourteen.Interface;
 using StudioFourteen.Interface.Library;
+using StudioFourteen.Services.Markup.Controls;
 using StudioFourteen.Services.Markup.ValueConverters;
 using StudioFourteen.Services.Markup.ValueParsers;
 
@@ -30,6 +31,7 @@ public class MarkupService : IService
 
 	private readonly List<Type> elements = new()
 	{
+		typeof(Blur),
 		typeof(ContentPresenter),
 		typeof(Controls.Button),
 		typeof(Controls.NumberBox),
@@ -55,6 +57,7 @@ public class MarkupService : IService
 		typeof(Shapes.Rectangle),
 		typeof(Stack),
 		typeof(Template),
+		typeof(Thumb),
 		typeof(TextBlock),
 		typeof(TextureImage),
 		typeof(Window),
