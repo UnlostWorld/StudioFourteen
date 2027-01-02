@@ -16,19 +16,19 @@
 namespace StudioFourteen.Services.Markup;
 
 using System;
+using System.Collections.Generic;
 using System.Xml;
 using StudioFourteen.Services.Content;
 
 public class Resources : ElementBase
 {
+	private readonly Dictionary<string, Resource> resourceLookup = new();
 	private XmlContentReference? contentReference;
 	private Resources? contentResources;
 
 	public string? Source { get; set; }
 
-	public override void Initialize(ElementBase? parent)
-	{
-	}
+	public int LoadedResourceCount => this.resourceLookup.Count;
 
 	public override void Parse(XmlElement element)
 	{
@@ -48,33 +48,41 @@ public class Resources : ElementBase
 		}
 	}
 
-	/// <summary>
-	/// Look for a resource in this resource collection. if the resource is not found,
-	/// look in any child resource collections.
-	/// </summary>
-	/// <param name="name">the name of the resource to find.</param>
-	/// <returns>the resource, or null.</returns>
-	public ElementBase? FindResource(string name)
+	public Resource? FindResource(string name)
 	{
-		// TODO: we should look at flattening the resources up to a dictionary
-		// for performance.
-		ElementBase? result = this.GetChild(name);
-		if (result != null)
-				return result;
+		if (this.resourceLookup.TryGetValue(name, out Resource? value) && value != null)
+			return value;
+
+		ElementBase? element = this.FindResourceElement(name);
+		if (element != null)
+		{
+			Resource resource = new(this, name, element);
+			this.resourceLookup.Add(name, resource);
+			return resource;
+		}
+
+		return null;
+	}
+
+	public ElementBase? FindResourceElement(string name)
+	{
+		ElementBase? element = this.GetChild(name);
+		if (element != null)
+			return element;
 
 		foreach(ElementBase child in this.Children)
 		{
 			if (child is Resources resourceChild)
 			{
-				result = resourceChild.FindResource(name);
-				if (result != null)
-					return result;
+				element = resourceChild.FindResourceElement(name);
+				if (element != null)
+					return element;
 			}
 		}
 
-		result = this.contentResources?.FindResource(name);
-		if (result != null)
-			return result;
+		element = this.contentResources?.FindResourceElement(name);
+		if (element != null)
+			return element;
 
 		return null;
 	}
@@ -104,6 +112,49 @@ public class Resources : ElementBase
 		{
 			this.contentResources.Name = this.Source;
 			this.AddChild(this.contentResources);
+		}
+
+		this.ReloadResources(this);
+	}
+
+	private void ReloadResources(Resources source)
+	{
+		foreach((string name, Resource resource) in this.resourceLookup)
+		{
+			resource.Resolve();
+		}
+
+		if (this.Parent is Resources parentResources)
+		{
+			parentResources.ReloadResources(source);
+		}
+	}
+}
+
+public class Resource
+{
+	public string Name;
+	public Resources Origin;
+	public ElementBase Value;
+
+	public Resource(Resources origin, string name, ElementBase value)
+	{
+		this.Origin = origin;
+		this.Name = name;
+		this.Value = value;
+	}
+
+	public delegate void ResourceEvent(Resource sender);
+
+	public event ResourceEvent? Changed;
+
+	public void Resolve()
+	{
+		ElementBase? newValue = this.Origin.FindResourceElement(this.Name);
+		if (newValue != null && newValue != this.Value)
+		{
+			this.Value = newValue;
+			this.Changed?.Invoke(this);
 		}
 	}
 }

@@ -141,10 +141,13 @@ public abstract class ContentElement : UiElement
 		}
 
 		UiElement? uiTemplate = template.GetChild<UiElement>();
-		UiElement? uiTemplateInstance = uiTemplate?.Duplicate() as UiElement;
+		if (uiTemplate == null)
+			throw new Exception("No UI Element in template for content element");
+
+		UiElement? uiTemplateInstance = uiTemplate.Duplicate() as UiElement;
 
 		if (uiTemplateInstance == null)
-			throw new Exception("Failed to apply template to content element");
+			throw new Exception("Failed to duplicate ui template element");
 
 		oldContent = this.content;
 		this.content = null;

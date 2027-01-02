@@ -27,6 +27,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 
 	private readonly List<ValueBinding> bindings = new();
 	private readonly List<ElementBase> children = new();
+	private Resource? templateResource;
 	private XmlElement? xmlElement;
 
 	public ElementBase? Parent { get; private set; }
@@ -265,24 +266,14 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		return default;
 	}
 
-	public T? GetResource<T>(string name)
-		where T : ElementBase
-	{
-		ElementBase? element = this.GetResource(name);
-		if (element is T tElement)
-			return tElement;
-
-		return null;
-	}
-
-	public ElementBase? GetResource(string name)
+	public Resource? GetResource(string name)
 	{
 		if (!this.IsInitialized)
 			throw new Exception($"Attempt to get resource from uninitialized element {this}");
 
 		if (this.Resources != null)
 		{
-			ElementBase? resource = this.Resources.FindResource(name);
+			Resource? resource = this.Resources.FindResource(name);
 			if (resource != null)
 				return resource;
 		}
@@ -330,10 +321,14 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 
 		if (!string.IsNullOrEmpty(templateName))
 		{
-			Template? template = this.GetResource<Template>(templateName);
-			if (template == null)
+			this.templateResource?.Changed -= this.OnTemplateResourceChanged;
+
+			this.templateResource = this.GetResource(templateName);
+			Template? template = this.templateResource?.Value as Template;
+			if (this.templateResource == null || template == null)
 				throw new Exception($"Failed to find template: {templateName}");
 
+			this.templateResource.Changed += this.OnTemplateResourceChanged;
 			this.OnApplyTemplate(template);
 		}
 	}
@@ -382,6 +377,14 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		foreach(ElementBase child in this.children)
 		{
 			child.OnDataContextChanged(child.DataContext);
+		}
+	}
+
+	private void OnTemplateResourceChanged(Resource sender)
+	{
+		if (sender.Value is Template newTemplate)
+		{
+			this.OnApplyTemplate(newTemplate);
 		}
 	}
 }
