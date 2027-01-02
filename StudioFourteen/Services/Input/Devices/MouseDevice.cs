@@ -303,11 +303,6 @@ public class MouseDevice : InputDeviceBase
 		if (Studio.IsDisposed || !Studio.IsInitialized)
 			return false;
 
-		// If ImGui wants the mouse, it can have it.
-		if (ImGui.GetIO().WantCaptureMouse)
-			return false;
-
-		// If studio UI wants the mouse, we can have it.
 		if (Studio.Interface.WindowUnderMouse != null)
 			return true;
 

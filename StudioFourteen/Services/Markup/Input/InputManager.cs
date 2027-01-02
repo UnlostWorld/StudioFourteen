@@ -112,7 +112,9 @@ public class InputManager
 				this.ProcessInputEvent(new InputActionEvent(this.tertiaryClickListener));
 
 			if (this.scrollListener.Changed)
+			{
 				this.ProcessInputEvent(new ScrollEvent(this.scrollListener.Value));
+			}
 		}
 
 		this.lastMousePos = cursorPos;
