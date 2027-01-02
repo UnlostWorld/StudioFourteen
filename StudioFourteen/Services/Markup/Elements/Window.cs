@@ -48,9 +48,9 @@ public partial class Window : ContentElement
 		this.Host?.IsOpen = false;
 	}
 
-	public override void Initialize()
+	public override void Initialize(ElementBase? parent)
 	{
-		base.Initialize();
+		base.Initialize(parent);
 
 		if(this.titleThumb != null)
 			this.titleThumb.Drag -= this.OnTitleDrag;

@@ -8,6 +8,7 @@
 	<Resources>
 		<Resources Source="UI/Templates/Button.ui"/>
 		<Resources Source="UI/Templates/EquipmentSlotFilter.ui"/>
+		<Resources Source="UI/Templates/JobsFilter.ui"/>
 		<Resources Source="UI/Templates/LibraryInspector.ui"/>
 		<Resources Source="UI/Templates/NumberBox.ui"/>
 		<Resources Source="UI/Templates/QuaternionControl.ui"/>

@@ -11,7 +11,7 @@
 		<Setter Condition="Disabled" Target="Background" Property="Stroke" Value="#111111FF"/>
 		<Setter Condition="Disabled" Target="Shadow" Property="Stroke" Value="#00000000"/>
 
-		<Stack>
+		<Stack Name="ButtonContentStack">
 			<Rectangle
 				Name="Shadow"
 				Stroke="#000000FF"

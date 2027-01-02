@@ -21,7 +21,7 @@ using global::Dalamud.Bindings.ImGui;
 public struct DrawContext
 {
 	public ImDrawListPtr DrawList;
-	public MarkupWindowHost Host;
+	public WindowHost Host;
 	public Window Root;
 
 	public Vector2 ClipMin;

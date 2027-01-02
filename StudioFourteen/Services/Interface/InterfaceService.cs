@@ -25,7 +25,7 @@ using StudioFourteen.Services.Markup.Input;
 public class InterfaceService : IService
 {
 	private readonly global::Dalamud.Interface.Windowing.WindowSystem windowSystem = new("StudioFourteen");
-	private readonly Queue<MarkupWindowHost> pendingWindowClosures = new();
+	private readonly Queue<WindowHost> pendingClosures = new();
 
 	private readonly IFontHandle iconFont;
 	private readonly IFontHandle defaultFont;
@@ -43,14 +43,14 @@ public class InterfaceService : IService
 		this.boldFont = this.LoadFont("Fonts/Inter/Inter-SemiBold.ttf", 40);
 	}
 
-	public List<MarkupWindowHost> Windows { get; init; } = new();
+	public List<WindowHost> Hosts { get; init; } = new();
 	public InputManager Input { get; init; } = new();
 
 	public ILockedImFont? IconFont => this.iconFont?.Available == true ? this.iconFont?.Lock() : null;
 	public ILockedImFont? DefaultFont => this.defaultFont?.Available == true ? this.defaultFont?.Lock() : null;
 	public ILockedImFont? BoldFont => this.boldFont?.Available == true ? this.boldFont?.Lock() : null;
 
-	public MarkupWindowHost? WindowUnderMouse => this.Input.WindowHostUnderCursor;
+	public WindowHost? WindowUnderMouse => this.Input.WindowHostUnderCursor;
 
 	public void Open()
 	{
@@ -58,7 +58,6 @@ public class InterfaceService : IService
 		{
 			this.outlinerWindow = this.OpenWindow("UI/Outliner.ui");
 			this.inspectorWindow = this.OpenWindow("UI/Inspector.ui");
-			this.inspectorWindow?.Hide();
 		}
 		catch (Exception ex)
 		{
@@ -68,11 +67,14 @@ public class InterfaceService : IService
 
 	public void Close()
 	{
-		if (this.outlinerWindow != null)
-			this.CloseWindow(this.outlinerWindow);
-
-		if (this.inspectorWindow != null)
-			this.CloseWindow(this.inspectorWindow);
+		for(int i = this.Hosts.Count - 1; i >= 0; i--)
+		{
+			Window? wnd = this.Hosts[i].Window;
+			if (wnd != null)
+			{
+				this.CloseWindow(wnd);
+			}
+		}
 	}
 
 	public void Dispose()
@@ -81,7 +83,7 @@ public class InterfaceService : IService
 
 		Studio.Tick.Remove(Tick.TickChannels.Ui, this.OnUiTick);
 
-		while(this.pendingWindowClosures.TryDequeue(out MarkupWindowHost? window) && window != null)
+		while(this.pendingClosures.TryDequeue(out WindowHost? window) && window != null)
 		{
 			this.windowSystem.RemoveWindow(window);
 			window.Dispose();
@@ -95,9 +97,20 @@ public class InterfaceService : IService
 	public Window? OpenWindow(string path)
 	{
 		MarkupWindowHost host = new(path);
-		this.Windows.Add(host);
+		this.Hosts.Add(host);
 		this.windowSystem.AddWindow(host);
 		return host.Window;
+	}
+
+	public void OpenWindow(Window window)
+	{
+		if (window.Name == null)
+			throw new Exception("Windows must have a valid name");
+
+		WindowHost host = new(window.Name);
+		host.SetWindow(window);
+		this.Hosts.Add(host);
+		this.windowSystem.AddWindow(host);
 	}
 
 	public void CloseWindow(Window window)
@@ -105,8 +118,8 @@ public class InterfaceService : IService
 		if (window.Host == null)
 			return;
 
-		this.pendingWindowClosures.Enqueue(window.Host);
-		this.Windows.Remove(window.Host);
+		this.pendingClosures.Enqueue(window.Host);
+		this.Hosts.Remove(window.Host);
 	}
 
 	private IFontHandle LoadFont(string contentPath, float size)
@@ -136,7 +149,7 @@ public class InterfaceService : IService
 			Studio.Log.Error(ex, "Error in window drawing.");
 		}
 
-		while(this.pendingWindowClosures.TryDequeue(out MarkupWindowHost? window) && window != null)
+		while(this.pendingClosures.TryDequeue(out WindowHost? window) && window != null)
 		{
 			this.windowSystem.RemoveWindow(window);
 			window.Dispose();

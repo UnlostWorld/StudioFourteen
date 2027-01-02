@@ -24,6 +24,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using StudioFourteen.Interface.Library.Filters;
 using StudioFourteen.Services.Library;
 using StudioFourteen.Services.Library.Results;
+using StudioFourteen.Services.Markup;
 using StudioFourteen.Services.Markup.Controls;
 using StudioFourteen.Services.Tick;
 
@@ -43,9 +44,9 @@ public partial class LibraryInspector : ControlBase
 
 	protected override string? DefaultTemplate => "LibraryInspector";
 
-	public override void Initialize()
+	public override void Initialize(ElementBase? parent)
 	{
-		base.Initialize();
+		base.Initialize(parent);
 		this.Search();
 
 		foreach(FilterBase filter in this.filters)

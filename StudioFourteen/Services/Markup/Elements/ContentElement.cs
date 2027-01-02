@@ -39,7 +39,6 @@ public abstract class ContentElement : UiElement
 			if (this.content != null)
 			{
 				this.RemoveChild(this.content);
-				this.content.Dispose();
 				this.content = null;
 			}
 
@@ -138,13 +137,7 @@ public abstract class ContentElement : UiElement
 			this.content = oldContent;
 			this.innerPresenter.content = null;
 
-			foreach(ElementBase el in this.Children)
-			{
-				el.Parent = null;
-				el.Dispose();
-			}
-
-			this.Children.Clear();
+			this.RemoveAllChildren();
 		}
 
 		UiElement? uiTemplate = template.GetChild<UiElement>();
@@ -155,9 +148,6 @@ public abstract class ContentElement : UiElement
 
 		oldContent = this.content;
 		this.content = null;
-
-		if (oldContent != null)
-			this.Children.Remove(oldContent);
 
 		this.Content = uiTemplateInstance;
 

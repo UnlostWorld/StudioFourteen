@@ -17,19 +17,15 @@ namespace StudioFourteen.Services.Markup.Controls;
 
 using System;
 using System.Numerics;
-using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using global::Dalamud.Bindings.ImGui;
-using global::Dalamud.Interface;
 using StudioFourteen.Services.Markup;
-using StudioFourteen.Services.Markup.Input;
 using StudioFourteen.Services.Rendering;
 
 using ImGui = global::Dalamud.Bindings.ImGui.ImGui;
 
 public partial class TextBox : ControlBase
 {
-	private readonly Guid textGuid = Guid.NewGuid();
 	private ContentPresenter? textArea;
 
 	[ObservableProperty] public partial bool IsFocused { get; private set; }
@@ -69,7 +65,7 @@ public partial class TextBox : ControlBase
 				ImGui.SetKeyboardFocusHere();
 
 			ImGui.SetCursorPos(pos);
-			ImGui.InputTextEx($"###{this.textGuid}", hint, ref text, maxLength, size, flags);
+			ImGui.InputTextEx($"###{this.Guid}", hint, ref text, maxLength, size, flags);
 
 			this.IsFocused = ImGui.IsItemFocused() && ImGui.IsWindowFocused() && ImGui.GetIO().WantTextInput;
 		}

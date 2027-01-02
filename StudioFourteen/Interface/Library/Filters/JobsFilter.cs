@@ -41,6 +41,9 @@ public partial class JobsFilter : FilterBase
 
 	[ObservableProperty] public partial ObservableCollection<ClassJob>? Jobs { get; set; }
 	[ObservableProperty] public partial bool Healers { get; set; }
+	[ObservableProperty] public partial bool IsOpen { get; set; }
+
+	protected override string? DefaultTemplate => "JobsFilter";
 
 	public void Clear()
 	{

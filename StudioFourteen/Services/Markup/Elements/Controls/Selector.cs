@@ -43,7 +43,6 @@ public partial class Selector : ControlBase
 		List<UiElement> els = this.GetChildren<UiElement>();
 		foreach(UiElement el in els)
 		{
-			this.RemoveChild(el);
 			SelectorItem item = new(this, this.items.Count);
 			item.Content = el;
 			track.AddChild(item);

@@ -20,7 +20,7 @@ using StudioFourteen.Services.Markup.Input;
 public class DrawnElementBase : LayoutElementBase
 {
 	public Window? Root { get; private set; }
-	public MarkupWindowHost? Host { get; private set; }
+	public WindowHost? Host { get; set; }
 
 	public virtual void Draw(DrawContext context)
 	{

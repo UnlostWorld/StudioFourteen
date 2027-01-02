@@ -1,10 +1,11 @@
 <Grid Rows="*, 32">
 	<LibraryInspector Value="$Item" Margin="0,0,0,6">
-		<Grid>
+		<Grid Columns="0,*,*" Name="3">
 			<!-- Cant change slot, so hide the filter. -->
 			<EquipmentSlotFilter Slot="$Slot" Visibility="Collapsed"/>
-
+			<JobsFilter Name="2"/>
 			<SearchFilter/>
+
 		</Grid>
 	</LibraryInspector>
 

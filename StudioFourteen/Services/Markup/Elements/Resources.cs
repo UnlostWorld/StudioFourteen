@@ -26,6 +26,10 @@ public class Resources : ElementBase
 
 	public string? Source { get; set; }
 
+	public override void Initialize(ElementBase? parent)
+	{
+	}
+
 	public override void Parse(XmlElement element)
 	{
 		base.Parse(element);
@@ -100,20 +104,6 @@ public class Resources : ElementBase
 		{
 			this.contentResources.Name = this.Source;
 			this.AddChild(this.contentResources);
-		}
-
-		if (isReload)
-		{
-			ElementBase? el = this;
-			while(el != null)
-			{
-				el = el.Parent;
-
-				if (el is Window wnd)
-				{
-					wnd.Host?.ReloadMarkup();
-				}
-			}
 		}
 	}
 }

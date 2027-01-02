@@ -50,11 +50,13 @@ public partial class Pages : UiElement
 	{
 		base.Parse(element);
 
-		for (int i = 0; i < this.Children.Count; i++)
+		int index = 0;
+		foreach(ElementBase childElement in this.Children)
 		{
-			if (this.Children[i] is UiElement uiChild)
+			if (childElement is UiElement uiChild)
 			{
-				uiChild.Visibility = i == this.PageIndex ? Visibilities.Visible : Visibilities.Hidden;
+				uiChild.Visibility = index == this.PageIndex ? Visibilities.Visible : Visibilities.Hidden;
+				index++;
 			}
 		}
 	}
@@ -103,10 +105,10 @@ public partial class Pages : UiElement
 		this.oldPage = null;
 
 		if (oldValue >= 0 && oldValue < this.Children.Count)
-			this.oldPage = this.Children[oldValue] as UiElement;
+			this.oldPage = this.GetChild(oldValue) as UiElement;
 
 		if (newValue >= 0 && newValue < this.Children.Count)
-			this.newPage = this.Children[newValue] as UiElement;
+			this.newPage = this.GetChild(newValue) as UiElement;
 
 		if (this.oldPage == this.newPage)
 			return;

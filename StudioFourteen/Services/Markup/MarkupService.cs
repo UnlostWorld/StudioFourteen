@@ -60,7 +60,6 @@ public class MarkupService : IService
 		if (element == null)
 			throw new Exception($"Failed to create element type: {xmlElement.Name}");
 
-		element.Parent = parent;
 		element.Parse(xmlElement);
 		return element;
 	}

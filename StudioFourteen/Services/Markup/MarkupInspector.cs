@@ -16,14 +16,17 @@
 namespace StudioFourteen.Services.Markup;
 
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using System.Reflection;
 using global::Dalamud.Bindings.ImGui;
+using StudioFourteen.Services.Library;
 using DalamudImGuiWindow = global::Dalamud.Interface.Windowing.Window;
 
 public class MarkupInspector : DalamudImGuiWindow
 {
 	private ElementBase? selectedElement;
+	private string search = string.Empty;
 
 	public MarkupInspector()
 		: base("S14 Markup Inspector")
@@ -54,15 +57,36 @@ public class MarkupInspector : DalamudImGuiWindow
 			ImGui.PopFont();
 		}*/
 
-		int controlIndex = 0;
 		if (ImGui.BeginChild("L", new Vector2(450, -1)))
 		{
-			foreach(MarkupWindowHost host in Studio.Interface.Windows)
-			{
-				if (host.Window == null)
-					continue;
+			ImGui.InputText("Search", ref this.search);
 
-				this.DrawTreeNode(host.Window, ref controlIndex);
+			List<ElementBase> allElements = new(ElementBase.AllElements.Values);
+
+			if (string.IsNullOrEmpty(this.search))
+			{
+				foreach(ElementBase element in allElements)
+				{
+					if (element.Parent == null)
+					{
+						this.DrawTreeNode(element);
+					}
+				}
+			}
+			else
+			{
+				string[] query = SearchUtility.ToQuery(this.search);
+				foreach(ElementBase element in ElementBase.AllElements.Values)
+				{
+					bool matches = SearchUtility.Matches(element.Name, query);
+					matches |= SearchUtility.Matches(element.Guid.ToString(), query);
+					matches |= SearchUtility.Matches(element.GetType().Name, query);
+
+					if (matches)
+					{
+						this.DrawTreeNode(element);
+					}
+				}
 			}
 
 			ImGui.EndChild();
@@ -74,6 +98,7 @@ public class MarkupInspector : DalamudImGuiWindow
 		{
 			if (this.Selected != null)
 			{
+				ImGui.Text($"{this.Selected}");
 				Type type = this.Selected.GetType();
 				this.DrawProperties(type, this.Selected);
 			}
@@ -82,7 +107,7 @@ public class MarkupInspector : DalamudImGuiWindow
 		}
 	}
 
-	private void DrawTreeNode(ElementBase element, ref int controlIndex)
+	private void DrawTreeNode(ElementBase element)
 	{
 		ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags.OpenOnArrow
 			| ImGuiTreeNodeFlags.OpenOnDoubleClick
@@ -94,7 +119,7 @@ public class MarkupInspector : DalamudImGuiWindow
 		if (element == this.Selected)
 			flags |= ImGuiTreeNodeFlags.Selected;
 
-		string name = $"[{element.GetType().Name}] {element.Name} ({element.Children.Count})###{++controlIndex}";
+		string name = $"[{element.GetType().Name}] {element.Name} ({element.Children.Count})###{element.Guid}";
 		bool expanded = ImGui.TreeNodeEx(name, flags);
 
 		if (ImGui.IsItemClicked())
@@ -106,7 +131,7 @@ public class MarkupInspector : DalamudImGuiWindow
 		{
 			foreach(ElementBase child in element.Children)
 			{
-				this.DrawTreeNode(child, ref controlIndex);
+				this.DrawTreeNode(child);
 			}
 
 			ImGui.TreePop();

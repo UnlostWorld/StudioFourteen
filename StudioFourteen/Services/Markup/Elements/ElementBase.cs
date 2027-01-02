@@ -20,19 +20,22 @@ using System.Xml;
 using System.Reflection;
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
-using StudioFourteen.Scene;
-using StudioFourteen.Services.Markup.Motion;
 
 public abstract partial class ElementBase : StackableProperties, IDisposable
 {
+	public static readonly Dictionary<Guid, ElementBase> AllElements = new();
+
 	private readonly List<ValueBinding> bindings = new();
+	private readonly List<ElementBase> children = new();
 	private XmlElement? xmlElement;
 
-	public ElementBase? Parent { get; set; }
-	public List<ElementBase> Children { get; init; } = new();
+	public ElementBase? Parent { get; private set; }
 	public bool IsInitialized { get; private set; } = false;
 	public Resources? Resources { get; set; }
 	public bool Debug { get; set; } = false;
+
+	public IReadOnlyCollection<ElementBase> Children => this.children.AsReadOnly();
+	public Guid Guid { get; init; } = Guid.NewGuid();
 
 	[ObservableProperty] public partial string? Name { get; set; }
 	[ObservableProperty] public partial string? Template { get; set; }
@@ -71,7 +74,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 				if (childNode is XmlElement childXmlElement)
 				{
 					ElementBase childElement = Studio.Markup.Parse(childXmlElement, this);
-					this.Children.Add(childElement);
+					this.children.Add(childElement);
 				}
 			}
 
@@ -82,30 +85,74 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 	public void AddChild(ElementBase element)
 	{
 		if (element.Parent == this)
+		{
+			Studio.Log.Warning("Attempt to add child that is already a child of this element");
 			return;
+		}
+
+		if (element.Parent != null)
+		{
+			element.Parent.children.Remove(element);
+		}
 
 		element.Parent = this;
-		this.Children.Add(element);
+		this.children.Add(element);
 
 		if (this.IsInitialized)
 		{
-			element.Initialize();
+			element.Initialize(this);
 		}
 	}
 
 	public void RemoveChild(ElementBase element)
 	{
 		element.Parent = null;
-		this.Children.Remove(element);
+		this.children.Remove(element);
+		element.Dispose();
 	}
 
-	public virtual void Initialize()
+	public void RemoveAllChildren()
 	{
-		this.IsInitialized = true;
-
-		foreach(ElementBase element in this.Children)
+		foreach(ElementBase child in this.children)
 		{
-			element.Initialize();
+			child.Parent = null;
+			child.Dispose();
+		}
+
+		this.children.Clear();
+	}
+
+	public ElementBase? GetChild(int index)
+	{
+		if (index < 0 || index >= this.children.Count)
+			return null;
+
+		return this.children[index];
+	}
+
+	public virtual void Initialize(ElementBase? parent)
+	{
+		if (parent == null && this is not Window)
+			throw new Exception("Attempt to initialize a child element without setting a valid parent!");
+
+		if (ElementBase.AllElements.ContainsKey(this.Guid))
+		{
+			if (ElementBase.AllElements[this.Guid] != this)
+			{
+				throw new Exception("Guid collision!");
+			}
+		}
+		else
+		{
+			ElementBase.AllElements.Add(this.Guid, this);
+		}
+
+		this.IsInitialized = true;
+		this.Parent = parent;
+
+		foreach(ElementBase element in this.children)
+		{
+			element.Initialize(this);
 		}
 
 		this.ApplyTemplate();
@@ -118,7 +165,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 
 	public ElementBase? GetChild(string name)
 	{
-		foreach(ElementBase element in this.Children)
+		foreach(ElementBase element in this.children)
 		{
 			if (element.Name == name)
 			{
@@ -140,7 +187,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 			}
 		}
 
-		foreach(ElementBase childElement in this.Children)
+		foreach(ElementBase childElement in this.children)
 		{
 			T? childResult = childElement.GetDescendant<T>(name);
 			if (childResult != null)
@@ -169,7 +216,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 			}
 		}
 
-		foreach(ElementBase childElement in this.Children)
+		foreach(ElementBase childElement in this.children)
 		{
 			childElement.GetDescendants<T>(ref results, name);
 		}
@@ -178,7 +225,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 	public T? GetChild<T>()
 		where T : ElementBase
 	{
-		foreach(ElementBase element in this.Children)
+		foreach(ElementBase element in this.children)
 		{
 			if (element is T tElement)
 			{
@@ -193,7 +240,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		where T : ElementBase
 	{
 		List<T> results = new();
-		foreach(ElementBase element in this.Children)
+		foreach(ElementBase element in this.children)
 		{
 			if (element is T tElement)
 			{
@@ -230,6 +277,9 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 
 	public ElementBase? GetResource(string name)
 	{
+		if (!this.IsInitialized)
+			throw new Exception($"Attempt to get resource from uninitialized element {this}");
+
 		if (this.Resources != null)
 		{
 			ElementBase? resource = this.Resources.FindResource(name);
@@ -239,6 +289,9 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 
 		if (this.Parent != null)
 			return this.Parent.GetResource(name);
+
+		if (this is not Window)
+			throw new Exception($"Element {this}  missing parent!");
 
 		return null;
 	}
@@ -253,12 +306,20 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 
 	public virtual void Dispose()
 	{
-		foreach(ElementBase child in this.Children)
+		foreach(ElementBase child in this.children)
 		{
 			child.Dispose();
 		}
 
-		this.Children.Clear();
+		this.children.Clear();
+
+		foreach(ValueBinding binding in this.bindings)
+		{
+			binding.Dispose();
+		}
+
+		ElementBase.AllElements.Remove(this.Guid);
+		this.IsInitialized = false;
 	}
 
 	public void ApplyTemplate()
@@ -290,6 +351,14 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		return null;
 	}
 
+	public override string ToString()
+	{
+		if (this.Name != null)
+			return $"{this.Name} [{this.GetType().Name}] ({this.Guid})";
+
+		return $"{this.GetType().Name} ({this.Guid})";
+	}
+
 	protected virtual void OnApplyTemplate(Template template)
 	{
 		List<Setter> setters = template.GetChildren<Setter>();
@@ -310,7 +379,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 			binding.Attach();
 		}
 
-		foreach(ElementBase child in this.Children)
+		foreach(ElementBase child in this.children)
 		{
 			child.OnDataContextChanged(child.DataContext);
 		}

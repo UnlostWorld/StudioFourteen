@@ -38,13 +38,13 @@ public class InputManager
 		this.scrollListener.Enable();
 	}
 
-	public MarkupWindowHost? WindowHostUnderCursor { get; private set; }
+	public WindowHost? WindowHostUnderCursor { get; private set; }
 	public InputElementBase? ElementUnderCursor { get; private set; }
 
 	public void Process()
 	{
 		InputElementBase? hitElement = null;
-		MarkupWindowHost? hitHost = null;
+		WindowHost? hitHost = null;
 		Vector2 cursorPos = Vector2.Zero;
 
 		if (Studio.Input.Mouse != null)
@@ -54,7 +54,7 @@ public class InputManager
 			cursorPos *= imViewport;
 
 			// TODO: Sort windows by Z.
-			foreach(MarkupWindowHost host in Studio.Interface.Windows)
+			foreach(WindowHost host in Studio.Interface.Hosts)
 			{
 				host.Window?.RayCast(cursorPos, ref hitElement);
 			}
