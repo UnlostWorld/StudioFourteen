@@ -21,6 +21,8 @@ public partial class ToggleButton : Button
 {
 	[ObservableProperty] public partial bool IsOn { get; set; }
 
+	protected override string? DefaultTemplate => "ToggleButton";
+
 	protected override void OnClicked()
 	{
 		base.OnClicked();

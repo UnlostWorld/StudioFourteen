@@ -11,12 +11,14 @@
 		<Resources Source="UI/Templates/JobsFilter.ui"/>
 		<Resources Source="UI/Templates/LibraryInspector.ui"/>
 		<Resources Source="UI/Templates/NumberBox.ui"/>
+		<Resources Source="UI/Templates/PopupWindow.ui"/>
 		<Resources Source="UI/Templates/QuaternionControl.ui"/>
+		<Resources Source="UI/Templates/SearchFilter.ui"/>
 		<Resources Source="UI/Templates/Selector.ui"/>
 		<Resources Source="UI/Templates/SelectorItem.ui"/>
 		<Resources Source="UI/Templates/Stepper.ui"/>
-		<Resources Source="UI/Templates/SearchFilter.ui"/>
 		<Resources Source="UI/Templates/TextBox.ui"/>
+		<Resources Source="UI/Templates/ToggleButton.ui"/>
 		<Resources Source="UI/Templates/TransformControl.ui"/>
 		<Resources Source="UI/Templates/Vector3Control.ui"/>
 		<Resources Source="UI/Templates/Window.ui"/>

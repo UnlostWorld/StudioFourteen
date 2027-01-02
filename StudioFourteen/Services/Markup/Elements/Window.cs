@@ -19,11 +19,14 @@ using System;
 using System.Numerics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using StudioFourteen.Services.Markup.Controls;
-using StudioFourteen.Services.Markup.Input;
 
 public partial class Window : ContentElement
 {
 	private Thumb? titleThumb;
+
+	public delegate void WindowEvent(Window sender);
+
+	public event WindowEvent? Closing;
 
 	public enum ResizeModes
 	{
@@ -36,6 +39,8 @@ public partial class Window : ContentElement
 	[ObservableProperty] public partial bool IsOverlayWindow { get; set; } = false;
 	[ObservableProperty] public partial bool IsForeground { get; set; }
 
+	public bool IsOpen { get; private set; }
+
 	protected override string? DefaultTemplate => this.IsOverlayWindow ? null : "Window";
 
 	public void Show()
@@ -46,6 +51,11 @@ public partial class Window : ContentElement
 	public void Hide()
 	{
 		this.Host?.IsOpen = false;
+	}
+
+	public void Close()
+	{
+		Studio.Interface.CloseWindow(this);
 	}
 
 	public override void Initialize(ElementBase? parent)
@@ -61,10 +71,38 @@ public partial class Window : ContentElement
 			this.titleThumb.Drag += this.OnTitleDrag;
 	}
 
+	public void NotifyOpening()
+	{
+		this.IsOpen = true;
+	}
+
+	public void NotifyClosing()
+	{
+		this.IsOpen = false;
+		this.Closing?.Invoke(this);
+	}
+
+	protected virtual void BecameForeground()
+	{
+	}
+
+	protected virtual void LostForeground()
+	{
+	}
+
 	partial void OnIsForegroundChanged(bool value)
 	{
 		this.SetState("Foreground", value);
 		this.SetState("Background", !value);
+
+		if (value)
+		{
+			this.BecameForeground();
+		}
+		else
+		{
+			this.LostForeground();
+		}
 	}
 
 	private void OnTitleDrag(Vector2 delta)

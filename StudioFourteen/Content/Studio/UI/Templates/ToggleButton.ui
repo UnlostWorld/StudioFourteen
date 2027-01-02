@@ -1,4 +1,37 @@
 <Resources Name="button resources">
+	<Template Name="ToggleButton">
+		<Setter Property="MinWidth" Value="32"/>
+		<Setter Property="MinHeight" Value="32"/>
+		<Setter Property="Height" Value="32"/>
+		<Setter Condition="Highlighted" Target="Background" Property="Fill" Value="#33333377"/>
+		<Setter Condition="Highlighted" Target="Background" Property="Stroke" Value="#888888FF"/>
+		<Setter Condition="Pressed" Target="Background" Property="Fill" Value="#11111177"/>
+
+		<Setter Condition="Disabled" Target="Background" Property="Fill" Value="#22222277"/>
+		<Setter Condition="Disabled" Target="Background" Property="Stroke" Value="#111111FF"/>
+		<Setter Condition="Disabled" Target="Shadow" Property="Stroke" Value="#00000000"/>
+
+		<Setter Condition="On" Target="Background" Property="Stroke" Value="#FF2222FF"/>
+
+		<Stack Name="ButtonContentStack">
+			<Rectangle
+				Name="Shadow"
+				Stroke="#000000FF"
+				CornerRadius="16"/>
+
+			<Rectangle
+				Name="Background"
+				Margin="1"
+				Fill="#22222277"
+				Stroke="#555555FF"
+				CornerRadius="16"/>
+
+			<ContentPresenter
+				Name="ButtonContent"
+				Padding="5,5"/>
+		</Stack>
+	</Template>
+
 	<Template Name="CircleToggleButton">
 		<Setter Condition="Highlighted" Target="Background" Property="Fill" Value="#333333FF"/>
 		<Setter Condition="Highlighted" Target="Background" Property="Stroke" Value="#888888FF"/>

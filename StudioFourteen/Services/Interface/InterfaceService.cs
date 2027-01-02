@@ -99,6 +99,7 @@ public class InterfaceService : IService
 		MarkupWindowHost host = new(path);
 		this.Hosts.Add(host);
 		this.windowSystem.AddWindow(host);
+		host.Window?.NotifyOpening();
 		return host.Window;
 	}
 
@@ -111,12 +112,16 @@ public class InterfaceService : IService
 		host.SetWindow(window);
 		this.Hosts.Add(host);
 		this.windowSystem.AddWindow(host);
+
+		window.NotifyOpening();
 	}
 
 	public void CloseWindow(Window window)
 	{
 		if (window.Host == null)
 			return;
+
+		window.NotifyClosing();
 
 		this.pendingClosures.Enqueue(window.Host);
 		this.Hosts.Remove(window.Host);

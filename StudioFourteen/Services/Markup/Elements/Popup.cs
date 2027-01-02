@@ -15,12 +15,12 @@
 
 namespace StudioFourteen.Services.Markup;
 
+using System;
 using System.Xml;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 public partial class Popup : ContentElement
 {
-	private static Popup? openPopup;
 	private PopupWindow? popupWindow;
 
 	[ObservableProperty] public partial bool Open { get; set; }
@@ -34,7 +34,7 @@ public partial class Popup : ContentElement
 
 	partial void OnOpenChanged(bool value)
 	{
-		if (value && openPopup == null)
+		if (value && this.popupWindow?.IsOpen != true)
 		{
 			if (this.popupWindow == null)
 			{
@@ -45,20 +45,20 @@ public partial class Popup : ContentElement
 				this.popupWindow.Width = new(200);
 				this.popupWindow.Height = new(200);
 				this.popupWindow.Popup = this;
+				this.popupWindow.Closing += this.OnPopupWindowClosing;
 			}
 
-			openPopup = this;
 			Studio.Interface.OpenWindow(this.popupWindow);
 		}
-		else if (!value && openPopup == this)
+		else if (!value && this.popupWindow?.IsOpen == true)
 		{
-			openPopup = null;
-
-			if (this.popupWindow != null)
-			{
-				Studio.Interface.CloseWindow(this.popupWindow);
-			}
+			this.popupWindow.Close();
 		}
+	}
+
+	private void OnPopupWindowClosing(Window sender)
+	{
+		this.Open = false;
 	}
 }
 
@@ -66,10 +66,16 @@ public class PopupWindow : Window
 {
 	public Popup? Popup { get; set; }
 
-	protected override string? DefaultTemplate => base.DefaultTemplate;
+	protected override string? DefaultTemplate => "PopupWindow";
 
 	public override void Initialize(ElementBase? parent)
 	{
 		base.Initialize(this.Popup);
+	}
+
+	protected override void LostForeground()
+	{
+		base.LostForeground();
+		this.Close();
 	}
 }

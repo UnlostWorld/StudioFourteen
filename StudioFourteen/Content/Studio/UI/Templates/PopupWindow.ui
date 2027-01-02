@@ -1,0 +1,28 @@
+<Resources>
+	<Template Name="PopupWindow">
+		<Setter Condition="Background" Target="Shadow" Property="Color" Value="#00000033"/>
+
+		<Stack Name="WindowContent">
+			<Blur
+				CornerRadius="25"/>
+
+			<Image
+				Name="Shadow"
+				Source="UI/WindowShadow.png"
+				NineSliceBorder="64"
+				Margin="-48, -32, -48, -64"
+				NoClipping="True"
+				Color="#00000066"/>
+
+			<Rectangle
+				Template="WindowShadowShape" />
+
+			<Rectangle
+				Name="BackgroundShape"
+				Template="WindowBackgroundShape" />
+
+			<ContentPresenter
+				Margin="10"/>
+		</Stack>
+	</Template>
+</Resources>
