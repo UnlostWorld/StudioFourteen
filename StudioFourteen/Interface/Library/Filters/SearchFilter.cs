@@ -24,6 +24,8 @@ public partial class SearchFilter : FilterBase
 
 	[ObservableProperty] public partial string Search { get; set; }
 
+	protected override string? DefaultTemplate => "SearchFilter";
+
 	public void Clear()
 	{
 		this.Search = string.Empty;
@@ -47,5 +49,10 @@ public partial class SearchFilter : FilterBase
 			return true;
 
 		return entry.Search(this.query);
+	}
+
+	partial void OnSearchChanged(string value)
+	{
+		this.OnFilterChanged();
 	}
 }

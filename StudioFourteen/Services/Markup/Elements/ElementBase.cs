@@ -150,6 +150,31 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		return null;
 	}
 
+	public List<T> GetDescendants<T>(string? name = null)
+		where T : ElementBase
+	{
+		List<T> results = new();
+		this.GetDescendants<T>(ref results, name);
+		return results;
+	}
+
+	public void GetDescendants<T>(ref List<T> results, string? name = null)
+		where T : ElementBase
+	{
+		if (name == null || this.Name == name)
+		{
+			if (this is T tElement)
+			{
+				results.Add(tElement);
+			}
+		}
+
+		foreach(ElementBase childElement in this.Children)
+		{
+			childElement.GetDescendants<T>(ref results, name);
+		}
+	}
+
 	public T? GetChild<T>()
 		where T : ElementBase
 	{

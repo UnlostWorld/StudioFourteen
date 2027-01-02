@@ -21,11 +21,15 @@ using StudioFourteen.Services.Markup.Controls;
 
 public abstract class FilterBase : ControlBase, ILibraryFilter
 {
+	public delegate void FilterEvent(FilterBase sender);
+
+	public event FilterEvent? FilterChanged;
+
 	public abstract void Freeze();
 	public abstract bool Filter(LibraryEntryBase entry);
 
-	protected void ApplyFilters()
+	protected void OnFilterChanged()
 	{
-		throw new NotImplementedException();
+		this.FilterChanged?.Invoke(this);
 	}
 }

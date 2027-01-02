@@ -28,6 +28,9 @@ public partial class EquipmentSlotFilter : FilterBase
 	private EquipmentSlot slot;
 
 	[ObservableProperty] public partial EquipmentSlot Slot { get; set; }
+	public string SlotName => this.Slot.ToString();
+
+	protected override string? DefaultTemplate => "EquipmentSlotFilter";
 
 	public override void Freeze()
 	{

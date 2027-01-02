@@ -1,0 +1,7 @@
+<Resources>
+	<Template Name="SearchFilter">
+		<TextBox Text="$Search">
+			<IconBlock Icon="Search" Margin="2"/>
+		</TextBox>
+	</Template>
+</Resources>

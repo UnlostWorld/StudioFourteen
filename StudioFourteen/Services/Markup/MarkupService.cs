@@ -18,78 +18,17 @@ namespace StudioFourteen.Services.Markup;
 using System;
 using System.Collections.Generic;
 using System.Xml;
-using StudioFourteen.Interface;
-using StudioFourteen.Interface.Library;
-using StudioFourteen.Services.Markup.Controls;
 using StudioFourteen.Services.Markup.ValueConverters;
 using StudioFourteen.Services.Markup.ValueParsers;
+using StudioFourteen.Utilities;
 
 public class MarkupService : IService
 {
 	private readonly global::Dalamud.Interface.Windowing.WindowSystem windowSystem = new("StudioFourteenMarkupService");
 	private readonly MarkupInspector debugWindow = new();
 
-	private readonly List<Type> elements = new()
-	{
-		typeof(Blur),
-		typeof(ContentPresenter),
-		typeof(Controls.Button),
-		typeof(Controls.NumberBox),
-		typeof(Controls.QuaternionControl),
-		typeof(Controls.Selector),
-		typeof(Controls.SelectorItem),
-		typeof(Controls.SelectorThumb),
-		typeof(Controls.SelectorTrack),
-		typeof(Controls.Stepper),
-		typeof(Controls.TextBox),
-		typeof(Controls.ToggleButton),
-		typeof(Controls.TransformControl),
-		typeof(Controls.Vector3Control),
-		typeof(Grid),
-		typeof(IconBlock),
-		typeof(Image),
-		typeof(Include),
-		typeof(List),
-		typeof(Pages),
-		typeof(Resources),
-		typeof(Setter),
-		typeof(Shapes.Circle),
-		typeof(Shapes.Rectangle),
-		typeof(Stack),
-		typeof(Template),
-		typeof(Thumb),
-		typeof(TextBlock),
-		typeof(TextureImage),
-		typeof(Window),
-
-		typeof(Outliner),
-		typeof(Inspector),
-		typeof(InspectorLink),
-		typeof(LibraryInspector),
-	};
-
-	private readonly List<ParserBase> valueParsers = new()
-	{
-		new BoolParser(),
-		new CallbackParser(),
-		new ColorParser(),
-		new EnumParser(),
-		new FloatParser(),
-		new IntParser(),
-		new MarginParser(),
-		new SizeListParser(),
-		new SizeParser(),
-		new StringParser(),
-		new UiElementParser(),
-	};
-
-	private readonly List<ValueConverter> valueConverters = new()
-	{
-		new IntToByteConverter(),
-		new IntToShortConverter(),
-		new IntToUShortConverter(),
-	};
-
+	private readonly List<ParserBase> valueParsers;
+	private readonly List<ValueConverter> valueConverters;
 	private readonly Dictionary<Type, ParserBase?> parserLookup = new();
 	private readonly Dictionary<string, Type> elementLookup = new();
 
@@ -101,10 +40,14 @@ public class MarkupService : IService
 		this.debugWindow.IsOpen = true;
 		this.windowSystem.AddWindow(this.debugWindow);
 
-		foreach(Type elementType in this.elements)
+		List<Type> elementTypes = Types.GetAllTypes<ElementBase>();
+		foreach(Type elementType in elementTypes)
 		{
 			this.elementLookup.Add(elementType.Name, elementType);
 		}
+
+		this.valueParsers = Types.CreateInstancesOfAllTypes<ParserBase>();
+		this.valueConverters = Types.CreateInstancesOfAllTypes<ValueConverter>();
 	}
 
 	public ElementBase Parse(XmlElement xmlElement, ElementBase? parent = null)

@@ -25,11 +25,16 @@
 			<Rectangle
 				Name="Background"
 				Margin="1"
-				Fill="#111111FF"
+				Fill="#11111177"
 				Stroke="#555555FF"
 				CornerRadius="16"/>
 
-			<ContentPresenter Padding="10,4"/>
+			<Grid Columns="28,*">
+				<ContentPresenter Margin="6,4,2,4"/>
+				<ContentPresenter Name="TextArea" Padding="3, 4, 10, 4"/>
+			</Grid>
+
+
 		</Stack>
 	</Template>
 </Resources>

@@ -1,0 +1,5 @@
+<Resources>
+	<Template Name="EquipmentSlotFilter">
+		<TextBlock Text="$SlotName"/>
+	</Template>
+</Resources>

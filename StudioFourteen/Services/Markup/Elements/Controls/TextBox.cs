@@ -15,6 +15,7 @@
 
 namespace StudioFourteen.Services.Markup.Controls;
 
+using System;
 using System.Numerics;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -28,6 +29,9 @@ using ImGui = global::Dalamud.Bindings.ImGui.ImGui;
 
 public partial class TextBox : ControlBase
 {
+	private readonly Guid textGuid = Guid.NewGuid();
+	private ContentPresenter? textArea;
+
 	[ObservableProperty] public partial bool IsFocused { get; private set; }
 	[ObservableProperty] public partial string Text { get; set; }
 	[ObservableProperty] public partial string Hint { get; set; }
@@ -45,15 +49,15 @@ public partial class TextBox : ControlBase
 		if (text == null)
 			text = string.Empty;
 
-		if (this.Root == null || this.innerPresenter == null)
+		if (this.Root == null || this.textArea == null)
 			return;
 
 		string hint = this.Hint;
 		int maxLength = 1024;
 
-		Margin padding = this.innerPresenter.Padding;
-		Vector2 pos = this.innerPresenter.LayoutPosition - this.Root.LayoutPosition + padding.TL;
-		Vector2 size = this.innerPresenter.LayoutSize - padding.HV;
+		Margin padding = this.textArea.Padding;
+		Vector2 pos = this.textArea.LayoutPosition - this.Root.LayoutPosition + padding.TL;
+		Vector2 size = this.textArea.LayoutSize - padding.HV;
 
 		ImGui.PushStyleColor(ImGuiCol.FrameBg, 0);
 
@@ -65,7 +69,7 @@ public partial class TextBox : ControlBase
 				ImGui.SetKeyboardFocusHere();
 
 			ImGui.SetCursorPos(pos);
-			ImGui.InputTextEx($"###{this.Name}", hint, ref text, maxLength, size, flags);
+			ImGui.InputTextEx($"###{this.textGuid}", hint, ref text, maxLength, size, flags);
 
 			this.IsFocused = ImGui.IsItemFocused() && ImGui.IsWindowFocused() && ImGui.GetIO().WantTextInput;
 		}
@@ -80,6 +84,8 @@ public partial class TextBox : ControlBase
 	protected override void OnApplyTemplate(Template template)
 	{
 		base.OnApplyTemplate(template);
+
+		this.textArea = this.GetDescendant<ContentPresenter>("TextArea");
 	}
 
 	partial void OnIsFocusedChanged(bool value)

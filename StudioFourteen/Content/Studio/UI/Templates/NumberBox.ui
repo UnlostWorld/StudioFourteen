@@ -16,7 +16,7 @@
 		<Setter Condition="Disabled" Target="Background" Property="Stroke" Value="#111111FF"/>
 		<Setter Condition="Disabled" Target="Shadow" Property="Stroke" Value="#00000000"/>
 
-		<Setter Condition="HasMarker" Target="Content" Property="Padding" Value="25, 4, 10, 4"/>
+		<Setter Condition="HasMarker" Target="TextArea" Property="Padding" Value="25, 4, 10, 4"/>
 
 		<Stack>
 			<Rectangle
@@ -39,7 +39,7 @@
 				Margin="10"/>
 
 			<ContentPresenter
-				Name="Content"
+				Name="TextArea"
 				Padding="10, 4, 10, 4"/>
 		</Stack>
 	</Template>

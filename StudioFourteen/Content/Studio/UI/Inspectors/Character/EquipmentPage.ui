@@ -1,5 +1,12 @@
 <Grid Rows="*, 32">
-	<LibraryInspector Value="$Item" Margin="0,0,0,6"/>
+	<LibraryInspector Value="$Item" Margin="0,0,0,6">
+		<Grid>
+			<!-- Cant change slot, so hide the filter. -->
+			<EquipmentSlotFilter Slot="$Slot" Visibility="Collapsed"/>
+
+			<SearchFilter/>
+		</Grid>
+	</LibraryInspector>
 
 	<Grid Columns="*,*">
 		<Stepper Value="$Id" Name="IdInput" Margin="0,0,2,0"/>

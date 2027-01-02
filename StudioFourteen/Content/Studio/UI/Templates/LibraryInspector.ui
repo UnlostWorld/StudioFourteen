@@ -1,10 +1,13 @@
 <Resources>
 	<Template Name="LibraryInspector">
-		<List
-			Items="$Entries"
-			ItemTemplate="LibraryInspectorItem"
-			Margin="0"
-			Spacing="6"/>
+		<Grid Rows="34,*">
+			<ContentPresenter />
+			<List
+				Items="$Entries"
+				ItemTemplate="LibraryInspectorItem"
+				Margin="0"
+				Spacing="6"/>
+		</Grid>
 	</Template>
 
 	<Template Name="LibraryInspectorItem">

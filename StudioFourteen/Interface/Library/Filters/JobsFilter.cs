@@ -85,6 +85,6 @@ public partial class JobsFilter : FilterBase
 
 	private void OnJobsChanged(object? sender, NotifyCollectionChangedEventArgs e)
 	{
-		this.ApplyFilters();
+		this.OnFilterChanged();
 	}
 }

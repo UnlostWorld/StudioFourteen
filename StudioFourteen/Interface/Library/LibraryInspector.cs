@@ -18,6 +18,7 @@ namespace StudioFourteen.Interface.Library;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using StudioFourteen.Interface.Library.Filters;
@@ -30,7 +31,7 @@ public partial class LibraryInspector : ControlBase
 {
 	private readonly DelayedFunction search;
 	private readonly List<LibraryEntryBase> entries = new();
-	private readonly List<FilterBase> filters = new();
+	private List<FilterBase> filters = new();
 
 	public LibraryInspector()
 	{
@@ -46,22 +47,23 @@ public partial class LibraryInspector : ControlBase
 	{
 		base.Initialize();
 		this.Search();
+
+		foreach(FilterBase filter in this.filters)
+		{
+			filter.FilterChanged -= this.OnFilterChanged;
+		}
+
+		this.filters = this.GetDescendants<FilterBase>();
+
+		foreach(FilterBase filter in this.filters)
+		{
+			filter.FilterChanged += this.OnFilterChanged;
+		}
 	}
 
 	public void Search()
 	{
 		this.search.Invoke();
-	}
-
-	public void AddFilter(FilterBase filter)
-	{
-		this.filters.Add(filter);
-		this.Search();
-	}
-
-	public void RemoveFilter(FilterBase filter)
-	{
-		this.filters.Add(filter);
 	}
 
 	private async Task SearchAsyncSafe()
@@ -79,6 +81,9 @@ public partial class LibraryInspector : ControlBase
 	private async Task SearchAsync()
 	{
 		await TickService.UiTick();
+
+		Stopwatch sw = new();
+		sw.Start();
 
 		LibraryEntryBase? current = this.Value;
 		foreach (FilterBase filter in this.filters)
@@ -104,6 +109,9 @@ public partial class LibraryInspector : ControlBase
 			}
 		});
 
+		sw.Stop();
+		Studio.Log.Information($"Search completed in {sw.ElapsedMilliseconds}ms. Found {this.entries.Count} results.");
+
 		await TickService.UiTick();
 
 		if (this.Entries == null)
@@ -112,5 +120,10 @@ public partial class LibraryInspector : ControlBase
 		this.Entries.Replace(this.entries);
 
 		this.Value = current;
+	}
+
+	private void OnFilterChanged(FilterBase sender)
+	{
+		this.Search();
 	}
 }
