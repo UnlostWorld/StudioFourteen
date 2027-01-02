@@ -37,7 +37,7 @@ public class Setter : ElementBase
 			target = element.GetChild(this.Target);
 
 		if (target == null)
-			throw new Exception("Failed to find target for setter");
+			return;
 
 		target.PushProperty(this, this.Property, this.Value, defaultsOnly);
 	}

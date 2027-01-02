@@ -28,6 +28,7 @@ public abstract class ContentElement : UiElement
 	private readonly Dictionary<string, List<Setter>> stateSetters = new();
 
 	private UiElement? content;
+	private UiElement? templateInstance;
 
 	public Margin Padding { get; set; }
 
@@ -38,7 +39,8 @@ public abstract class ContentElement : UiElement
 		{
 			if (this.content != null)
 			{
-				this.RemoveChild(this.content);
+				this.innerPresenter?.Content = null;
+				this.DisposeChild(this.content);
 				this.content = null;
 			}
 
@@ -46,7 +48,14 @@ public abstract class ContentElement : UiElement
 
 			if (this.content != null)
 			{
-				this.AddChild(this.content);
+				if (this.innerPresenter != null)
+				{
+					this.innerPresenter.Content = value;
+				}
+				else
+				{
+					this.AddChild(this.content);
+				}
 			}
 		}
 	}
@@ -68,7 +77,9 @@ public abstract class ContentElement : UiElement
 		if (this.Visibility == Visibilities.Collapsed)
 			return;
 
-		if (this.Content != null)
+		LayoutElementBase? child = this.templateInstance ?? this.GetChild<LayoutElementBase>();
+
+		if (child != null)
 		{
 			Vector2 childPosition = new(
 				this.LayoutPosition.X + this.Padding.Left,
@@ -78,13 +89,13 @@ public abstract class ContentElement : UiElement
 				this.LayoutSize.X - (this.Padding.Left + this.Padding.Right),
 				this.LayoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
 
-			this.Content.Layout(childPosition, childMaxSize);
+			child.Layout(childPosition, childMaxSize);
 
 			if (this.Height.IsShrink)
-				this.layoutSize.Y = this.Content.LayoutSize.Y;
+				this.layoutSize.Y = child.LayoutSize.Y;
 
 			if (this.Width.IsShrink)
-				this.layoutSize.X = this.Content.LayoutSize.X;
+				this.layoutSize.X = child.LayoutSize.X;
 
 			// If we shrunk, re-layout children so that any alignments can update
 			// to the new boundaries.
@@ -98,7 +109,7 @@ public abstract class ContentElement : UiElement
 					this.LayoutSize.X - (this.Padding.Left + this.Padding.Right),
 					this.LayoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
 
-				this.Content.Layout(childPosition, childMaxSize);
+				child.Layout(childPosition, childMaxSize);
 			}
 		}
 	}
@@ -107,7 +118,7 @@ public abstract class ContentElement : UiElement
 	{
 		this.states[state] = enabled;
 
-		if (this.Content == null)
+		if (this.templateInstance == null)
 			return;
 
 		if (!this.stateSetters.ContainsKey(state))
@@ -117,11 +128,11 @@ public abstract class ContentElement : UiElement
 		{
 			if (enabled)
 			{
-				setter.Apply(this.Content);
+				setter.Apply(this.templateInstance);
 			}
 			else
 			{
-				setter.Revert(this.Content);
+				setter.Revert(this.templateInstance);
 			}
 		}
 	}
@@ -130,33 +141,32 @@ public abstract class ContentElement : UiElement
 	{
 		base.OnApplyTemplate(template);
 
-		UiElement? oldContent;
-		if (this.innerPresenter != null)
-		{
-			oldContent = this.innerPresenter.Content;
-			this.content = oldContent;
-			this.innerPresenter.content = null;
-
-			this.RemoveAllChildren();
-		}
+		if (this.templateInstance != null)
+			this.DisposeChild(this.templateInstance);
 
 		UiElement? uiTemplate = template.GetChild<UiElement>();
 		if (uiTemplate == null)
 			throw new Exception("No UI Element in template for content element");
 
-		UiElement? uiTemplateInstance = uiTemplate.Duplicate() as UiElement;
+		this.templateInstance = uiTemplate.Duplicate() as UiElement;
 
-		if (uiTemplateInstance == null)
+		if (this.templateInstance == null)
 			throw new Exception("Failed to duplicate ui template element");
 
-		oldContent = this.content;
-		this.content = null;
+		////if (this.Content != null)
+		////	this.DisposeChild(this.Content);
 
-		this.Content = uiTemplateInstance;
+		this.innerPresenter = this.templateInstance.GetDescendant<ContentPresenter>();
+		this.AddChild(this.templateInstance);
 
-		this.innerPresenter = this.Content.GetDescendant<ContentPresenter>();
-		if (this.innerPresenter != null && oldContent != null)
-			this.innerPresenter.Content = oldContent;
+		if (this.Content == null)
+			return;
+
+		if (this.innerPresenter != null)
+		{
+			Studio.Log.Information($"Move {this.Content} to {this.innerPresenter}");
+			this.innerPresenter.Content = this.Content;
+		}
 
 		List<Setter> setters = template.GetChildren<Setter>();
 
@@ -172,7 +182,7 @@ public abstract class ContentElement : UiElement
 
 			if (this.states.TryGetValue(setter.Condition, out bool value) && value == true)
 			{
-				setter.Apply(this.Content);
+				setter.Apply(this.templateInstance);
 			}
 		}
 	}

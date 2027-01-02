@@ -86,4 +86,9 @@ public struct Color
 			| ((uint)(this.B * 255) << 16)
 			| ((uint)(this.A * 255) << 24);
 	}
+
+	public override string ToString()
+	{
+		return $"#{this.ToImGuiColor():X8}";
+	}
 }

@@ -1,10 +1,9 @@
 <Resources>
 	<Template Name="PopupWindow">
-		<Setter Condition="Background" Target="Shadow" Property="Color" Value="#00000033"/>
-
 		<Stack Name="WindowContent">
 			<Blur
-				CornerRadius="25"/>
+				Margin="7"
+				CornerRadius="$CornerRadius"/>
 
 			<Image
 				Name="Shadow"
@@ -12,17 +11,25 @@
 				NineSliceBorder="64"
 				Margin="-48, -32, -48, -64"
 				NoClipping="True"
-				Color="#00000066"/>
+				Color="$ShadowColor"/>
 
 			<Rectangle
-				Template="WindowShadowShape" />
+				Margin="6"
+				Template="WindowShadowShape"
+				CornerRadius="$CornerRadius"/>
 
 			<Rectangle
+				Margin="7"
 				Name="BackgroundShape"
-				Template="WindowBackgroundShape" />
+				Template="WindowBackgroundShape"
+				CornerRadius="$CornerRadius"/>
 
 			<ContentPresenter
-				Margin="10"/>
+				Name="ButtonContent"
+				Padding="5,5"/>
+
+			<ContentPresenter
+				Margin="10,42,10,10"/>
 		</Stack>
 	</Template>
 </Resources>

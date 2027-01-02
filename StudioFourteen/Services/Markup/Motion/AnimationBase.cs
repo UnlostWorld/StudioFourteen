@@ -31,7 +31,8 @@ public abstract class AnimationBase
 
 	public float Time { get; set; } = 0.0f;
 	public float Duration { get; set; } = 1.0f;
-	public bool IsComplete { get; private set; }
+	public bool IsComplete { get; private set; } = true;
+	public bool Reverse { get; set; }
 
 	public float Progress
 	{
@@ -65,6 +66,10 @@ public abstract class AnimationBase
 		}
 
 		float p = this.Progress;
+
+		if (this.Reverse)
+			p = 1 - p;
+
 		if (this.Easing != null)
 			p = this.Easing.Ease(p);
 

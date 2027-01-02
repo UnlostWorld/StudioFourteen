@@ -67,7 +67,7 @@ public class MarkupInspector : DalamudImGuiWindow
 			{
 				foreach(ElementBase element in allElements)
 				{
-					if (element.Parent == null)
+					if (element.Parent == null || element is Window)
 					{
 						this.DrawTreeNode(element);
 					}

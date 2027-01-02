@@ -27,8 +27,9 @@ public abstract class AnimatedElementBase : ElementBase
 {
 	private readonly List<AnimationBase> animations = new();
 
-	public AnimatedElementBase()
+	public override void Initialize(ElementBase? parent)
 	{
+		base.Initialize(parent);
 		Studio.Tick.Add(Tick.TickChannels.Ui, this.OnUiTick);
 	}
 

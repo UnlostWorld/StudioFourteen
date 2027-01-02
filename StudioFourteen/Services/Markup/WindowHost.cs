@@ -48,8 +48,10 @@ public class WindowHost : DalamudImGuiWindow, IDisposable
 				this.Size = ImGui.GetMainViewport().Size;
 			}
 
-			if (this.Position == null)
-				this.Position = ImGui.GetWindowPos();
+			if (this.Window.Position == default)
+				this.Window.Position = ImGui.GetWindowPos();
+
+			this.Position = this.Window.Position;
 
 			if (this.Size == null)
 				this.Size = ImGui.GetWindowSize();
@@ -95,6 +97,7 @@ public class WindowHost : DalamudImGuiWindow, IDisposable
 		this.AllowClickthrough = this.Window.IsOverlayWindow;
 		this.IsClickthrough = this.Window.IsOverlayWindow;
 		this.AllowBackgroundBlur = false;
+		this.DisableWindowSounds = true;
 
 		if (this.Window.ResizeMode != Window.ResizeModes.Default)
 		{
@@ -106,8 +109,8 @@ public class WindowHost : DalamudImGuiWindow, IDisposable
 		}
 
 		WindowSizeConstraints constraints = new();
-		constraints.MinimumSize = new Vector2(100, 100);
-		constraints.MaximumSize = new Vector2(1920, 1080);
+		constraints.MinimumSize = new Vector2(15, 15);
+		constraints.MaximumSize = ImGui.GetMainViewport().Size;
 		this.SizeConstraints = constraints;
 
 		Vector2 size = default;

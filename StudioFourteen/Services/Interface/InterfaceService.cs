@@ -18,6 +18,7 @@ namespace StudioFourteen.Services.Interface;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Numerics;
 using global::Dalamud.Interface.ManagedFontAtlas;
 using StudioFourteen.Services.Markup;
 using StudioFourteen.Services.Markup.Input;
@@ -94,12 +95,19 @@ public class InterfaceService : IService
 		this.boldFont?.Dispose();
 	}
 
-	public Window? OpenWindow(string path)
+	public Window? OpenWindow(string path, Vector2 initialPosition = default, Vector2 initialSize = default)
 	{
 		MarkupWindowHost host = new(path);
 		this.Hosts.Add(host);
 		this.windowSystem.AddWindow(host);
 		host.Window?.NotifyOpening();
+
+		if (initialPosition != default)
+			host.Position = initialPosition;
+
+		if (initialSize != default)
+			host.Size = initialSize;
+
 		return host.Window;
 	}
 

@@ -38,6 +38,7 @@ public partial class Window : ContentElement
 	[ObservableProperty] public partial ResizeModes ResizeMode { get; set; } = ResizeModes.Default;
 	[ObservableProperty] public partial bool IsOverlayWindow { get; set; } = false;
 	[ObservableProperty] public partial bool IsForeground { get; set; }
+	[ObservableProperty] public partial Vector2 Position { get; set; }
 
 	public bool IsOpen { get; private set; }
 
@@ -82,6 +83,11 @@ public partial class Window : ContentElement
 		this.Closing?.Invoke(this);
 	}
 
+	public void TakeForeground()
+	{
+		this.Host?.TakeForeground();
+	}
+
 	protected virtual void BecameForeground()
 	{
 	}
@@ -107,9 +113,6 @@ public partial class Window : ContentElement
 
 	private void OnTitleDrag(Vector2 delta)
 	{
-		if (this.Host == null)
-			return;
-
-		this.Host.Position += delta;
+		this.Position += delta;
 	}
 }

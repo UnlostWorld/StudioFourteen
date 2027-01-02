@@ -96,7 +96,7 @@ public class Resources : ElementBase
 
 		if (this.contentResources != null)
 		{
-			this.RemoveChild(this.contentResources);
+			this.DisposeChild(this.contentResources);
 			this.contentResources.Dispose();
 		}
 

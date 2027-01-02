@@ -1,10 +1,7 @@
 <Resources>
 	<Template Name="JobsFilter">
-		<Stack Name="1">
-			<Popup Open="$IsOpen" Name="JobsFilterPopup">
-				<TextBlock Text="Hello World"/>
-			</Popup>
-			<ToggleButton IsOn="$IsOpen"/>
-		</Stack>
+		<Popup>
+			<TextBlock Text="Hello World"/>
+		</Popup>
 	</Template>
 </Resources>

@@ -105,7 +105,7 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 		}
 	}
 
-	public void RemoveChild(ElementBase element)
+	public void DisposeChild(ElementBase element)
 	{
 		element.Parent = null;
 		this.children.Remove(element);
@@ -180,16 +180,16 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 	public T? GetDescendant<T>(string? name = null)
 		where T : ElementBase
 	{
-		if (name == null || this.Name == name)
-		{
-			if (this is T tElement)
-			{
-				return tElement;
-			}
-		}
-
 		foreach(ElementBase childElement in this.children)
 		{
+			if (name == null || childElement.Name == name)
+			{
+				if (childElement is T tElement)
+				{
+					return tElement;
+				}
+			}
+
 			T? childResult = childElement.GetDescendant<T>(name);
 			if (childResult != null)
 				return childResult;
@@ -209,16 +209,16 @@ public abstract partial class ElementBase : StackableProperties, IDisposable
 	public void GetDescendants<T>(ref List<T> results, string? name = null)
 		where T : ElementBase
 	{
-		if (name == null || this.Name == name)
-		{
-			if (this is T tElement)
-			{
-				results.Add(tElement);
-			}
-		}
-
 		foreach(ElementBase childElement in this.children)
 		{
+			if (name == null || childElement.Name == name)
+			{
+				if (childElement is T tElement)
+				{
+					results.Add(tElement);
+				}
+			}
+
 			childElement.GetDescendants<T>(ref results, name);
 		}
 	}
