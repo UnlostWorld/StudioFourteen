@@ -1,35 +1,43 @@
 <Resources>
 	<Template Name="PopupWindow">
 		<Stack Name="WindowContent">
-			<Blur
-				Margin="7"
-				CornerRadius="$CornerRadius"/>
+			<Stack Name="WindowBackground" Margin="$AnimatedMargin">
+				<Blur
+					Margin="7"
+					CornerRadius="$CornerRadius"/>
 
-			<Image
-				Name="Shadow"
-				Source="UI/WindowShadow.png"
-				NineSliceBorder="64"
-				Margin="-48, -32, -48, -64"
-				NoClipping="True"
-				Color="$ShadowColor"/>
+				<Image
+					Name="Shadow"
+					Source="UI/WindowShadow.png"
+					NineSliceBorder="64"
+					Margin="-48, -32, -48, -64"
+					NoClipping="True"
+					Color="$ShadowColor"/>
 
-			<Rectangle
-				Margin="6"
-				Template="WindowShadowShape"
-				CornerRadius="$CornerRadius"/>
+				<Rectangle
+					Margin="6"
+					Template="WindowShadowShape"
+					CornerRadius="$CornerRadius"/>
 
-			<Rectangle
-				Margin="7"
-				Name="BackgroundShape"
-				Template="WindowBackgroundShape"
-				CornerRadius="$CornerRadius"/>
+				<Rectangle
+					Margin="7"
+					Name="BackgroundShape"
+					Template="WindowBackgroundShape"
+					CornerRadius="$CornerRadius"/>
+			</Stack>
+
 
 			<ContentPresenter
 				Name="ButtonContent"
-				Padding="5,5"/>
+				Margin="0,14,0,0"
+				Width="-"
+				Height="-"
+				HorizontalAlignment="Center"
+				VerticalAlignment="Top"/>
 
 			<ContentPresenter
 				Margin="10,42,10,10"/>
+
 		</Stack>
 	</Template>
 </Resources>

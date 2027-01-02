@@ -86,11 +86,6 @@ public class Stack : UiElement
 					index++;
 				}
 			}
-
-			if (this.Height.IsShrink)
-			{
-				this.layoutSize.Y = totalHeight + this.Padding.Bottom + this.Margin.Bottom;
-			}
 		}
 		else if (this.Direction == Directions.Horizontal)
 		{
@@ -111,11 +106,6 @@ public class Stack : UiElement
 					totalWidth += offset;
 					index++;
 				}
-			}
-
-			if (this.Width.IsShrink)
-			{
-				this.layoutSize.X = totalWidth + this.Padding.Right + this.Margin.Right;
 			}
 		}
 	}

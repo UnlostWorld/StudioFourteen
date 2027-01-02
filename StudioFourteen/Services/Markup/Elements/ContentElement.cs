@@ -60,6 +60,8 @@ public abstract class ContentElement : UiElement
 		}
 	}
 
+	public LayoutElementBase? Child => this.templateInstance ?? this.GetChild<LayoutElementBase>();
+
 	public override void Parse(XmlElement element)
 	{
 		base.Parse(element);
@@ -70,32 +72,40 @@ public abstract class ContentElement : UiElement
 		}
 	}
 
+	public override Vector2 GetDesiredSize(Vector2 layoutSize)
+	{
+		if (this.Child != null)
+		{
+			Vector2 size = this.Child.GetDesiredSize(layoutSize);
+
+			if (this.Width.IsValue)
+				size.X = this.Width.Value;
+
+			if (this.Height.IsValue)
+				size.Y = this.Height.Value;
+
+			return size;
+		}
+
+		return base.GetDesiredSize(layoutSize);
+	}
+
 	public override void Layout(Vector2 position, Vector2 maxSize)
 	{
 		base.Layout(position, maxSize);
 
-		if (this.Visibility == Visibilities.Collapsed)
-			return;
-
-		LayoutElementBase? child = this.templateInstance ?? this.GetChild<LayoutElementBase>();
-
-		if (child != null)
+		if (this.Child != null)
 		{
-			Vector2 childPosition = new(
-				this.LayoutPosition.X + this.Padding.Left,
-				this.LayoutPosition.Y + this.Padding.Top);
+			Vector2 childPosition = this.LayoutPosition + this.Padding.TL;
+			Vector2 childMaxSize = this.LayoutSize - this.Padding.HV;
 
-			Vector2 childMaxSize = new(
-				this.LayoutSize.X - (this.Padding.Left + this.Padding.Right),
-				this.LayoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
+			this.Child.Layout(childPosition, childMaxSize);
 
-			child.Layout(childPosition, childMaxSize);
-
-			if (this.Height.IsShrink)
-				this.layoutSize.Y = child.LayoutSize.Y;
+			/*if (this.Height.IsShrink)
+				this.layoutSize.Y = child.LayoutSize.Y + this.Padding.Vertical;
 
 			if (this.Width.IsShrink)
-				this.layoutSize.X = child.LayoutSize.X;
+				this.layoutSize.X = child.LayoutSize.X + this.Padding.Horizontal;
 
 			// If we shrunk, re-layout children so that any alignments can update
 			// to the new boundaries.
@@ -110,7 +120,7 @@ public abstract class ContentElement : UiElement
 					this.LayoutSize.Y - (this.Padding.Top + this.Padding.Bottom));
 
 				child.Layout(childPosition, childMaxSize);
-			}
+			}*/
 		}
 	}
 
@@ -163,10 +173,7 @@ public abstract class ContentElement : UiElement
 			return;
 
 		if (this.innerPresenter != null)
-		{
-			Studio.Log.Information($"Move {this.Content} to {this.innerPresenter}");
 			this.innerPresenter.Content = this.Content;
-		}
 
 		List<Setter> setters = template.GetChildren<Setter>();
 

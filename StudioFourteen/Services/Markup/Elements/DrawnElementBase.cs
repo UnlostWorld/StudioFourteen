@@ -33,16 +33,21 @@ public class DrawnElementBase : LayoutElementBase
 		if (this.Debug)
 		{
 			context.DrawList.AddRect(
-				this.LayoutPosition,
-				this.LayoutPosition + this.LayoutSize,
-				uint.MaxValue);
+				this.layoutPosition,
+				this.layoutPosition + this.layoutSize,
+				0xFFFFFFFF);
+
+			context.DrawList.AddRect(
+				this.layoutMaxPosition,
+				this.layoutMaxPosition + this.layoutMaxSize,
+				0xFFFFFFDD);
 		}
 
 		if (!this.IsInitialized)
 		{
 			context.DrawList.AddRect(
-				this.LayoutPosition,
-				this.LayoutPosition + this.LayoutSize,
+				this.layoutPosition,
+				this.layoutPosition + this.layoutSize,
 				0xFF0000FF);
 		}
 

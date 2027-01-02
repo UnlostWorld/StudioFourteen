@@ -49,42 +49,28 @@ public partial class Popup : Button
 		size.Y += 12;
 
 		Studio.Interface.OpenWindow(this.popupWindow);
-		this.popupWindow.Begin(pos, size, new(600, 400));
+		this.popupWindow.Begin(pos, size, new(350, 400));
 		this.Visibility = Visibilities.Hidden;
 	}
 
 	private void OnPopupWindowClosing(Window sender)
 	{
 		this.Visibility = Visibilities.Visible;
+		this.Content = this.popupWindow?.Content;
 	}
 }
 
 public partial class PopupWindow : Window
 {
 	private readonly float animationDuration = 0.25f;
-	private readonly SizeAnimation widthAnimation;
-	private readonly SizeAnimation heightAnimation;
 	private readonly FloatAnimation cornerRadiusAnimation;
-	private readonly Vector2Animation positionAnimation;
 	private readonly ColorAnimation shadowAnimation;
+	private readonly MarginAnimation marginAnimation;
 
 	public PopupWindow()
 	{
-		this.widthAnimation = this.CreateAnimation<SizeAnimation>(nameof(Window.Width));
-		this.widthAnimation.Duration = this.animationDuration;
-		this.widthAnimation.Easing = new CubicEaseInOut();
-
-		this.heightAnimation = this.CreateAnimation<SizeAnimation>(nameof(Window.Height));
-		this.heightAnimation.Duration = this.animationDuration;
-		this.heightAnimation.Easing = new CubicEaseInOut();
-
-		this.positionAnimation = this.CreateAnimation<Vector2Animation>(nameof(Window.Position));
-		this.positionAnimation.Duration = this.animationDuration;
-		this.positionAnimation.Easing = new CubicEaseInOut();
-
 		this.shadowAnimation = this.CreateAnimation<ColorAnimation>(nameof(PopupWindow.ShadowColor));
 		this.shadowAnimation.Duration = this.animationDuration;
-		this.shadowAnimation.Easing = new CubicEaseInOut();
 		this.shadowAnimation.From = new Color(0, 0, 0, 0.0f);
 		this.shadowAnimation.To = new Color(0, 0, 0, 0.25f);
 
@@ -92,15 +78,19 @@ public partial class PopupWindow : Window
 		this.cornerRadiusAnimation.From = 16;
 		this.cornerRadiusAnimation.To = 25;
 		this.cornerRadiusAnimation.Duration = this.animationDuration;
-		this.cornerRadiusAnimation.Easing = new CubicEaseInOut();
 
-		this.widthAnimation.AnimationComplete += this.OnAnimationComplete;
+		this.marginAnimation = this.CreateAnimation<MarginAnimation>(nameof(PopupWindow.AnimatedMargin));
+		this.marginAnimation.Duration = this.animationDuration;
+		this.marginAnimation.Easing = new SineEaseOut();
+		this.marginAnimation.To = Margin.Zero;
+		this.marginAnimation.AnimationComplete += this.OnAnimationComplete;
 	}
 
 	public Popup? Popup { get; set; }
 
 	[ObservableProperty] public partial float CornerRadius { get; set; }
 	[ObservableProperty] public partial Color ShadowColor { get; set; }
+	[ObservableProperty] public partial Margin AnimatedMargin { get; set; }
 
 	protected override string? DefaultTemplate => "PopupWindow";
 
@@ -111,27 +101,18 @@ public partial class PopupWindow : Window
 
 	public void Begin(Vector2 initialPosition, Vector2 initialSize, Vector2 destinationSize)
 	{
-		this.Width = new(initialSize.X);
-		this.Height = new(initialSize.Y);
-		this.Position = initialPosition;
+		this.Width = new(destinationSize.X);
+		this.Height = new(destinationSize.Y);
 
-		this.widthAnimation.From = new Size(initialSize.X);
-		this.widthAnimation.To = new Size(destinationSize.X);
-		this.widthAnimation.Reverse = false;
-		this.widthAnimation.Begin();
+		Vector2 offset = destinationSize - initialSize;
 
-		this.heightAnimation.From = new Size(initialSize.Y);
-		this.heightAnimation.To = new Size(destinationSize.Y);
-		this.heightAnimation.Reverse = false;
-		this.heightAnimation.Begin();
-
-		Vector2 offset = (destinationSize - initialSize) / 2;
+		this.AnimatedMargin = new(offset.X / 2, 0, offset.X / 2, offset.Y);
 		offset.Y = 0;
+		this.Position = initialPosition - (offset / 2);
 
-		this.positionAnimation.From = initialPosition;
-		this.positionAnimation.To = new(initialPosition.X - offset.X, initialPosition.Y - offset.Y);
-		this.positionAnimation.Reverse = false;
-		this.positionAnimation.Begin();
+		this.marginAnimation.From = this.AnimatedMargin;
+		this.marginAnimation.Reverse = false;
+		this.marginAnimation.Begin();
 
 		this.cornerRadiusAnimation.Reverse = false;
 		this.cornerRadiusAnimation.Begin();
@@ -149,19 +130,16 @@ public partial class PopupWindow : Window
 
 	protected override void LostForeground()
 	{
+		if (this.Debug)
+			return;
+
 		base.LostForeground();
 
-		this.widthAnimation.Reverse = true;
-		this.widthAnimation.Begin();
-
-		this.heightAnimation.Reverse = true;
-		this.heightAnimation.Begin();
+		this.marginAnimation.Reverse = true;
+		this.marginAnimation.Begin();
 
 		this.cornerRadiusAnimation.Reverse = true;
 		this.cornerRadiusAnimation.Begin();
-
-		this.positionAnimation.Reverse = true;
-		this.positionAnimation.Begin();
 
 		this.shadowAnimation.Reverse = true;
 		this.shadowAnimation.Begin();

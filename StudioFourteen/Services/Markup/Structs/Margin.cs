@@ -57,6 +57,15 @@ public struct Margin
 	public Vector2 BR => new(this.Right, this.Bottom);
 	public Vector2 HV => new(this.Horizontal, this.Vertical);
 
+	public static Margin Lerp(Margin from, Margin to, float p)
+	{
+		return new Margin(
+			float.Lerp(from.Left, to.Left, p),
+			float.Lerp(from.Top, to.Top, p),
+			float.Lerp(from.Right, to.Right, p),
+			float.Lerp(from.Bottom, to.Bottom, p));
+	}
+
 	public override string ToString()
 	{
 		return $"<{this.Left}, {this.Top}, {this.Right}, {this.Bottom}>";

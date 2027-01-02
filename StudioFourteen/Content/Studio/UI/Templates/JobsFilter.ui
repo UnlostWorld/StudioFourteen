@@ -1,7 +1,7 @@
 <Resources>
 	<Template Name="JobsFilter">
 		<Popup>
-			<TextBlock Text="Hello World"/>
+			<TextBlock Text="All Jobs" HorizontalAlignment="Center" Width="Shrink"/>
 		</Popup>
 	</Template>
 </Resources>

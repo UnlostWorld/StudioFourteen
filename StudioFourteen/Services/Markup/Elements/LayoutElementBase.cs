@@ -23,6 +23,9 @@ public abstract partial class LayoutElementBase : AnimatedElementBase
 {
 	protected Vector2 layoutPosition;
 	protected Vector2 layoutSize;
+	protected Vector2 layoutMaxPosition;
+	protected Vector2 layoutMaxSize;
+	protected Vector2 layoutDesiredSize;
 
 	public enum HorizontalAlignments
 	{
@@ -56,9 +59,14 @@ public abstract partial class LayoutElementBase : AnimatedElementBase
 
 	public Vector2 LayoutPosition => this.layoutPosition;
 	public Vector2 LayoutSize => this.layoutSize;
+	public Vector2 LayoutMaxPosition => this.layoutMaxPosition;
+	public Vector2 LayoutMaxSize => this.layoutMaxSize;
+	public Vector2 LayoutDesiredSize => this.layoutDesiredSize;
 
 	public virtual void Layout(Vector2 position, Vector2 maxSize)
 	{
+		this.layoutMaxSize = maxSize;
+		this.layoutMaxPosition = position;
 		this.layoutPosition = position;
 
 		if (this.Visibility == Visibilities.Collapsed)
@@ -80,51 +88,55 @@ public abstract partial class LayoutElementBase : AnimatedElementBase
 		if (this.Height.IsValue)
 			this.layoutSize.Y = this.Height.Value;
 
-		////if (this.Height.IsExpand)
-		////	this.layoutSize.X -= this.Margin.Left + this.Margin.Right;
-
-		////if (this.Width.IsExpand)
-		////	this.layoutSize.Y -= this.Margin.Top + this.Margin.Bottom;
-
 		this.layoutSize.X = MathF.Max(this.layoutSize.X, this.MinWidth);
 		this.layoutSize.Y = MathF.Max(this.layoutSize.Y, this.MinHeight);
 
-		this.LayoutAlign();
+		this.layoutDesiredSize = this.GetDesiredSize(this.layoutSize);
+
+		if (this.Width.IsExpand)
+			this.layoutDesiredSize.X = this.layoutSize.X;
+
+		if (this.Height.IsExpand)
+			this.layoutDesiredSize.Y = this.layoutSize.Y;
+
+		this.layoutSize = this.layoutDesiredSize;
+
+		Vector2 delta = this.layoutMaxSize - this.layoutSize;
+
+		if (this.Width.IsShrink)
+		{
+			if (this.HorizontalAlignment == HorizontalAlignments.Center)
+			{
+				this.layoutPosition.X += delta.X / 2;
+			}
+			else if (this.HorizontalAlignment == HorizontalAlignments.Right)
+			{
+				this.layoutPosition.X += delta.X;
+			}
+		}
+
+		if (this.Height.IsShrink)
+		{
+			if (this.VerticalAlignment == VerticalAlignments.Center)
+			{
+				this.layoutPosition.Y += delta.Y / 2;
+			}
+			else if (this.VerticalAlignment == VerticalAlignments.Bottom)
+			{
+				this.layoutPosition.Y += delta.Y;
+			}
+		}
 	}
 
 	public virtual Vector2 GetDesiredSize(Vector2 layoutSize)
 	{
-		return layoutSize;
-	}
+		Vector2 size = layoutSize;
+		if (this.Width.IsValue)
+			size.X = this.Width.Value;
 
-	public virtual void LayoutAlign()
-	{
-		Vector2 finalSize = this.GetDesiredSize(this.layoutSize);
+		if (this.Height.IsValue)
+			size.Y = this.Height.Value;
 
-		Vector2 delta = this.LayoutSize - finalSize;
-
-		if (this.Width.IsShrink)
-			this.layoutSize.X = finalSize.X;
-
-		if (this.Height.IsShrink)
-			this.layoutSize.Y = finalSize.Y;
-
-		if (this.HorizontalAlignment == HorizontalAlignments.Center)
-		{
-			this.layoutPosition.X += delta.X / 2;
-		}
-		else if (this.HorizontalAlignment == HorizontalAlignments.Right)
-		{
-			this.layoutPosition.X += delta.X;
-		}
-
-		if (this.VerticalAlignment == VerticalAlignments.Center)
-		{
-			this.layoutPosition.Y += delta.Y / 2;
-		}
-		else if (this.VerticalAlignment == VerticalAlignments.Bottom)
-		{
-			this.layoutPosition.Y += delta.Y;
-		}
+		return size;
 	}
 }

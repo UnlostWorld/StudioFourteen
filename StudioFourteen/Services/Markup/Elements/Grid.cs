@@ -25,6 +25,63 @@ public partial class Grid : UiElement
 	[ObservableProperty] public partial List<Size> Rows { get; set; } = new();
 	[ObservableProperty] public partial List<Size> Columns { get; set; } = new() { Size.Expand, };
 
+	public override Vector2 GetDesiredSize(Vector2 layoutSize)
+	{
+		float[] columns = GetSizes(this.Columns, this.LayoutSize.X);
+		float[] rows = GetSizes(this.Rows, this.LayoutSize.Y);
+
+		Vector2 childMaxSize = this.LayoutSize;
+
+		int column = 0;
+		int row = 0;
+		float columnX = 0;
+		float rowY = 0;
+		float rowHeight = 0;
+		foreach(ElementBase element in this.Children)
+		{
+			if (element is UiElement uiElement)
+			{
+				childMaxSize.X = columns[column];
+
+				// Any unspecified rows are just treated as 'shrink'
+				if (row < rows.Length)
+				{
+					childMaxSize.Y = rows[row];
+				}
+				else
+				{
+					childMaxSize.Y = this.layoutSize.Y;
+				}
+
+				Vector2 childDesiredSize = uiElement.GetDesiredSize(childMaxSize);
+
+				if (row >= this.Rows.Count || this.Rows[row].IsShrink)
+				{
+					rowHeight = MathF.Max(rowHeight, childDesiredSize.Y + uiElement.Margin.Vertical);
+				}
+				else
+				{
+					rowHeight = rows[row];
+				}
+
+				columnX += columns[column];
+				column++;
+				if (column >= this.Columns.Count)
+				{
+					column = 0;
+					columnX = 0;
+					rowY += rowHeight;
+					rowHeight = 0;
+					row++;
+				}
+			}
+		}
+
+		return new(layoutSize.X, rowY);
+
+		////return base.GetDesiredSize(layoutSize);
+	}
+
 	public override void Layout(Vector2 position, Vector2 maxSize)
 	{
 		base.Layout(position, maxSize);
@@ -85,8 +142,6 @@ public partial class Grid : UiElement
 				}
 			}
 		}
-
-		this.layoutSize.Y = rowY;
 	}
 
 	private static float[] GetSizes(List<Size> sizes, float maxTotal)

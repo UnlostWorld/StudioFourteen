@@ -67,11 +67,11 @@ public abstract class AnimationBase
 
 		float p = this.Progress;
 
-		if (this.Reverse)
-			p = 1 - p;
-
 		if (this.Easing != null)
 			p = this.Easing.Ease(p);
+
+		if (this.Reverse)
+			p = 1 - p;
 
 		object? val = this.GetValue(p);
 
